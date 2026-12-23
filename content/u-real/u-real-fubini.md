@@ -209,7 +209,7 @@ $E=\bigcup_{r\in\Q}\{(x,y)\in[0,1]^2:x-y=r\}$ 是可数条线段的并，每条�
 - (x) 若 $f$ 在 $\R^2$ 上可测，且 $\displaystyle\int_{\R}\left(\int_{\R}|f(x,y)|\,\dd y\right)\dd x<\infty$，则 $f$ 在 $\R^2$ 上可积，且 $f$ 的两个累次积分相等
 - ( ) 若 $f$ 在 $\R^2$ 上可测，且累次积分 $\displaystyle\int_{\R}\left(\int_{\R}f(x,y)\,\dd y\right)\dd x$ 存在且有限，则 $f$ 在 $\R^2$ 上可积
 - (x) 若 $E\subseteq\R^2$ 可测且 $m(E)=0$，则对几乎所有的 $x$，截口 $E_x$ 是 $\R$ 中的零测集
-- ( ) 若 $E\subseteq\R^2$ 可测，则对每一个 $x$，截口 $E_x$ 都是 $\R$ 中的可测集
+- ( ) 若 $E\subseteq\R^2$ 是 Lebesgue 可测集，则对每一个 $x$，截口 $E_x$ 都是 $\R$ 中的 Lebesgue 可测集
 - (x) 若 $A,B\subseteq\R$ 可测，则 $A\times B$ 是 $\R^2$ 中的可测集，且 $m(A\times B)=m(A)\,m(B)$（约定 $0\cdot\infty=0$）
 
 ### 解析
