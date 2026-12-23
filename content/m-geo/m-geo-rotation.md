@@ -103,7 +103,7 @@ summary: 掌握平移、旋转、中心对称的性质及对应的坐标变化�
 
 ## 例 2：旋转中的等腰三角形
 
-如图，把 $\triangle ABC$ 绕点 $A$ 逆时针旋转 $50^\circ$ 得到 $\triangle AB'C'$，已知 $\angle BAC=30^\circ$。求 $\angle BAC'$ 和 $\angle ABB'$ 的度数。
+如图，把 $\triangle ABC$ 绕点 $A$ 逆时针旋转 $50^\circ$ 得到 $\triangle AB'C'$，已知 $\angle BAC=30^\circ$，且 $A$、$B$、$C$ 三点按逆时针方向排列。求 $\angle BAC'$ 和 $\angle ABB'$ 的度数。
 
 ```geo
 点: A(0,0) B(5,0) C(3.46,2) B'(3.21,3.83) C'(0.69,3.94)
@@ -115,7 +115,7 @@ summary: 掌握平移、旋转、中心对称的性质及对应的坐标变化�
 
 旋转角是每一对对应点与旋转中心连线的夹角，所以 $\angle BAB'=\angle CAC'=50^\circ$。
 
-**求 $\angle BAC'$。** $\angle BAC'=\angle BAC+\angle CAC'=30^\circ+50^\circ=80^\circ$。
+**求 $\angle BAC'$。** 从 $AB$ 逆时针转 $30^\circ$ 到 $AC$，再逆时针转 $50^\circ$ 到 $AC'$，所以 $\angle BAC'=\angle BAC+\angle CAC'=30^\circ+50^\circ=80^\circ$。
 
 **求 $\angle ABB'$。** 对应点到旋转中心的距离相等，所以 $AB=AB'$，$\triangle ABB'$ 是等腰三角形，顶角 $\angle BAB'=50^\circ$，所以
 
@@ -123,7 +123,7 @@ $$\angle ABB'=\frac{180^\circ-50^\circ}{2}=65^\circ.$$
 
 ## 例 3：“手拉手”全等
 
-如图，$\triangle ABC$ 和 $\triangle ADE$ 都是等边三角形，连接 $BD$、$CE$。求证：$BD=CE$。
+如图，$\triangle ABC$ 和 $\triangle ADE$ 都是等边三角形，射线 $AB$、$AC$、$AD$、$AE$ 绕点 $A$ 按逆时针方向依次排列，连接 $BD$、$CE$。求证：$BD=CE$。
 
 ```geo
 点: A(0,0) B(4,0) C(2,3.46) D(-0.52,2.95) E(-2.82,1.03)
@@ -277,7 +277,7 @@ $$S_{\triangle A_2B_2C_2}=S_{\triangle ABC}=\frac12\times3\times2=3.$$
 ```
 
 ### 解析
-思路：$BE$ 和 $DF$ 不在一条直线上，无法直接相加。正方形中 $AD=AB$ 且夹角为 $90^\circ$，把 $\triangle ADF$ 绕点 $A$ 顺时针旋转 $90^\circ$，$DF$ 就被“搬”到 $BE$ 的延长线上。
+思路：$BE$ 和 $DF$ 不在一条直线上，无法直接相加。正方形中 $AD=AB$ 且夹角为 $90^\circ$，把 $\triangle ADF$ 绕点 $A$ 顺时针旋转 $90^\circ$，$DF$ 就被“搬”到 $EB$ 的延长线上。
 
 证明：把 $\triangle ADF$ 绕点 $A$ 顺时针旋转 $90^\circ$，因为 $AD=AB$，$\angle DAB=90^\circ$，所以 $AD$ 与 $AB$ 重合，得到 $\triangle ABG$。由旋转的性质，
 

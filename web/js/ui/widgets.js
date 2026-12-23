@@ -60,6 +60,26 @@ function niceStep(span, target = 7) {
 }
 const fmt = (v) => String(Math.abs(v) < 1e-9 ? 0 : +v.toFixed(6));
 
+/** a、b 之间是不是跳跃间断：不断对分，落差始终缩不小就是断开的，不能连竖线。 */
+function isBreak(fn, a, b) {
+  let ya = fn(a);
+  let yb = fn(b);
+  const gap = Math.abs(yb - ya);
+  for (let i = 0; i < 24; i++) {
+    const m = (a + b) / 2;
+    const ym = fn(m);
+    if (!Number.isFinite(ym)) return true;
+    if (Math.abs(ym - ya) > Math.abs(yb - ym)) {
+      b = m;
+      yb = ym;
+    } else {
+      a = m;
+      ya = ym;
+    }
+  }
+  return Math.abs(yb - ya) > gap * 0.4;
+}
+
 export function drawPlot(canvas, spec) {
   const W = 500;
   const H = 300;
@@ -143,6 +163,7 @@ export function drawPlot(canvas, spec) {
   ctx.lineWidth = 2;
   ctx.lineJoin = 'round';
   const jump = (y1 - y0) * 1.5;
+  const xAt = (i) => x0 + ((x1 - x0) * i) / STEPS;
   samples.forEach((ys, k) => {
     ctx.strokeStyle = CURVE_COLORS[k % CURVE_COLORS.length];
     ctx.beginPath();
@@ -153,7 +174,8 @@ export function drawPlot(canvas, spec) {
         pen = false;
         continue;
       }
-      const px = X(x0 + ((x1 - x0) * i) / STEPS);
+      if (pen && Math.abs(y - ys[i - 1]) > (y1 - y0) * 0.02 && isBreak(spec.curves[k].fn, xAt(i - 1), xAt(i))) pen = false;
+      const px = X(xAt(i));
       const py = Y(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y)));
       if (pen) ctx.lineTo(px, py);
       else ctx.moveTo(px, py);

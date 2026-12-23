@@ -158,7 +158,7 @@ $$\chi(\mathcal O_E(m))=\binom{m+2}{2}-\binom{m-1}{2}=\frac{(m^2+3m+2)-(m^2-3m+2
 # 易错点
 
 - 把 $\mathcal O(d)$ 的截面当成函数。齐次多项式是 $\mathcal O(d)$ 的截面而不是 $\mathcal O$ 的截面；$d\ne0$ 时 $\mathcal O(d)\not\cong\mathcal O$。
-- 认为“层的满射诱导整体截面的满射”。障碍在 $H^1$ 中；只有在仿射概形上（或 $H^1$ 恰好为零时）才成立。
+- 认为“层的满射诱导整体截面的满射”。障碍在核 $\mathcal F'$ 的 $H^1$ 中；$H^1(X,\mathcal F')=0$ 时（例如仿射概形上的拟凝聚层）才有保证。
 - 记错 $H^n(\mathbb P^n,\mathcal O(d))$ 非零的范围。它在 $d\le-n-1$ 时非零，例如 $H^1(\mathbb P^1,\mathcal O(-1))=0$，$H^1(\mathbb P^1,\mathcal O(-2))=k$。
 - Serre 对偶中漏掉对偶层：是 $H^i(\mathcal F)$ 与 $H^{n-i}(\mathcal F^\vee\otimes\omega)$ 对偶，不是与 $H^{n-i}(\mathcal F\otimes\omega)$。
 - 把 Čech 上同调对任意开覆盖都当成层上同调。需要覆盖由仿射开集组成（且概形分离、层拟凝聚），使各交集上没有高阶上同调。
@@ -209,7 +209,7 @@ $h^2(\mathbb P^2,\mathcal O(-5))$ 等于
 - ( ) $\mathbb P^n$ 上的任意凝聚层 $\mathcal F$ 都满足 $H^i(\mathbb P^n,\mathcal F)=0$（$i>0$）
 
 ### 解析
-前三项分别是 Serre 的仿射消失定理、$\Gamma(\mathbb P^n,\mathcal O(d))=S_d$、Grothendieck 消失定理。第四项错：$H^n(\mathbb P^n,\mathcal O(-n-1))\cong k\ne0$。正确的是 Serre 消失定理：把 $\mathcal F$ 扭上足够大的 $d$ 之后高阶上同调才消失。
+仿射概形上拟凝聚层的消失是 Serre 的仿射消失定理；$\mathcal O(d)$ 的截面由 $\Gamma(\mathbb P^n,\mathcal O(d))=S_d$ 得到；$i>n$ 时的消失是 Grothendieck 消失定理。“$\mathbb P^n$ 上任意凝聚层的高阶上同调为零”不对：$H^n(\mathbb P^n,\mathcal O(-n-1))\cong k\ne0$。正确的是 Serre 消失定理：把 $\mathcal F$ 扭上足够大的 $d$ 之后高阶上同调才消失。
 
 ## [tf] 难度3
 设 $X$ 是 $n$ 维光滑射影簇，$\mathcal F$ 是有限秩局部自由层。Serre 对偶断言：$H^i(X,\mathcal F)$ 与 $H^{n-i}(X,\mathcal F\otimes\omega_X)$ 互为对偶空间。

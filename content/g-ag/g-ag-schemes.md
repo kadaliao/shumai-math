@@ -38,7 +38,7 @@ $$\Gamma(X,\mathcal O_X)=A,\qquad\mathcal O_{X,\mathfrak p}=A_{\mathfrak p}.$$
 **定义.** **概形**是局部环化空间 $(X,\mathcal O_X)$，其中每一点都有开邻域 $U$ 使 $(U,\mathcal O_X|_U)$ 同构于某个仿射概形。概形的态射就是局部环化空间的态射。
 
 - 对任意概形 $X$ 与环 $A$：$\operatorname{Hom}(X,\operatorname{Spec}A)\cong\operatorname{Hom}_{\text{环}}(A,\Gamma(X,\mathcal O_X))$。特别地每个概形到 $\operatorname{Spec}\Z$ 有唯一的态射。给定 $X\to S$ 时称 $X$ 是 **$S$-概形**；$S=\operatorname{Spec}k$ 时说“$k$ 上的概形”。
-- **粘合**：$\mathbb A^n_A=\operatorname{Spec}A[x_1,\dots,x_n]$；**射影空间** $\mathbb P^n_A$ 由 $n+1$ 片 $U_i=\operatorname{Spec}A\left[\frac{x_0}{x_i},\dots,\frac{x_n}{x_i}\right]$ 沿 $U_i\cap U_j$ 粘成。$\Gamma(\mathbb P^n_A,\mathcal O)=A$，所以 $n\ge1$ 时 $\mathbb P^n_A$ 不是仿射的。
+- **粘合**：$\mathbb A^n_A=\operatorname{Spec}A[x_1,\dots,x_n]$；**射影空间** $\mathbb P^n_A$ 由 $n+1$ 片 $U_i=\operatorname{Spec}A\left[\frac{x_0}{x_i},\dots,\frac{x_n}{x_i}\right]$ 沿 $U_i\cap U_j$ 粘成。$\Gamma(\mathbb P^n_A,\mathcal O)=A$，所以 $A\ne0$、$n\ge1$ 时 $\mathbb P^n_A$ 不是仿射的。
 - **闭子概形**：$\operatorname{Spec}A$ 的闭子概形与理想 $I\subseteq A$ 一一对应，即 $\operatorname{Spec}A/I\hookrightarrow\operatorname{Spec}A$。$V(x)$ 与 $V(x^2)\subset\mathbb A^1_k$ 底空间相同，却是不同的闭子概形。
 - **开子概形**：任何开集 $U$ 配上 $\mathcal O_X|_U$。$\mathbb A^2_k\setminus\{0\}$ 是概形但不是仿射的。
 

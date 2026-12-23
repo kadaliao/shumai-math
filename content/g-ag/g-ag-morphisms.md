@@ -22,7 +22,7 @@ summary: 簇之间的态射由正则函数给出；有理映射只需几乎处�
 1. 若 $X$ 是仿射簇，则 $\mathcal O(X)=k[X]$；对 $f\in k[X]$，$\mathcal O(D(f))=k[X]\left[\frac1f\right]$。
 2. 若 $X$ 是射影簇，则 $\mathcal O(X)=k$：整体正则函数只有常数。
 
-第 1 条的证明：对整体正则函数 $f$，“分母理想” $\{h\in k[X]:\ hf\in k[X]\}$ 没有零点，由零点定理它含有 $1$。第 2 条说明射影簇与仿射簇性质截然相反，是代数版的“紧复流形上全纯函数为常数”。
+第 1 条的证明：对整体正则函数 $f$，“分母理想” $\{h\in k[X]:\ hf\in k[X]\}$ 没有零点，由零点定理它含有 $1$。第 2 条说明射影簇与仿射簇性质截然相反，是代数版的“紧连通复流形上的全纯函数为常数”。
 
 - **局部环** $\mathcal O_{X,P}$：$P$ 附近正则函数的芽。它是局部环，极大理想 $\mathfrak m_P$ 由在 $P$ 处为零的芽组成。对仿射簇，$\mathcal O_{X,P}=\left\{\frac gh:\ g,h\in k[X],\ h(P)\ne0\right\}$。
 - **函数域** $k(X)$：定义在某个非空开集上的正则函数，在公共定义域上相等的视为相同；其元素称为**有理函数**。对仿射簇 $k(X)=\operatorname{Frac}k[X]$；$k(\mathbb P^n)=k\left(\frac{x_1}{x_0},\dots,\frac{x_n}{x_0}\right)$。$\dim X=\operatorname{trdeg}_kk(X)$。
@@ -164,7 +164,7 @@ $$i^*\colon k[\mathbb A^2]=k[x,y]\to\mathcal O(U)=k[x,y]$$
 
 - 认为双射的态射就是同构。$t\mapsto(t^2,t^3)$ 与特征 $p$ 下的 Frobenius 映射 $t\mapsto t^p$ 都是双射而非同构；同构要求逆映射也是态射。
 - 把有理映射当成处处有定义的映射。$\dashrightarrow$ 只在某个稠密开集上有定义，复合时要求前一个是支配的。
-- 把双有理等价与同构混为一谈。$\mathbb P^1\times\mathbb P^1$ 与 $\mathbb P^2$、曲面与它的胀开都双有理等价而不同构；只有对光滑射影**曲线**两者才一致。
+- 把双有理等价与同构混为一谈。$\mathbb P^1\times\mathbb P^1$ 与 $\mathbb P^2$、射影曲面与它的胀开都双有理等价而不同构；对光滑射影**曲线**，两者是一致的。
 - 以为开子集总是仿射的或总不是。$D(f)$ 是仿射的（$\mathbb A^1\setminus\{0\}\cong Z(xy-1)$），$\mathbb A^2\setminus\{0\}$ 不是。
 - 计算严格变换时忘了丢掉例外曲线的因子。代入 $y=xv$ 得到的是全变换的方程，要除去 $x$ 的最高次幂。
 

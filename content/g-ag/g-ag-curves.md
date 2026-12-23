@@ -76,7 +76,7 @@ $$\operatorname{div}(\omega)=\sum_Pv_P(\omega)\,P.$$
 
 $$\ell(D)-\ell(K-D)=\deg D-g+1.$$
 
-证明分两步：先由每加一个点 $\ell$ 至多增加 $1$ 得到“Riemann 不等式” $\ell(D)\ge\deg D-g+1$，再把差额等同于 $\ell(K-D)$（Serre 对偶，经典证法用留数）。推论：
+证明分两步：每加一个点 $\ell$ 至多增加 $1$，所以 $\deg D-\ell(D)$ 随 $D$ 增大而不减；再证明它有上界 $g-1$，得到“Riemann 不等式” $\ell(D)\ge\deg D-g+1$。最后把差额等同于 $\ell(K-D)$（Serre 对偶，经典证法用留数）。推论：
 
 1. $\deg K=2g-2$（取 $D=K$）。
 2. 若 $\deg D>2g-2$，则 $\ell(D)=\deg D-g+1$。
@@ -110,14 +110,14 @@ $$2g(C)-2=n\,(2g(C')-2)+\deg R,$$
 证明：取 $C'$ 上的微分 $\omega$，比较 $\operatorname{div}(f^*\omega)$ 与 $f^*\operatorname{div}(\omega)$，$t_Q=ut_P^{e}$ 求微分多出 $e-1$ 阶零点。推论：
 
 - 若存在非常值态射 $C\to C'$，则 $g(C)\ge g(C')$。亏格只能下降。
-- 超椭圆曲线是 $\mathbb P^1$ 的二重覆盖，恰在 $2g+2$ 个点处分歧。
+- $\operatorname{char}k\ne2$ 时，亏格 $g$ 的超椭圆曲线作为 $\mathbb P^1$ 的二重覆盖，恰在 $2g+2$ 个点处分歧。
 - $\mathbb P^1$ 没有次数大于 $1$ 的不分歧覆盖。
 
 # 例题
 
 ## 例 1：射影直线上的除子与 $L(D)$
 
-在 $\mathbb P^1$（仿射坐标 $x$）上，(1) 求 $f=\frac{x(x-1)}{(x+1)^3}$ 的除子；(2) 求 $L(2[\infty])$ 及其维数，并与 Riemann–Roch 对照。
+设 $\operatorname{char}k\ne2$。在 $\mathbb P^1$（仿射坐标 $x$）上，(1) 求 $f=\frac{x(x-1)}{(x+1)^3}$ 的除子；(2) 求 $L(2[\infty])$ 及其维数，并与 Riemann–Roch 对照。
 
 ### 解
 
@@ -179,7 +179,7 @@ $$y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6.$$
 
 - 对有奇点的曲线直接套用 $g=\frac{(d-1)(d-2)}{2}$。它只对**光滑**平面曲线成立；有奇点时要减去奇点的贡献，超椭圆曲线的仿射方程尤其容易误用。
 - 认为次数为 $0$ 的除子都是主除子。只在 $g=0$ 时成立；$g\ge1$ 时 $P-Q$（$P\ne Q$）不是主除子。
-- 忘记 Riemann–Roch 中的修正项 $\ell(K-D)$。只有 $\deg D>2g-2$ 时它才为零；例如 $\ell(K)=g$ 而不是 $g-1$。
+- 忘记 Riemann–Roch 中的修正项 $\ell(K-D)$。$\deg D>2g-2$ 时它一定为零，次数较小时就可能不为零；例如 $D=K$ 时它等于 $\ell(0)=1$，所以 $\ell(K)=g$ 而不是 $g-1$。
 - 计算 $\operatorname{div}(f)$ 时漏掉无穷远点。检验办法：总次数必须为 $0$。
 - 在特征 $p$ 下机械地使用 $\deg R=\sum(e_P-1)$。野分歧（$p\mid e_P$）时 $\deg R$ 更大；不可分态射（如 Frobenius）根本不适用 Hurwitz 公式。
 
@@ -249,7 +249,7 @@ $x$ 坐标给出到 $\mathbb P^1$ 的二重覆盖，分歧点是 $f$ 的 $7$ 个
 - (x) 典范除子线性等价于 $0$
 
 ### 解析
-第一项对任何曲线成立。第三项：$\deg D>0=2g-2$，$\ell(D)=\deg D-1+1$。第五项：$\deg K=0$ 且 $\ell(K)=g=1$，取非零 $f\in L(K)$，$\operatorname{div}(f)+K$ 是次数为 $0$ 的有效除子，只能为 $0$，故 $K\sim0$。第四项错：若 $P-Q=\operatorname{div}(f)$，则 $f$ 只在 $Q$ 处有一个单极点，$f\colon C\to\mathbb P^1$ 次数为 $1$，是同构，与 $g=1$ 矛盾（也可由 $\ell(Q)=1$ 直接看出 $L(Q)$ 只含常数）。于是第二项也错。
+“主除子次数为 $0$”对任何曲线成立。$\deg D>0=2g-2$ 时，$\ell(D)=\deg D-1+1=\deg D$。典范除子：$\deg K=0$ 且 $\ell(K)=g=1$，取非零 $f\in L(K)$，$\operatorname{div}(f)+K$ 是次数为 $0$ 的有效除子，只能为 $0$，故 $K\sim0$。“$P-Q$ 是主除子”不对：若 $P-Q=\operatorname{div}(f)$，则 $f$ 只在 $Q$ 处有一个单极点，$f\colon C\to\mathbb P^1$ 次数为 $1$，是同构，与 $g=1$ 矛盾（也可由 $\ell(Q)=1$ 直接看出 $L(Q)$ 只含常数）。这也说明次数为 $0$ 的除子不都是主除子。
 
 ## [open] 难度4
 设 $C$ 是亏格为 $g$ 的曲线，$K$ 是典范除子。由 Riemann–Roch 定理 $\ell(D)-\ell(K-D)=\deg D-g+1$ 与 $g=\ell(K)$ 证明：

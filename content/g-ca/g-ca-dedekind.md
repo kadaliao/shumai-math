@@ -7,7 +7,7 @@ summary: 离散赋值环用一个整数度量“零点阶数”；Dedekind 整�
 
 一个有理函数在一点处要么有 $n$ 阶零点，要么有 $n$ 阶极点，要么非零有限——一个整数就说清了它在这点附近的全部“大小”信息。一个有理数相对于素数 $p$ 也是如此：$\frac{12}{40}=2^{-1}\cdot\frac{3}{5}$，它“在 $2$ 处有一阶极点”。把这种“取阶数”的映射 $v$ 公理化，就得到离散赋值；阶数非负的元素构成的环就是离散赋值环（DVR）。它是除了域以外最简单的环：只有一个非零素理想，所有理想排成一条链 $(t)\supset(t^2)\supset(t^3)\supset\cdots$。
 
-把许多个点（或许多个素数）拼在一起，每一点处都是 DVR 的环就是 Dedekind 整环，例如 $\Z$、$k[x]$、代数数域的整数环、光滑仿射曲线的坐标环。Kummer 和 Dedekind 发现，在 $\Z[\sqrt{-5}]$ 中虽然 $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ 破坏了元素的唯一分解，但只要把“数”换成“理想”，唯一分解就恢复了：
+把许多个点（或许多个素数）拼在一起，每一点处都是 DVR 的 Noether 整环就是 Dedekind 整环，例如 $\Z$、$k[x]$、代数数域的整数环、光滑仿射曲线的坐标环。Kummer 和 Dedekind 发现，在 $\Z[\sqrt{-5}]$ 中虽然 $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ 破坏了元素的唯一分解，但只要把“数”换成“理想”，唯一分解就恢复了：
 
 $$(6)=\mathfrak p^2\,\mathfrak q\,\mathfrak q'.$$
 
@@ -50,6 +50,7 @@ $$v(xy)=v(x)+v(y),\qquad v(x+y)\ge\min\{v(x),v(y)\},$$
 - $(1)\Rightarrow(2)$：若 $x\in K$ 整而 $v(x)<0$，由 $x^n=-(a_1x^{n-1}+\dots+a_n)$，左边赋值为 $nv(x)$，右边赋值 $\ge(n-1)v(x)$，矛盾。
 - $(2)\Rightarrow(3)$ 是关键：取 $0\ne a\in\mathfrak m$。$A/(a)$ 是零维的，存在 $n$ 使 $\mathfrak m^n\subseteq(a)$ 而 $\mathfrak m^{n-1}\nsubseteq(a)$。取 $b\in\mathfrak m^{n-1}\setminus(a)$，令 $x=\frac ab\in K$。则 $x^{-1}\notin A$ 而 $x^{-1}\mathfrak m\subseteq A$。若 $x^{-1}\mathfrak m\subseteq\mathfrak m$，由行列式技巧 $x^{-1}$ 在 $A$ 上整，与整闭矛盾；所以 $x^{-1}\mathfrak m=A$，$\mathfrak m=(x)$。
 - $(3)\Leftrightarrow(4)$ 是 Nakayama 引理；$(3)\Rightarrow(6)$ 用 $\bigcap_n\mathfrak m^n=0$；$(6)\Rightarrow(1)$ 令 $v(ut^n)=n$。
+- $(6)\Rightarrow(5)$：此时 $\mathfrak m=(t)$，$(t^n)=\mathfrak m^n$。$(5)\Rightarrow(3)$：由 Nakayama 引理 $\mathfrak m\ne\mathfrak m^2$，取 $t\in\mathfrak m\setminus\mathfrak m^2$，$(t)$ 是 $\mathfrak m$ 的幂，只能是 $\mathfrak m$ 本身。
 
 所以对一维的情形，“正则 $=$ 整闭 $=$ 极大理想是主理想”三件事合而为一。尖点曲线 $y^2=x^3$ 在原点的局部环一维但不整闭，$\mathfrak m=(x,y)$ 需要两个生成元，不是 DVR。
 
@@ -59,7 +60,7 @@ $$v(xy)=v(x)+v(y),\qquad v(x+y)\ge\min\{v(x),v(y)\},$$
 
 - 主理想整环（不是域）是 Dedekind 整环。
 - 数域 $K$ 的**整数环** $\mathcal O_K$（$\Z$ 在 $K$ 中的整闭包）是 Dedekind 整环。更一般地，Dedekind 整环在其分式域的有限扩张中的整闭包仍是 Dedekind 整环。
-- 光滑仿射曲线的坐标环是 Dedekind 整环。
+- 光滑不可约仿射曲线的坐标环是 Dedekind 整环。
 - 反例：$\Z[\sqrt{-3}]$、$\Z[\sqrt5]$、$k[t^2,t^3]$ 不整闭；$k[x,y]$、$\Z[x]$ 是二维的。
 
 ## 理想的唯一分解

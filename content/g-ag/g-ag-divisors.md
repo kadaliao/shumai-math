@@ -218,7 +218,7 @@ $\mathbb P^1\times\mathbb P^1$ 上型为 $(3,4)$ 的光滑曲线的亏格是
 - (x) 光滑射影曲面在一点处胀开，例外曲线 $E$ 满足 $E^2=-1$
 
 ### 解析
-$\mathcal O(1)$ 由恒等嵌入给出，非常丰沛。$\mathcal O(1,0)$ 的自交数 $(1,0)^2=0$，由 Nakai–Moishezon 判别法不丰沛；它的截面给出到第一个因子 $\mathbb P^1$ 的投影，把整条纤维压成点。曲线上次数为正的除子乘以足够大的倍数后次数 $\ge2g+1$，非常丰沛；次数 $\le0$ 的除子的倍数没有足够的截面。$E^2=-1$ 是胀开的基本性质。
+$\mathcal O(1)$ 由恒等嵌入给出，非常丰沛。$\mathcal O(1,0)$ 的自交数 $(1,0)^2=0$，由 Nakai–Moishezon 判别法不丰沛；它的截面给出投影 $\mathbb P^1\times\mathbb P^1\to\mathbb P^1$，$(p,q)\mapsto p$，把整条纤维压成点。曲线上次数为正的除子乘以足够大的倍数后次数 $\ge2g+1$，非常丰沛；次数 $\le0$ 的除子的倍数没有足够的截面。$E^2=-1$ 是胀开的基本性质。
 
 ## [fill] 难度4
 设 $C\subset\mathbb P^2$ 是光滑二次曲线，$p\in C$。把 $\mathbb P^2$ 在 $p$ 处胀开，$\widetilde C$ 是 $C$ 的严格变换。自交数 $\widetilde C^2=$ ____。
@@ -240,7 +240,7 @@ $C^2=2H\cdot2H=4$。$C$ 在 $p$ 处光滑，重数 $m=1$，$\widetilde C=\pi^*C-
 切除列 $\Z\to\operatorname{Cl}(\mathbb P^2)\to\operatorname{Cl}(\mathbb P^2\setminus C)\to0$，其中 $\operatorname{Cl}(\mathbb P^2)=\Z H$，$1\mapsto[C]=2H$。所以商是 $\Z/2$。一般地去掉 $d$ 次不可约曲线得到 $\Z/d$；去掉直线（$d=1$）得到 $\operatorname{Cl}(\mathbb A^2)=0$。
 
 ## [open] 难度4
-设 $X$ 是光滑射影曲面，$\pi\colon\widetilde X\to X$ 是在点 $p$ 处的胀开，$E$ 是例外曲线。承认以下事实：对 $X$ 上的任意除子 $D$ 有 $\pi^*D\cdot E=0$；$X$ 上存在一条过 $p$ 且在 $p$ 处光滑的曲线 $C$。证明 $E^2=-1$，并推出 $\widetilde C^2=C^2-1$。
+设 $X$ 是光滑射影曲面，$\pi\colon\widetilde X\to X$ 是在点 $p$ 处的胀开，$E$ 是例外曲线。承认以下事实：对 $X$ 上的任意除子 $D$ 有 $\pi^*D\cdot E=0$ 和 $(\pi^*D)^2=D^2$；$X$ 上存在一条过 $p$ 且在 $p$ 处光滑的曲线 $C$。证明 $E^2=-1$，并推出 $\widetilde C^2=C^2-1$。
 
 ### 解析
 **局部计算.** 取 $p$ 处的局部坐标 $x,y$（$\mathfrak m_p$ 的一组生成元），使 $C$ 在 $p$ 附近的局部方程是 $y=0$（$C$ 在 $p$ 处光滑，其局部方程 $f\in\mathfrak m_p\setminus\mathfrak m_p^2$，可取作坐标之一）。在胀开的坐标卡 $(x,v)$，$y=xv$ 中，$\pi^*C$ 的方程是

@@ -42,7 +42,7 @@ g-dm-complex | 复流形与 Kähler 几何 | g-dm-hodge, u-cx-holo | 殆复结�
 @domain g-ca | 交换代数 | alg | 代数几何与数论的代数基础
 g-ca-ideals | 素理想、极大理想与素谱 | u-alg-domains, u-logic-choice | Spec、Zariski 拓扑、幂零根与 Jacobson 根
 g-ca-local | 局部化 | g-ca-ideals | 分式环、局部环、局部-整体原理、Nakayama 引理
-g-ca-noether | Noether 环与 Hilbert 基定理 | g-ca-ideals, u-alg-module | 升链条件、Noether 模、Artin 环
+g-ca-noether | Noether 环与 Hilbert 基定理 | g-ca-ideals, u-alg-module, g-ca-local | 升链条件、Noether 模、Artin 环
 g-ca-integral | 整扩张与 Noether 正规化 | g-ca-noether, g-ca-local, u-alg-field | 整闭包、上升下降定理、正规化引理
 g-ca-nullstellensatz | Hilbert 零点定理 | g-ca-integral | 弱形式与强形式、理想与代数集的对应
 g-ca-primary | 准素分解 | g-ca-noether, g-ca-local | 相伴素理想、分解的存在与唯一性
@@ -59,7 +59,7 @@ g-ag-schemes | 概形 | g-ag-varieties, g-hom-sheaves, g-ca-tensor | 仿射概�
 g-ag-cohomology | 凝聚层与概形的上同调 | g-ag-schemes, g-ca-tensor | 拟凝聚层、射影空间的上同调、Serre 对偶
 g-ag-divisors | 除子、线丛与相交理论 | g-ag-cohomology, g-ag-curves | Weil 与 Cartier 除子、Picard 群、丰沛性、曲面上的相交数
 g-ag-elliptic | 椭圆曲线 | g-ag-curves, u-cx-continuation | Weierstrass 方程、群律、复环面与 ℘ 函数、Mordell–Weil 定理
-g-ag-moduli | 模空间初步 | g-ag-divisors | 分类问题、Grassmann 簇、Hilbert 概形、曲线模空间、叠的动机
+g-ag-moduli | 模空间初步 | g-ag-divisors, g-ag-elliptic | 分类问题、Grassmann 簇、Hilbert 概形、曲线模空间、叠的动机
 
 @domain g-rep | 群表示论 | alg | 把抽象的群变成矩阵
 g-rep-finite | 有限群表示与特征标 | u-alg-action, u-la-diag, u-la-inner | Maschke 定理、Schur 引理、特征标正交关系、特征标表

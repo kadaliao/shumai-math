@@ -73,7 +73,7 @@ $$(\mathfrak q:x)=A\ (x\in\mathfrak q),\qquad (\mathfrak q:x)\ \text{是}\ \math
 
 **定理（第二唯一性定理）.** 极小准素分解中，对应**孤立**素理想 $\mathfrak p_i$ 的准素分支 $\mathfrak q_i$ 由 $I$ 唯一确定。
 
-（用后面的局部化语言，$\mathfrak q_i$ 是 $IA_{\mathfrak p_i}$ 在 $A$ 中的原像。）对应嵌入素理想的分支则**不唯一**：
+（用局部化的语言说，$\mathfrak q_i$ 是 $IA_{\mathfrak p_i}$ 在 $A$ 中的原像。）对应嵌入素理想的分支则**不唯一**：
 
 $$(x^2,xy)=(x)\cap(x,y)^2=(x)\cap(x^2,y)=(x)\cap(x^2,\ y+cx)\quad(c\in k).$$
 
@@ -98,7 +98,7 @@ $$(x^2,xy)=(x)\cap(x,y)^2=(x)\cap(x^2,y)=(x)\cap(x^2,\ y+cx)\quad(c\in k).$$
 - $(I:y)=\{a:\ ay\in x(x,y)\}$。$ay\in(x)$ 推出 $x\mid a$；反之 $x\cdot y\in I$。所以 $(I:y)=(x)$，是素理想。
 - $(I:x)=\{a:\ ax\in x(x,y)\}=(x,y)$，是素理想。
 
-因此 $\operatorname{Ass}(k[x,y]/I)=\{(x),\ (x,y)\}$。$(x)\subsetneq(x,y)$，所以 $(x)$ 是孤立的，$(x,y)$ 是嵌入的。零点集 $V(I)=V(x)$ 只有一个不可约分支（直线），原点是嵌入点。$k[x,y]/I$ 的零因子全体是 $(x,y)$ 的像：连 $y$ 这种在直线上处处不为零的函数也是零因子（$y\cdot x=0$）。
+因此 $\operatorname{Ass}(k[x,y]/I)=\{(x),\ (x,y)\}$。$(x)\subsetneq(x,y)$，所以 $(x)$ 是孤立的，$(x,y)$ 是嵌入的。零点集 $V(I)=V(x)$ 只有一个不可约分支（直线），原点是嵌入点。$k[x,y]/I$ 的零因子全体是 $(x,y)$ 的像：连 $y$ 这种在直线上不恒为零的函数也是零因子（$y\cdot x=0$）。
 
 ## 例 2：素理想的平方不准素
 
@@ -141,7 +141,7 @@ $(I:m)=\{a:\ 360\mid am\}=\left(\frac{360}{\gcd(360,m)}\right)$。
 - 认为“根是素理想”就准素。$(x^2,xy)$ 的根是 $(x)$，但它不准素。只有当根是**极大**理想时才能直接下结论。
 - 认为素理想的幂准素。$k[x,y,z]/(xy-z^2)$ 中 $(x,z)^2$ 是反例；一般只有极大理想的幂保证准素。
 - 以为准素分解唯一。唯一的是相伴素理想的集合与孤立分支；嵌入分支有无穷多种选择。
-- 把准素分解的“交”写成“积”。$(x)\cap(x,y)^2$ 恰好等于 $(x)(x,y)$，但一般 $\mathfrak q_1\cap\mathfrak q_2\ne\mathfrak q_1\mathfrak q_2$；只有两两互素时交才等于积。
+- 把准素分解的“交”写成“积”。$(x)\cap(x,y)^2$ 恰好等于 $(x)(x,y)$，但一般只有 $\mathfrak q_1\mathfrak q_2\subseteq\mathfrak q_1\cap\mathfrak q_2$，例如 $(x)(x,y)^2\subsetneq(x)\cap(x,y)^2$。两两互素（$\mathfrak q_i+\mathfrak q_j=A$）可以保证交等于积；这个条件是充分的，并不必要，如 $(x)\cap(y)=(xy)=(x)(y)$。
 - 忽略嵌入素理想对零因子的贡献。$A/I$ 的零因子集是**全部**相伴素理想的并，不只是极小素理想的并。
 
 # 题库
@@ -194,7 +194,7 @@ $(x^2,y)$ 的根是极大理想 $(x,y)$，所以它准素。$(x^2,xy)$：$xy$ �
 - ( ) $I$ 的极小准素分解是唯一的
 
 ### 解析
-$x^2\in I\subseteq(x)$，所以 $\sqrt I=(x)$。$xy\in I$ 而 $x\notin I$、$y^n\notin I$，$I$ 不准素。$(I:x)=(x,y)$ 是素理想且严格包含孤立素理想 $(x)$，是嵌入的。第四项：$xg\in(x^2,y)$ 当且仅当在 $k[x,y]/(x^2,y)\cong k[x]/(x^2)$ 中 $x\,g(x,0)=0$，即 $g(0,0)=0$，于是交等于 $x(x,y)=I$。分解不唯一：$(x)\cap(x,y)^2$ 是另一个极小准素分解。
+$x^2\in I\subseteq(x)$，所以 $\sqrt I=(x)$。$xy\in I$ 而 $x\notin I$、$y^n\notin I$，$I$ 不准素。$(I:x)=(x,y)$ 是素理想且严格包含孤立素理想 $(x)$，是嵌入的。再验证 $I=(x)\cap(x^2,y)$：$xg\in(x^2,y)$ 当且仅当在 $k[x,y]/(x^2,y)\cong k[x]/(x^2)$ 中 $x\,g(x,0)=0$，即 $g(0,0)=0$，于是交等于 $x(x,y)=I$。分解不唯一：$(x)\cap(x,y)^2$ 是另一个极小准素分解。
 
 ## [tf] 难度3
 设 $A$ 是 Noether 环，$I$ 是真理想。则每个包含 $I$ 的极小素理想都是 $I$ 的相伴素理想。

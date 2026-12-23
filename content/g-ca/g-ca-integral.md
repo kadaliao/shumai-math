@@ -7,7 +7,7 @@ summary: 整元是首一多项式的根；整扩张下素理想可以“上升�
 
 $\sqrt2$ 和 $\frac12$ 都是有理系数多项式的根，但我们只把前者叫“代数整数”。区别在于：$\sqrt2$ 满足**首一**的整系数方程 $x^2-2=0$，而 $\frac12$ 满足的 $2x-1=0$ 首项系数不可逆。首一这个条件看似技术性，其实正是“不引入新分母”的精确表述：$\Z[\sqrt2]=\Z+\Z\sqrt2$ 是有限生成 $\Z$-模，而 $\Z[\frac12]$ 中分母越来越大，不是有限生成 $\Z$-模。
 
-几何上有一幅对应的图像。把抛物线 $y^2=x$ 投影到 $x$ 轴：每个 $x$ 上方都有点（在代数闭域上），而且只有有限个，没有点“跑到无穷远”——环扩张 $k[x]\subset k[x,y]/(y^2-x)$ 中 $y$ 满足首一方程。把双曲线 $xy=1$ 投影到 $x$ 轴：$x\to0$ 时点逃向无穷，$x=0$ 上方是空的——$k[x]\subset k[x,y]/(xy-1)$ 中 $y$ 满足的 $xy-1=0$ 首项系数 $x$ 不可逆。**整扩张就是“纤维有限、非空、不逃逸”的映射的代数形式。**
+几何上有一幅对应的图像。把抛物线 $y^2=x$ 投影到 $x$ 轴：每个 $x$ 上方都有点（在代数闭域上），而且只有有限个，没有点“跑到无穷远”——环扩张 $k[x]\subset k[x,y]/(y^2-x)$ 中 $y$ 满足首一方程。把双曲线 $xy=1$ 投影到 $x$ 轴：$x\to0$ 时点逃向无穷，$x=0$ 上方是空的——$k[x]\subset k[x,y]/(xy-1)$ 中 $y$ 满足的 $xy-1=0$ 首项系数 $x$ 不可逆。**有限生成的整扩张，就是“纤维有限、非空、不逃逸”的映射的代数形式。**
 
 Noether 正规化引理说：任何由多项式方程定义的图形，适当选取坐标后，都能这样“有限地”铺在某个仿射空间 $k^d$ 上。本节约定环都是含幺交换环，$A\subseteq B$ 表示 $A$ 是 $B$ 的子环。
 
@@ -54,7 +54,7 @@ $$\begin{cases}\Z[\sqrt d], & d\equiv2,3\pmod 4,\\ \Z\left[\frac{1+\sqrt d}{2}\r
 3. **上升（going up）**：给定 $\mathfrak p\subseteq\mathfrak p'$ 与卧于 $\mathfrak p$ 之上的 $\mathfrak q$，存在 $\mathfrak q'\supseteq\mathfrak q$ 卧于 $\mathfrak p'$ 之上。
 4. $\mathfrak q$ 是极大理想当且仅当 $\mathfrak q\cap A$ 是极大理想。
 
-第 4 条就是引理用于 $A/(\mathfrak q\cap A)\subseteq B/\mathfrak q$。卧上的证明思路：先用行列式技巧证明 $\mathfrak pB\cap A=\mathfrak p$，再用 Zorn 引理取包含 $\mathfrak pB$ 且与乘法集 $A\setminus\mathfrak p$ 不交的极大理想 $\mathfrak q$，它是素理想且 $\mathfrak q\cap A=\mathfrak p$。上升则是对 $A/\mathfrak p\subseteq B/\mathfrak q$ 用卧上。
+第 4 条就是引理用于 $A/(\mathfrak q\cap A)\subseteq B/\mathfrak q$。卧上的证明思路：先用行列式技巧证明 $\mathfrak pB\cap A=\mathfrak p$，再用 Zorn 引理，在包含 $\mathfrak pB$ 且与乘法集 $A\setminus\mathfrak p$ 不交的理想中取一个极大者 $\mathfrak q$（它未必是 $B$ 的极大理想），它是素理想且 $\mathfrak q\cap A=\mathfrak p$。上升则是对 $A/\mathfrak p\subseteq B/\mathfrak q$ 用卧上。
 
 几何解读：$\operatorname{Spec}B\to\operatorname{Spec}A$ 是满射、把闭集映成闭集，纤维中的点互不包含；$A$ 与 $B$ 中素理想严格升链的最大长度相同（即后面要讲的 Krull 维数相等）。
 
@@ -187,7 +187,7 @@ $\Z[i]$ 是欧氏环，$k[x,y]$ 是唯一分解整环，都整闭。$\Z[\sqrt5]$
 = 2
 
 ### 解析
-$z$ 满足 $k[x,y]$ 上的首一方程 $T^2-xy=0$，所以 $A=k[x,y]+k[x,y]z$ 在 $k[x,y]$ 上有限。$x,y$ 在 $A$ 中代数无关：$A$ 作为 $k[x,y]$-模以 $1,z$ 为基（$xy$ 不是平方，$T^2-xy$ 不可约），故 $k[x,y]\to A$ 是单射。所以 $d=2$。答 $3$ 是只数了变元个数而没有减去一个关系。
+$z$ 满足 $k[x,y]$ 上的首一方程 $T^2-xy=0$，所以 $A=k[x,y]+k[x,y]z$ 在 $k[x,y]$ 上有限。$x,y$ 在 $A$ 中代数无关：$A$ 作为 $k[x,y]$-模以 $1,z$ 为基（对首一多项式 $T^2-xy$ 作带余除法），故 $k[x,y]\to A$ 是单射。所以 $d=2$。答 $3$ 是只数了变元个数而没有减去一个关系。
 
 ## [open] 难度4
 设 $A\subseteq B$ 是整环的整扩张。证明：$A$ 是域当且仅当 $B$ 是域。

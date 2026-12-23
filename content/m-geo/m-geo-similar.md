@@ -251,7 +251,7 @@ $\dfrac{a+b}{b}=\dfrac ab+1=\dfrac23+1=\dfrac53$。也可以设 $a=2k$，$b=3k$�
 
 对应关系是 $A\leftrightarrow A$，$D\leftrightarrow C$，$E\leftrightarrow B$，所以 $\angle ADE=\angle C$。
 
-注意这里 $DE$ 与 $BC$ 并不平行，$\angle ADE$ 对应的是 $\angle C$ 而不是 $\angle B$；这种相似常被称为“斜 A 型”。把乘积式化成比例式时，要让同一个三角形的两条边分别出现在分子（或分母）上。
+注意这里 $DE$ 与 $BC$ 一般并不平行（只有 $AB=AC$ 时才平行），$\angle ADE$ 对应的是 $\angle C$ 而不是 $\angle B$；这种相似常被称为“斜 A 型”。把乘积式化成比例式时，要让同一个三角形的两条边分别出现在分子（或分母）上。
 
 ## [open] 难度5
 如图，在 $\triangle ABC$ 中，$BC=12$，$BC$ 边上的高 $AD=8$。正方形 $PQMN$ 的顶点 $Q$、$M$ 在边 $BC$ 上，顶点 $P$、$N$ 分别在边 $AB$、$AC$ 上，$AD$ 交 $PN$ 于点 $K$。求正方形 $PQMN$ 的边长。

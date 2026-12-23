@@ -59,7 +59,7 @@ m-geo-views | 投影与三视图 | p-geo-solid | 平行投影、中心投影、�
 @domain m-stat | 统计与概率 | prob | 用数据说话，用概率刻画随机
 m-stat-collect | 数据的收集、整理与描述 | p-app-stats | 全面调查与抽样调查、频数分布直方图
 m-stat-central | 平均数、中位数与众数 | p-app-average, m-stat-collect | 加权平均数、三种集中量的选择
-m-stat-spread | 方差与数据的波动 | m-stat-central, m-num-real | 极差、方差、标准差、用样本估计总体
+m-stat-spread | 方差与数据的波动 | m-stat-central, m-num-real | 极差、方差、标准差、用样本估计总体、四分位数与箱线图、离差平方和
 m-stat-prob | 随机事件与概率 | p-app-chance | 必然、不可能、随机事件；等可能概率
 m-stat-enumerate | 用列举法求概率 | m-stat-prob | 列表法、树状图、放回与不放回
 m-stat-freq | 用频率估计概率 | m-stat-prob, m-stat-collect | 大量重复试验、频率的稳定性

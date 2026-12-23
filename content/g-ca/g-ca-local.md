@@ -67,7 +67,7 @@ $$\operatorname{Spec}A_{\mathfrak p}=\{\mathfrak q\in\operatorname{Spec}A:\ \mat
 最常用的是局部环 $(A,\mathfrak m,k)$ 上的推论：
 
 - 若 $N\subseteq M$，$M$ 有限生成且 $M=N+\mathfrak mM$，则 $M=N$（对 $M/N$ 用引理）。
-- $x_1,\dots,x_n$ 生成 $M$，当且仅当它们的像张成 $k$-线性空间 $M/\mathfrak mM$。于是 $M$ 的最少生成元个数等于 $\dim_k M/\mathfrak mM$，并且任意两组极小生成元个数相同。
+- 若 $M$ 有限生成，则 $x_1,\dots,x_n\in M$ 生成 $M$，当且仅当它们的像张成 $k$-线性空间 $M/\mathfrak mM$。于是 $M$ 的最少生成元个数等于 $\dim_k M/\mathfrak mM$，并且任意两组极小生成元个数相同。
 
 这把局部环上的模论问题化成了剩余域上的线性代数。“有限生成”不可去掉：$A=\Z_{(p)}$，$M=\Q$ 满足 $pM=M$ 而 $M\ne0$。
 
@@ -161,7 +161,7 @@ $k[[x]]$ 中常数项非零的幂级数都可逆，非单位全体恰是理想 $
 - (x) 若对每个素理想 $\mathfrak p$，$A_{\mathfrak p}$ 都是约化环，则 $A$ 是约化环
 
 ### 解析
-第一项是局部-整体原理。第二项：局部化正合，$(\ker\varphi)_{\mathfrak m}=\ker(\varphi_{\mathfrak m})=0$ 对所有 $\mathfrak m$ 成立，故 $\ker\varphi=0$。第四项：幂零根与局部化交换，$\mathfrak N(A)_{\mathfrak p}=\mathfrak N(A_{\mathfrak p})=0$，故 $\mathfrak N(A)=0$。第三项错：$A=k\times k$ 有两个极大理想，在每一个处的局部化都是域 $k$，但 $(1,0)(0,1)=0$，$A$ 不是整环。
+“每个 $M_{\mathfrak m}=0$ 推出 $M=0$”就是局部-整体原理。单射：局部化正合，$(\ker\varphi)_{\mathfrak m}=\ker(\varphi_{\mathfrak m})=0$ 对所有 $\mathfrak m$ 成立，故 $\ker\varphi=0$。约化：幂零根与局部化交换，$\mathfrak N(A)_{\mathfrak p}=\mathfrak N(A_{\mathfrak p})=0$，故 $\mathfrak N(A)=0$。“是整环”则不是局部性质：$A=k\times k$ 有两个极大理想，在每一个处的局部化都是域 $k$，但 $(1,0)(0,1)=0$，$A$ 不是整环。
 
 ## [choice] 难度3
 设 $A=k[x,y]/(xy)$，$\mathfrak q=(y)$。局部化 $A_{\mathfrak q}$ 同构于

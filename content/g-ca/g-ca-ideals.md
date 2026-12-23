@@ -160,7 +160,7 @@ $\R[x]/(x^4-1)$ 的素理想对应 $\R[x]$ 中包含 $(x^4-1)$ 的素理想。$\
 - ( ) 若 $V(I)=V(J)$，则 $I=J$
 
 ### 解析
-$\overline{\{\mathfrak p\}}=V(\mathfrak p)$，它等于 $\{\mathfrak p\}$ 当且仅当 $\mathfrak p$ 极大，第一项对。$D(f)=\varnothing$ 即 $f$ 属于所有素理想，即 $f\in\mathfrak N(A)$，第二项对。整环不是域时，泛点 $(0)$ 的闭包是全空间，任何非空开集都含 $(0)$，不可能 Hausdorff（如 $\operatorname{Spec}\Z$），第三项错。拟紧性由“$1$ 是有限个生成元的组合”得到，第四项对。$V(x^2)=V(x)$ 但 $(x^2)\neq(x)$，只能推出 $\sqrt I=\sqrt J$，第五项错。
+$\overline{\{\mathfrak p\}}=V(\mathfrak p)$，它等于 $\{\mathfrak p\}$ 当且仅当 $\mathfrak p$ 极大，所以闭点恰好是极大理想。$D(f)=\varnothing$ 即 $f$ 属于所有素理想，即 $f\in\mathfrak N(A)$，也就是 $f$ 幂零。整环不是域时，泛点 $(0)$ 的闭包是全空间，任何非空开集都含 $(0)$，不可能 Hausdorff（如 $\operatorname{Spec}\Z$），所以“整环的谱是 Hausdorff 空间”不对。拟紧性由“$1$ 是有限个生成元的组合”得到。$V(x^2)=V(x)$ 但 $(x^2)\neq(x)$，所以由 $V(I)=V(J)$ 只能推出 $\sqrt I=\sqrt J$，推不出 $I=J$。
 
 ## [choice] 难度3
 设 $k$ 是域。下列环中，幂零根与 Jacobson 根**不相等**的是
