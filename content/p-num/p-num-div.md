@@ -31,7 +31,7 @@ $$3\times4=12,\quad 4\times3=12,\quad 12\div3=4,\quad 12\div4=3$$
 各部分之间的关系是：
 
 - $\text{被除数}=\text{除数}\times\text{商}$；
-- $\text{除数}=\text{被除数}\div\text{商}$。
+- $\text{除数}=\text{被除数}\div\text{商}$（商不是 0 时）。
 
 ## 除法里的 0
 

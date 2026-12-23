@@ -14,9 +14,9 @@ p-num-mixed | 四则混合运算 | p-num-multi | 运算顺序、括号的作用
 p-num-laws | 运算定律与简便计算 | p-num-mixed | 交换律、结合律、分配律、凑整与拆分
 p-num-factor | 因数与倍数 | p-num-div | 找因数、找倍数、个数有限与无限
 p-num-parity | 奇偶性与整除特征 | p-num-factor | 2、3、5、9 的整除特征，奇偶运算规律
-p-num-prime | 质数、合数与分解质因数 | p-num-factor | 100 以内质数表、短除法
+p-num-prime | 质数、合数与分解质因数 | p-num-parity | 100 以内质数表、短除法
 p-num-gcdlcm | 最大公因数与最小公倍数 | p-num-prime | 列举法、短除法、互质
-p-num-negative | 负数的初步认识 | p-num-place | 相反意义的量、温度与海拔、数轴初步
+p-num-negative | 负数的初步认识 | p-num-addsub | 相反意义的量、温度与海拔、数轴初步
 p-num-estimate | 估算 | p-num-place, p-num-mixed | 往大估往小估、估算在购物与测量中的应用
 
 @domain p-frac | 分数、小数与比例 | alg | 从“一个整体的几分之几”到比和比例
@@ -27,7 +27,7 @@ p-frac-muldiv | 分数乘除法 | p-frac-addsub, p-num-mul | 分数乘法的意�
 p-frac-decimal | 小数的意义与性质 | p-num-place, p-frac-concept | 小数数位、小数点移动引起的大小变化、比较大小
 p-frac-decops | 小数四则运算 | p-frac-decimal, p-num-multi | 小数点对齐、积与商的小数位数、取近似值
 p-frac-convert | 分数、小数互化与循环小数 | p-frac-decops, p-frac-property | 有限小数的判定、循环节
-p-frac-percent | 百分数及其应用 | p-frac-convert | 折扣、成数、税率、利率、增长率
+p-frac-percent | 百分数及其应用 | p-frac-convert, p-frac-muldiv | 折扣、成数、税率、利率、增长率
 p-frac-ratio | 比与比例 | p-frac-muldiv | 比的基本性质、化简比、比例的基本性质、解比例
 p-frac-proportion | 正比例与反比例 | p-frac-ratio | 判断两种量成什么比例、图像初步
 p-frac-scale | 比例尺与按比分配 | p-frac-ratio, p-app-measure | 图上距离与实际距离、按比例分配问题
