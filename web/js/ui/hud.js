@@ -136,7 +136,9 @@ export function createHud({ graph, store, scene, actions }) {
     const r = owner.getBoundingClientRect();
     const w = pop.offsetWidth;
     const hgt = pop.offsetHeight;
-    const left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+    // 右侧面板打开时，浮层留在没被盖住的区域里
+    const covered = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--covered')) || 0;
+    const left = Math.max(12, Math.min(window.innerWidth - covered - w - 12, r.left + r.width / 2 - w / 2));
     const below = r.top < window.innerHeight / 2;
     pop.style.left = left + 'px';
     pop.style.top = (below ? r.bottom + 8 : r.top - hgt - 8) + 'px';
