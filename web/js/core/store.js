@@ -71,6 +71,7 @@ export function createStore(graph, storage = globalThis.localStorage) {
   }
 
   function withDiff(ids, mutate, extra = {}) {
+    ids = ids.filter((id) => graph.byId.has(id)); // 忽略图谱里已不存在的知识点
     const nodes = ids.map((id) => graph.byId.get(id));
     const edgeSet = new Set(nodes.flatMap((n) => [...n.inEdges, ...n.outEdges]));
     const wasActive = new Map([...edgeSet].map((e) => [e, edgeActive(e)]));
@@ -178,7 +179,9 @@ export function createStore(graph, storage = globalThis.localStorage) {
     },
     export: () => JSON.stringify(state),
     import(json) {
-      state = { nodes: {}, days: {}, correct: 0, wrong: 0, ...JSON.parse(json) };
+      const data = JSON.parse(json);
+      if (!data || typeof data !== 'object' || Array.isArray(data) || !data.nodes || typeof data.nodes !== 'object') throw new Error('不是数脉的进度文件');
+      state = { nodes: {}, days: {}, correct: 0, wrong: 0, ...data };
       emit({ ids: graph.nodes.map((n) => n.id), newSynapses: [], newlyMastered: [], reset: true });
     },
   };
