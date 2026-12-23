@@ -27,7 +27,7 @@ const CURVE_GLSL = /* glsl */ `
 const NODE_VERT = /* glsl */ `
   attribute vec3 aPosA; attribute vec3 aPosB; attribute vec3 aColor;
   attribute float aSize; attribute float aBirth; attribute float aSeed; attribute vec4 aState;
-  uniform float uTime, uMorph, uGrowth, uScale, uFar;
+  uniform float uTime, uMorph, uGrowth, uScale, uFar, uDpr;
   varying vec3 vColor; varying vec4 vState; varying float vFlash; varying float vDepth; varying float vSeed;
   void main() {
     vec3 p = mix(aPosA, aPosB, uMorph);
@@ -39,7 +39,7 @@ const NODE_VERT = /* glsl */ `
     float lit = aState.x;
     float grow = 0.62 + 0.5 * lit + 0.55 * vFlash + (aState.z > 0.5 ? 0.3 : 0.0);
     float ps = aSize * grow * pop * born * uScale / max(-mv.z, 1.0) * 4.6;
-    gl_PointSize = min(ps, 110.0);
+    gl_PointSize = min(ps, 110.0) * uDpr;
     gl_Position = projectionMatrix * mv;
     vColor = aColor; vState = aState; vSeed = aSeed;
     // 镜头贴近时光点占的像素多，按面积压低亮度，免得辉光糊成一片
@@ -48,7 +48,7 @@ const NODE_VERT = /* glsl */ `
 `;
 
 const NODE_FRAG = /* glsl */ `
-  uniform float uTime;
+  uniform float uTime, uCalm;
   varying vec3 vColor; varying vec4 vState; varying float vFlash; varying float vDepth; varying float vSeed;
   void main() {
     vec2 uv = gl_PointCoord * 2.0 - 1.0;
@@ -64,7 +64,7 @@ const NODE_FRAG = /* glsl */ `
     float b;
     if (status > 2.5) {
       // 已点亮：亮核 + 光晕，随记忆保持率明暗
-      b = core * (0.75 + 0.65 * lit) + halo * (0.10 + 0.22 * lit) + ring * 0.25;
+      b = core * (0.75 + 0.65 * lit) + halo * (0.10 + 0.22 * lit) * uCalm + ring * 0.25;
     } else if (status > 1.5) {
       // 学习中：细胞体按掌握度填充
       b = body * (0.18 + 0.9 * lit) + ring * 0.75 + halo * 0.18 * lit;
@@ -76,7 +76,7 @@ const NODE_FRAG = /* glsl */ `
       // 尚未触及：只有一圈暗淡的膜
       b = ring * 0.5 + body * 0.11 + halo * 0.06;
     }
-    b += vFlash * (core * 2.0 + halo * 0.9);
+    b += vFlash * (core * 2.0 + halo * 0.9) * mix(0.45, 1.0, uCalm);
     if (hl > 0.5) b = b * 1.2 + ring * 0.4 + halo * 0.12;
     if (hl < -0.5) b *= 0.34;
     vec3 col = mix(vColor, vec3(1.0), clamp(core * (0.2 + 0.3 * lit) * step(1.5, status) + vFlash * 0.5, 0.0, 0.8));
@@ -113,7 +113,7 @@ const EDGE_VERT = /* glsl */ `
 `;
 
 const EDGE_FRAG = /* glsl */ `
-  uniform float uTime, uGrowth;
+  uniform float uTime, uGrowth, uCalm;
   varying float vT; varying float vSide; varying vec3 vC0; varying vec3 vC1; varying vec2 vGrow; varying vec3 vState; varying float vDepth;
   void main() {
     float front = clamp((uGrowth - vGrow.x) / vGrow.y, 0.0, 1.0);
@@ -122,7 +122,7 @@ const EDGE_FRAG = /* glsl */ `
     vec3 col = mix(vC0, vC1, vT);
     float s = vState.x;
     float hl = vState.y;
-    float base = 0.15 + 0.16 * s;
+    float base = 0.15 + 0.16 * s * uCalm;
     // 生长锥：正在延伸的末端发亮
     float tip = front < 1.0 ? exp(-pow((front - vT) * 20.0, 2.0)) * 1.8 : 0.0;
     // 动作电位：只在训练出来的突触上传导，强度越高发放越频繁
@@ -132,7 +132,7 @@ const EDGE_FRAG = /* glsl */ `
     float fires = step(0.5 - 0.35 * s, fract(sin(floor(cyc) * 12.9898 + vState.z * 78.233) * 43758.5453));
     float head = exp(-pow((vT - ph) * 15.0, 2.0));
     float tail = exp(-max(ph - vT, 0.0) * 7.0) * step(vT, ph) * 0.35;
-    float pulse = (head * 1.5 + tail * 0.8) * fires * live;
+    float pulse = (head * 1.5 + tail * 0.8 * uCalm) * fires * live * mix(0.4, 1.0, uCalm);
     // 高亮路径：持续的引导光
     float guide = hl > 0.5 ? 0.22 + 0.85 * exp(-pow((vT - fract(uTime * 0.55 + vState.z)) * 8.0, 2.0)) : 0.0;
     float dim = hl < -0.5 ? 0.3 : 1.0;
@@ -144,7 +144,7 @@ const EDGE_FRAG = /* glsl */ `
 const SIGNAL_VERT = /* glsl */ `
   attribute vec3 aA0; attribute vec3 aB0; attribute vec3 aA1; attribute vec3 aB1; attribute vec3 aRand;
   attribute vec3 aColor; attribute vec3 aTime; // 出发时刻、历时、大小
-  uniform float uTime, uMorph, uScale;
+  uniform float uTime, uMorph, uScale, uDpr;
   varying vec3 vColor; varying float vLife;
   ${CURVE_GLSL}
   void main() {
@@ -154,7 +154,7 @@ const SIGNAL_VERT = /* glsl */ `
     vec3 p = bezier(mix(aA0, aA1, uMorph), mix(aB0, aB1, uMorph), aRand, e);
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     float ps = aTime.z * uScale / max(-mv.z, 1.0) * (0.7 + 0.6 * sin(t * 3.14159));
-    gl_PointSize = min(ps, 60.0);
+    gl_PointSize = min(ps, 60.0) * uDpr;
     gl_Position = projectionMatrix * mv;
     vColor = aColor; vLife = sin(t * 3.14159) * clamp(24.0 / max(ps, 1.0), 0.3, 1.0);
   }
@@ -210,6 +210,8 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
     uGrowth: { value: reducedMotion ? 1.2 : 0 },
     uScale: { value: 1 },
     uFar: { value: 330 },
+    uDpr: { value: renderer.getPixelRatio() / 2 }, // 点的大小按 2 倍屏调的，其他像素比折算过去
+    uCalm: { value: 1 }, // 点亮的多了就收敛光晕，见 refresh()
     uRes: { value: new THREE.Vector2(1, 1) },
   };
   const additive = { blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true };
@@ -357,7 +359,7 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
     dustGeo,
     new THREE.ShaderMaterial({
       uniforms,
-      vertexShader: 'uniform float uScale; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(0.6 * uScale / max(-mv.z, 1.0), 1.0, 3.0); gl_Position = projectionMatrix * mv; }',
+      vertexShader: 'uniform float uScale, uDpr; void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = max(1.0, clamp(0.6 * uScale / max(-mv.z, 1.0), 1.0, 3.0) * uDpr); gl_Position = projectionMatrix * mv; }',
       fragmentShader: 'void main() { float r = length(gl_PointCoord * 2.0 - 1.0); if (r > 1.0) discard; gl_FragColor = vec4(vec3(0.30, 0.37, 0.62) * 0.4 * (1.0 - r), 1.0); }',
       ...additive,
     }),
@@ -395,9 +397,11 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
   let selected = null;
 
   function refresh() {
+    let lit = 0;
     for (const n of graph.nodes) {
       const k = n.i * 4;
       nodeState[k] = store.effective(n.id);
+      lit += store.isMastered(n.id) ? 1 : 0;
       nodeState[k + 1] = STATUS_CODE[store.status(n.id)];
       let hl = 0;
       if (focusNodes) hl = focusNodes.has(n) ? 1 : -1;
@@ -405,6 +409,11 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
       nodeState[k + 2] = hl;
     }
     nodeGeo.attributes.aState.needsUpdate = true;
+    // 点亮得越多，单个光点越要收敛，否则几百个光晕叠加成一片白，标签也看不清
+    const share = lit / N;
+    uniforms.uCalm.value = 1 / (1 + 4 * share);
+    bloom.strength = 0.8 / (1 + 2.6 * share);
+    bloom.threshold = 0.16 + 0.22 * share;
     for (const e of graph.edges) {
       const s = store.edgeStrength(e);
       let hl = 0;
@@ -792,12 +801,32 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
 
   const v3 = new THREE.Vector3();
   const clock = new THREE.Clock();
+  // 画面跟不上时逐级降低渲染分辨率（只降不升，避免来回跳）
+  let pixelRatio = renderer.getPixelRatio();
+  let slowSum = 0;
+  let slowCount = 0;
+  function adaptQuality(dt) {
+    if (document.hidden || dt >= 0.1 || pixelRatio <= 1) return;
+    slowSum += dt;
+    if (++slowCount < 90) return;
+    if (slowSum / slowCount > 0.024) {
+      pixelRatio = Math.max(1, pixelRatio - 0.25);
+      renderer.setPixelRatio(pixelRatio);
+      composer.setPixelRatio(pixelRatio);
+      uniforms.uDpr.value = pixelRatio / 2;
+      resize();
+    }
+    slowSum = 0;
+    slowCount = 0;
+  }
+
   let running = true;
   let frame = 0;
   function tick() {
     if (!running) return;
     requestAnimationFrame(tick);
     const dt = Math.min(clock.getDelta(), 0.1);
+    adaptQuality(dt);
     uniforms.uTime.value += dt;
     const now = performance.now();
     for (const t of [...tweens]) {

@@ -8,6 +8,8 @@ import { createHud } from './ui/hud.js';
 
 const boot = document.getElementById('boot');
 
+const RULER_W = 100; // 左侧学段标尺占的宽度
+
 async function start() {
   const graph = await loadGraph();
   const store = createStore(graph);
@@ -84,11 +86,19 @@ async function start() {
     scene.select(n);
     focusOn(n);
     panel.open(n, { tab });
-    scene.setInset(window.innerWidth > 900 ? panel.width : 0);
+    coverRight(panel.width);
     if (fly) scene.flyToNode(n);
     // 点已点亮的神经元会让它放电，信号沿训练出来的突触向后传
     if (store.isMastered(n.id)) scene.fire(n, { power: 0.6 });
     if (location.hash !== `#/${n.id}`) history.replaceState(null, '', `#/${n.id}`);
+  }
+
+  /** 右侧面板占掉 w 像素后，镜头中心和提示条都让到剩下的区域中间（宽屏左边还有学段标尺）。 */
+  function coverRight(w) {
+    const wide = window.innerWidth > 900;
+    const covered = wide ? w : 0;
+    scene.setInset(covered ? covered - RULER_W : 0);
+    document.documentElement.style.setProperty('--covered', `${covered}px`);
   }
 
   function openDomain(d) {
@@ -102,7 +112,7 @@ async function start() {
     const set = new Set(d.nodes);
     scene.focus(set, graph.edges.filter((e) => set.has(e.from) && set.has(e.to)));
     panel.openDomain(d);
-    scene.setInset(window.innerWidth > 900 ? panel.width : 0);
+    coverRight(panel.width);
     scene.flyToDomain(d);
     if (location.hash !== `#/${d.id}`) history.replaceState(null, '', `#/${d.id}`);
   }
@@ -116,7 +126,7 @@ async function start() {
     scene.select(null);
     scene.focus(null);
     panel.close();
-    scene.setInset(0);
+    coverRight(0);
     history.replaceState(null, '', location.pathname + location.search);
   }
 
@@ -145,7 +155,7 @@ async function start() {
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && (selected || domainOpen) && !/input|textarea/i.test(document.activeElement.tagName)) deselect();
   });
-  window.addEventListener('resize', () => scene.setInset((selected || domainOpen) && window.innerWidth > 900 ? panel.width : 0));
+  window.addEventListener('resize', () => coverRight(selected || domainOpen ? panel.width : 0));
   window.addEventListener('hashchange', () => {
     const key = location.hash.replace(/^#\//, '');
     const n = graph.byId.get(key);
