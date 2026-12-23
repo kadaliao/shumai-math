@@ -107,7 +107,7 @@ $$r\longmapsto\frac{\operatorname{Vol}B(p,r)}{V_k(r)}$$
 
 ## 例 1：哪些流形戴不上正 Ricci 曲率的度量
 
-证明环面 $T^n$（$n\ge1$）和 $S^1\times S^2$ 上都不存在 Ricci 曲率处处为正的黎曼度量。
+证明环面 $T^n$（$n\ge2$）和 $S^1\times S^2$ 上都不存在 Ricci 曲率处处为正的黎曼度量。
 
 ### 解
 

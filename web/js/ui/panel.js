@@ -10,7 +10,7 @@ function fitMath(root) {
     if (k.parentElement.classList.contains('katex-display')) continue;
     const box = k.closest('p, li, td, h2, h3, h4, .option, .stem') || root;
     const max = box.clientWidth;
-    if (max && [...k.querySelectorAll('.base')].some((b) => b.offsetWidth > max)) wide.push(k);
+    if (max && [...k.querySelectorAll('.katex-html > *')].some((b) => b.offsetWidth > max)) wide.push(k);
   }
   for (const k of wide) k.classList.add('is-wide');
 }
@@ -115,7 +115,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
     if (bodyEl) bodyEl.replaceWith(body);
     else root.append(body);
     bodyEl = body;
-    requestAnimationFrame(() => fitMath(body));
+    setTimeout(() => fitMath(body)); // 不用 requestAnimationFrame：页面在后台时它不触发
     if (tab === 'path') return renderPath(body);
     if (!node.ready) {
       body.append(h('p', { class: 'placeholder' }, '这个知识点的讲解和题库还在编写中。'), h('p', { class: 'rich' }, `它将会讲：${node.hint || node.title}。`));
@@ -152,6 +152,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
           'aria-expanded': 'false',
           onclick: () => {
             sol.hidden = !sol.hidden;
+            if (!sol.hidden) fitMath(sol);
             btn.textContent = sol.hidden ? '看解答' : '收起解答';
             btn.setAttribute('aria-expanded', String(!sol.hidden));
           },

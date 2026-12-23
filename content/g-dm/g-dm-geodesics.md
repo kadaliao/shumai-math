@@ -41,7 +41,7 @@ $$\exp_p:\mathcal E_p\to M,\qquad\exp_p(v)=\gamma_v(1).$$
 - $g_{ij}(0)=\delta_{ij}$，$\partial_kg_{ij}(0)=0$，$\Gamma^k_{ij}(0)=0$；
 - 二阶项由曲率给出：$g_{ij}(x)=\delta_{ij}-\frac13R_{iklj}\,x^kx^l+O(|x|^3)$。
 
-所以度量在一点处总能“一阶地”化为欧氏度量，真正的障碍出现在二阶——那就是曲率。$\exp_p$ 在以 $0$ 为心、半径 $\varepsilon$ 的球上是微分同胚的最大 $\varepsilon$ 称为 $p$ 处的**单射半径**。
+所以度量在一点处总能“一阶地”化为欧氏度量，真正的障碍出现在二阶——那就是曲率。使 $\exp_p$ 在以 $0$ 为心、半径 $\varepsilon$ 的开球上是到其像的微分同胚的 $\varepsilon$ 的上确界（可以是 $+\infty$），称为 $p$ 处的**单射半径**。
 
 ## Gauss 引理与局部最短性
 
@@ -91,7 +91,7 @@ $$D_t^2J+R(J,\dot\gamma)\dot\gamma=0.$$
 
 推导：$D_t^2\partial_s\Gamma=D_tD_s\partial_t\Gamma=D_sD_t\partial_t\Gamma+R(\partial_t\Gamma,\partial_s\Gamma)\partial_t\Gamma$，第一项因测地线方程为零，再用 $R(X,Y)=-R(Y,X)$。沿 $\gamma$ 满足该方程的向量场称为 **Jacobi 场**。
 
-- 这是二阶线性常微分方程组：Jacobi 场由 $J(0)$、$D_tJ(0)$ 唯一决定，全体构成 $2n$ 维空间；每个 Jacobi 场都是某个测地线变分的变分场。
+- 这是二阶线性常微分方程组：Jacobi 场由 $J(0)$、$D_tJ(0)$ 唯一决定，全体构成 $2n$ 维空间；当 $\gamma$ 定义在紧区间上或 $M$ 完备时，每个 Jacobi 场都是某个测地线变分的变分场。
 - $\dot\gamma$ 与 $t\dot\gamma$ 是（平凡的）切向 Jacobi 场；与 $\dot\gamma$ 处处垂直的称为法 Jacobi 场。
 - 满足 $J(0)=0$、$D_tJ(0)=w$ 的 Jacobi 场是 $J(t)=\dd(\exp_p)_{tv}(tw)$：**Jacobi 场就是指数映射的微分**。
 - **常曲率 $\kappa$** 时，沿单位速测地线，$J(0)=0$ 的法 Jacobi 场为 $J(t)=s_\kappa(t)E(t)$，其中 $E$ 是沿 $\gamma$ 平行的法向量场，
@@ -110,7 +110,7 @@ $$s_\kappa(t)=\begin{cases}\dfrac{\sin(\sqrt\kappa\,t)}{\sqrt\kappa},&\kappa>0,\
 
 ## 例 1：球面的测地线与指数映射
 
-对单位球面 $S^n\subset\R^{n+1}$，求过 $p$、初速度为 $v\in T_pS^n$（$v\perp p$）的测地线，写出 $\exp_p$，并找出共轭点。
+对单位球面 $S^n\subset\R^{n+1}$，求过 $p$、初速度为 $v\in T_pS^n$（$v\perp p$）的测地线，写出 $\exp_p$，并（对 $n\ge2$）找出共轭点。
 
 ### 解
 
@@ -203,7 +203,7 @@ $$\text{周长}=\int_0^{2\pi}|c'(\theta)|\,\dd\theta=2\pi\,s_\kappa(r).$$
 - ( ) 任意两点之间都存在最短测地线
 
 ### 解析
-前三条正是 Hopf–Rinow 定理中的等价条件。紧性蕴含完备，但完备不必紧（$\R^n$）。“任意两点有最短测地线”是完备性的推论而非等价条件：欧氏开圆盘中任意两点由线段（最短测地线）相连，但它不完备。
+“每条测地线都可以延拓到整个 $\R$”“有界闭子集都是紧的”“某一点的 $\exp_p$ 在整个 $T_pM$ 上有定义”正是 Hopf–Rinow 定理中的等价条件。紧性蕴含完备，但完备不必紧（$\R^n$）。“任意两点有最短测地线”是完备性的推论而非等价条件：欧氏开圆盘中任意两点由线段（最短测地线）相连，但它不完备。
 
 ## [tf] 难度3
 如果连通黎曼流形上任意两点都能用一条最短测地线连接，那么它是完备的。

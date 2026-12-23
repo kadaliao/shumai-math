@@ -183,7 +183,7 @@ $H(X)=\frac12\log_22+\frac14\log_24+\frac14\log_24=\frac12+\frac12+\frac12=\frac
 - ( ) $2,2,2,2,3$
 
 ### 解析
-由 Kraft 不等式，需要 $\sum2^{-\ell_i}\le1$。四组的和分别是 $\frac12+\frac14+\frac18+\frac18=1$、$\frac12+\frac14+\frac14+\frac18=\frac98$、$\frac12+\frac12+\frac14=\frac54$、$4\cdot\frac14+\frac18=\frac98$。只有第一组不超过 $1$，对应前缀码 $0,10,110,111$。
+由 Kraft 不等式，需要 $\sum2^{-\ell_i}\le1$。码长 $1,2,3,3$ 的和是 $\frac12+\frac14+\frac18+\frac18=1$，满足条件，对应前缀码 $0,10,110,111$。其余各组都超过 $1$：$1,2,2,3$ 是 $\frac12+\frac14+\frac14+\frac18=\frac98$，$1,1,2$ 是 $\frac12+\frac12+\frac14=\frac54$，$2,2,2,2,3$ 是 $4\cdot\frac14+\frac18=\frac98$。
 
 ## [fill] 难度2
 擦除概率为 $\frac14$ 的二元擦除信道的容量是 ____ 比特每次使用。
@@ -241,7 +241,7 @@ $C=1-h(p)$，而 $h(p)=h(1-p)$，所以 $p=0.9$ 与 $p=0.1$ 的容量相同（�
 - ( ) $H(X\mid Y)=H(Y\mid X)$
 
 ### 解析
-第一项是次可加性，等价于 $I(X;Y)\ge0$。第二项：互信息的三个表达式关于 $X,Y$ 对称。第四项：$H(X)=H(X,f(X))=H(f(X))+H(X\mid f(X))\ge H(f(X))$。第三项错：例如 $p=\bigl(\frac12,\frac12\bigr)$、$q=\bigl(\frac14,\frac34\bigr)$ 时 $D(p\|q)\approx0.208$ 而 $D(q\|p)\approx0.189$。第五项错：$H(X\mid Y)-H(Y\mid X)=H(X)-H(Y)$，一般不为零。
+$H(X,Y)\le H(X)+H(Y)$ 是次可加性，等价于 $I(X;Y)\ge0$；互信息的表达式关于 $X,Y$ 对称。对函数 $f$，$H(X)=H(X,f(X))=H(f(X))+H(X\mid f(X))\ge H(f(X))$。相对熵不对称：例如 $p=\bigl(\frac12,\frac12\bigr)$、$q=\bigl(\frac14,\frac34\bigr)$ 时 $D(p\|q)\approx0.208$ 而 $D(q\|p)\approx0.189$。两个条件熵一般也不相等：$H(X\mid Y)-H(Y\mid X)=H(X)-H(Y)$，一般不为零。
 
 ## [open] 难度3
 证明 Gibbs 不等式 $D(p\,\|\,q)\ge0$，并由此推出 $H(X)\le\log_2|\mathcal X|$。

@@ -105,7 +105,7 @@ $\nabla_X$ 可唯一地延拓到所有张量场上，使得它对函数是 $X f$
 
 $$(\nabla_X\omega)(Y)=X(\omega(Y))-\omega(\nabla_XY),\qquad(\nabla_Xg)(Y,Z)=X\,g(Y,Z)-g(\nabla_XY,Z)-g(Y,\nabla_XZ).$$
 
-于是“与度量相容”等价于 $\nabla g=0$。函数的**Hessian** 是 $\nabla^2f=\nabla\dd f$，$\nabla^2f(X,Y)=X(Yf)-(\nabla_XY)f$；它对称当且仅当联络无挠。Hessian 关于 $g$ 的迹是 **Laplace–Beltrami 算子** $\Delta f=g^{ij}(\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf)$。
+于是“与度量相容”等价于 $\nabla g=0$。函数的**Hessian** 是 $\nabla^2f=\nabla\dd f$，$\nabla^2f(X,Y)=X(Yf)-(\nabla_XY)f$；它对称当且仅当联络无挠。Hessian 关于 $g$ 的迹是 **Laplace–Beltrami 算子** $\Delta f=g^{ij}(\partial_i\partial_jf-\Gamma^k_{ij}\partial_kf)$。（这里取“Hessian 的迹”这一符号，在 $\R^n$ 上就是 $\sum_i\partial_i^2f$；Hodge 理论中的 $\Delta=\dd\delta+\delta\dd$ 在函数上与它相差一个负号。）
 
 # 例题
 
@@ -221,7 +221,7 @@ $g_{rr}=1$，$g_{\theta\theta}=r^2$。$\Gamma^r_{\theta\theta}=\frac12g^{rr}(2\p
 - ( ) $M$ 上无挠的联络只有 $\nabla$ 一个
 
 ### 解析
-联络对下标变元函数线性，对被求导的变元满足 Leibniz 法则 $\nabla_X(fY)=(Xf)Y+f\nabla_XY$，所以第一条对、第二条错。两个联络相减时 $(Xf)Y$ 项抵消，差是函数双线性的，故为张量。与度量相容推出 $\frac{\dd}{\dd t}\langle V,W\rangle=0$ 对平行的 $V,W$ 成立。最后一条错：给 $\nabla$ 加上任何对称的 $(1,2)$ 张量 $S(X,Y)=S(Y,X)$ 仍是无挠联络，唯一性需要同时要求与度量相容。
+联络对下标变元函数线性，对被求导的变元满足 Leibniz 法则 $\nabla_X(fY)=(Xf)Y+f\nabla_XY$，所以 $\nabla_{fX}Y=f\,\nabla_XY$ 成立，而 $\nabla_X(fY)=f\,\nabla_XY$ 漏掉了 $(Xf)Y$。两个联络相减时 $(Xf)Y$ 项抵消，差是函数双线性的，故为张量。与度量相容推出 $\frac{\dd}{\dd t}\langle V,W\rangle=0$ 对平行的 $V,W$ 成立。“无挠的联络只有 $\nabla$ 一个”不对：给 $\nabla$ 加上任何对称的 $(1,2)$ 张量 $S(X,Y)=S(Y,X)$ 仍是无挠联络，唯一性需要同时要求与度量相容。
 
 ## [open] 难度3
 设 $\nabla$ 与黎曼度量相容，$V,W$ 是沿曲线 $\gamma$ 的平行向量场。证明 $\langle V,W\rangle$ 沿 $\gamma$ 为常数，从而平行移动 $P^\gamma_{t_0t_1}$ 是线性等距。

@@ -59,7 +59,7 @@ $$(\dd\alpha,\beta)=(\alpha,\delta\beta).$$
 
 **定义** $\Delta=\dd\delta+\delta\dd:\Omega^k(M)\to\Omega^k(M)$，称为 **Hodge Laplace 算子**（Laplace–de Rham 算子）。
 
-- 在函数上 $\Delta f=\delta\dd f=-\operatorname{div}\operatorname{grad}f$，是上一节 Laplace–Beltrami 算子的**相反数**（几何学家的符号约定，使 $\Delta$ 非负）。在 $\R^n$ 上 $\Delta(f\,\dd x^I)=-\big(\sum_i\partial_i^2f\big)\dd x^I$。
+- 在函数上 $\Delta f=\delta\dd f=-\operatorname{div}\operatorname{grad}f$，是“黎曼度量与 Levi-Civita 联络”中定义的 Laplace–Beltrami 算子（Hessian 的迹）的**相反数**（几何学家的符号约定，使 $\Delta$ 非负）。在 $\R^n$ 上 $\Delta(f\,\dd x^I)=-\big(\sum_i\partial_i^2f\big)\dd x^I$。
 - $\Delta$ 与 $\dd$、$\delta$、$*$ 都交换。
 - 自伴且非负：$(\Delta\alpha,\beta)=(\alpha,\Delta\beta)$，
 
@@ -111,12 +111,12 @@ $$\Delta\omega=\nabla^*\nabla\omega+Ric(\omega^\sharp,\cdot).$$
 
 $$0=(\Delta\omega,\omega)=\|\nabla\omega\|^2+\int_MRic(\omega^\sharp,\omega^\sharp)\,\dd V.$$
 
-**定理（Bochner）** 设 $M$ 是紧定向黎曼流形。
+**定理（Bochner）** 设 $M$ 是连通的紧定向黎曼流形。
 
 - 若 $Ric\ge0$，则每个调和 $1$-形式都平行（$\nabla\omega=0$），因此 $b_1(M)\le n$；
 - 若 $Ric\ge0$ 且在某一点 $Ric>0$，则 $b_1(M)=0$。
 
-平坦环面 $T^n$ 取到 $b_1=n$。第二条与 Bonnet–Myers 定理（$\pi_1$ 有限）相容，但证明方法完全不同：这是“曲率 $\Rightarrow$ 消没”的原型，同样的手法在复几何中给出 Kodaira 消没定理。
+平坦环面 $T^n$ 取到 $b_1=n$。$b_1=0$ 这一结论与 Bonnet–Myers 定理（$\pi_1$ 有限）相容，但证明方法完全不同：这是“曲率 $\Rightarrow$ 消没”的原型，同样的手法在复几何中给出 Kodaira 消没定理。
 
 # 例题
 
@@ -173,11 +173,11 @@ $$\chi(M)=\sum_{k=0}^n(-1)^kb_k$$
 
 # 易错点
 
-- 忘记 $*$、$\delta$、$\Delta$ 都依赖度量（$*$ 还依赖定向）。上同调类是拓扑的，调和代表是几何的；换一个度量，调和形式空间作为 $\Omega^k$ 的子空间会变，只有维数不变。
+- 忘记 $*$、$\delta$、$\Delta$ 都依赖度量（$*$ 还依赖定向）。上同调类是拓扑的，调和代表是几何的；换一个度量，调和形式空间作为 $\Omega^k$ 的子空间一般会变，只有维数不变。
 - 把“调和 $\Leftrightarrow$ 闭且余闭”用到非紧流形上。证明用到分部积分没有边界项；$\R$ 上的 $f(x)=x$ 调和而不闭。
 - 余微分的符号记错。$\delta=(-1)^{n(k+1)+1}*\dd*$；偶数维时恒为 $-*\dd*$，奇数维时符号随 $k$ 变化。
 - 混淆两种 Laplace 算子的符号。Hodge Laplace 算子在函数上是 $-\operatorname{div}\operatorname{grad}$，谱非负；分析里常用的 $\sum\partial_i^2$ 与它差一个负号。
-- 认为两个调和形式的楔积仍然调和。一般不对（高亏格曲面上就有反例）；只有在环面、紧对称空间等特殊情形成立。
+- 认为两个调和形式的楔积仍然调和。一般不对（高亏格曲面上就有反例）；在平坦环面、紧对称空间等特殊情形才成立。
 
 # 题库
 
@@ -234,7 +234,7 @@ $0=(\Delta\omega,\omega)=(\dd\delta\omega,\omega)+(\delta\dd\omega,\omega)=\|\de
 - ( ) 每个闭形式都是调和形式
 
 ### 解析
-$\delta$ 是 $\dd$ 的伴随，所以 $\Delta$ 自伴且 $(\Delta\omega,\omega)=\|\dd\omega\|^2+\|\delta\omega\|^2\ge0$，由此也得第三条。$*$ 把 $\dd$ 与 $\delta$ 互换（差符号），故与 $\Delta$ 交换。调和形式空间的维数等于 Betti 数 $b_k$，是拓扑不变量，与度量无关（空间本身才依赖度量）。闭形式未必余闭：非零的恰当形式 $\dd\eta$ 闭但与 $\mathcal H^k$ 正交，不是调和的。
+$\delta$ 是 $\dd$ 的伴随，所以 $\Delta$ 自伴且 $(\Delta\omega,\omega)=\|\dd\omega\|^2+\|\delta\omega\|^2\ge0$，由此也得：$\Delta\omega=0$ 当且仅当 $\dd\omega=0$ 且 $\delta\omega=0$。$*$ 把 $\dd$ 与 $\delta$ 互换（差符号），故与 $\Delta$ 交换。调和形式空间的维数等于 Betti 数 $b_k$，是拓扑不变量，与度量无关（空间本身才依赖度量）。闭形式未必余闭：非零的恰当形式 $\dd\eta$ 闭但与 $\mathcal H^k$ 正交，不是调和的。
 
 ## [choice] 难度3
 设 $M$ 是紧致连通定向的黎曼流形，Ricci 曲率处处为正。Bochner 技巧直接给出的结论是

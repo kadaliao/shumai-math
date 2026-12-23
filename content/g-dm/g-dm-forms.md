@@ -161,7 +161,7 @@ $$\int_{S^2}\omega=\int_B3\,\dd x\wedge\dd y\wedge\dd z=3\cdot\frac{4\pi}{3}=4\p
 - 认为 $\alpha\wedge\alpha=0$ 永远成立。这只对奇数次形式成立；$\alpha=\dd x^1\wedge\dd x^2+\dd x^3\wedge\dd x^4$ 满足 $\alpha\wedge\alpha=2\,\dd x^1\wedge\dd x^2\wedge\dd x^3\wedge\dd x^4\ne0$。
 - Leibniz 法则漏掉符号 $(-1)^k$。$\dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta+(-1)^{\deg\alpha}\alpha\wedge\dd\beta$，内乘 $\iota_X$ 也有同样的符号；Lie 导数 $\mathcal L_X$ 是偶次的，没有符号。
 - 在不可定向流形上积分 $n$-形式，或用 Stokes 定理时不管边界定向。定向弄反，结果差一个负号；下半球面的“外法向”朝下，对应的 $\dd x\wedge\dd y$ 是负定向。
-- 把“闭”当成“恰当”。$\R^2\setminus\{0\}$ 上的 $\dd\theta$ 闭而不恰当；闭形式只在可缩的区域上保证恰当（Poincaré 引理）。
+- 把“闭”当成“恰当”。$\R^2\setminus\{0\}$ 上的 $\dd\theta$ 闭而不恰当；Poincaré 引理只对可缩的区域保证（次数 $\ge1$ 的）闭形式恰当，其他区域要看上同调。
 - 用 Cartan 公式时只算一项。$\dd\omega\ne0$ 时 $\iota_X\dd\omega$ 不能丢；$\omega$ 是函数时 $\iota_X\omega=0$，只剩 $\iota_X\dd f=Xf$。
 
 # 题库
@@ -210,7 +210,7 @@ $\mathbb{RP}^n=S^n/\{\pm1\}$ 可定向当且仅当对径映射保持 $S^n$ 的�
 - ( ) $-x\,\dd x-y\,\dd y$
 
 ### 解析
-用 Cartan 公式。$\iota_X\omega=x\cdot\dd y(X)=x\cdot x=x^2$，$\dd(\iota_X\omega)=2x\,\dd x$。又 $\dd\omega=\dd x\wedge\dd y$，$\iota_X(\dd x\wedge\dd y)=\dd x(X)\,\dd y-\dd y(X)\,\dd x=-y\,\dd y-x\,\dd x$。相加得 $\mathcal L_X\omega=x\,\dd x-y\,\dd y$。只算第一项会得到 $2x\,\dd x$。也可直接验证：$\mathcal L_X(x\,\dd y)=(Xx)\,\dd y+x\,\dd(Xy)=-y\,\dd y+x\,\dd x$。
+用 Cartan 公式。$\iota_X\omega=x\cdot\dd y(X)=x\cdot x=x^2$，$\dd(\iota_X\omega)=2x\,\dd x$。又 $\dd\omega=\dd x\wedge\dd y$，$\iota_X(\dd x\wedge\dd y)=\dd x(X)\,\dd y-\dd y(X)\,\dd x=-y\,\dd y-x\,\dd x$。相加得 $\mathcal L_X\omega=x\,\dd x-y\,\dd y$。漏掉 $\iota_X\dd\omega$、只算 $\dd(\iota_X\omega)$ 会得到 $2x\,\dd x$。也可直接验证：$\mathcal L_X(x\,\dd y)=(Xx)\,\dd y+x\,\dd(Xy)=-y\,\dd y+x\,\dd x$。
 
 ## [multi] 难度3
 下列流形中可定向的有

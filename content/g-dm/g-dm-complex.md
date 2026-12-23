@@ -9,7 +9,7 @@ summary: 带全纯坐标的流形：殆复结构、Dolbeault 上同调、Kähler
 
 复结构在每个切空间上留下一个印记：“乘以 $i$”这个线性算子 $J$，满足 $J^2=-1$。有了 $J$，复值微分形式可以按含多少个 $\dd z$、多少个 $\dd\bar z$ 分型，外微分随之分裂成 $\dd=\partial+\bar\partial$，Cauchy–Riemann 方程就是 $\bar\partial f=0$。反过来，流形上凭空给一个 $J$ 不一定来自复坐标，需要一个可积性条件。
 
-最丰饶的一类复流形是 **Kähler 流形**：它同时带有复结构 $J$、黎曼度量 $g$ 和辛形式 $\omega$，三者以 $\omega(X,Y)=g(JX,Y)$ 相容。复射影空间及其中的所有光滑代数簇都是 Kähler 的，所以这是代数几何的天然舞台。Kähler 条件的回报是惊人的：三种 Laplace 算子 $\Delta_\dd,\Delta_\partial,\Delta_{\bar\partial}$ 只差常数倍，于是上一节的调和形式可以再按 $(p,q)$ 型细分，得到 $H^k=\bigoplus_{p+q=k}H^{p,q}$。这个分解对拓扑施加了强约束——例如奇数阶 Betti 数必为偶数——仅凭拓扑就能判定许多复流形**不可能**是 Kähler 的。
+最丰饶的一类复流形是 **Kähler 流形**：它同时带有复结构 $J$、黎曼度量 $g$ 和辛形式 $\omega$，三者以 $\omega(X,Y)=g(JX,Y)$ 相容。复射影空间及其中的所有光滑代数簇都是 Kähler 的，所以这是代数几何的天然舞台。Kähler 条件的回报是惊人的：三种 Laplace 算子 $\Delta_\dd,\Delta_\partial,\Delta_{\bar\partial}$ 只差常数倍，于是 Hodge 理论中的调和形式可以再按 $(p,q)$ 型细分，得到 $H^k=\bigoplus_{p+q=k}H^{p,q}$。这个分解对拓扑施加了强约束——例如奇数阶 Betti 数必为偶数——仅凭拓扑就能判定许多复流形**不可能**是 Kähler 的。
 
 # 讲解
 
@@ -45,7 +45,7 @@ $$TM\otimes\C=T^{1,0}\oplus T^{0,1},\qquad T^{0,1}=\overline{T^{1,0}}.$$
 
 - 殆复结构的存在要求 $M$ 偶数维且可定向，但这还不够。球面中只有 $S^2$ 和 $S^6$ 有殆复结构（$S^4$ 没有）；
 - 实二维时 $N_J$ 自动为零，所以定向曲面上的殆复结构都可积；
-- $S^6$ 上由八元数给出的殆复结构不可积。$S^6$ 上是否存在复结构，至今仍是著名的未解决问题。
+- $S^6$ 上由八元数给出的殆复结构不可积。$S^6$ 上是否存在别的、可积的殆复结构，是源自 Hopf（1947）的著名问题，历史上正反两方面都出现过有漏洞的“证明”。2026 年 8 月，Alpöge 公布了由 AI 模型 Claude 得到的一份构造，声称给出了微分同胚于 $S^6$ 的紧复三维流形（一般纤维为复二维环面、底为 $\mathbb{CP}^1$ 的纤维化）；随后 Alexeev 公布了它的 Lean 形式化，Engel 写出了自足的证明，Liu–Rollenske、Viaclovsky 等人又给出了更多的例子。截至 2026 年 12 月，这些都还是未经同行评议的预印本，宜看作“已公布、尚在检验”的结果，而不是定论。不论结果如何，$S^6$ 都不可能是 Kähler 流形，因为 $H^2(S^6)=0$。
 
 ## $(p,q)$-形式与 Dolbeault 上同调
 
@@ -124,7 +124,7 @@ $$H^k(X;\C)=\bigoplus_{p+q=k}H^{p,q}(X),\qquad\overline{H^{p,q}(X)}=H^{q,p}(X),$
 
 其中 $H^{p,q}(X)$ 是可由 $\dd$-闭的 $(p,q)$-形式代表的上同调类全体，且 $H^{p,q}(X)\cong\mathcal H^{p,q}\cong H^{p,q}_{\bar\partial}(X)$。这个分解不依赖 Kähler 度量的选取。
 
-**证明梗概** 由上一节的 Hodge 定理，$H^k(X;\C)\cong\mathcal H^k_\C=\ker\Delta_\dd$；因 $\Delta_\dd$ 保型，$\mathcal H^k_\C=\bigoplus_{p+q=k}\mathcal H^{p,q}$。$\Delta_\dd$ 是实算子，复共轭把 $\mathcal H^{p,q}$ 映到 $\mathcal H^{q,p}$。又 $\mathcal H^{p,q}=\ker\Delta_{\bar\partial}$，对 $\bar\partial$ 的 Hodge 定理给出 $\mathcal H^{p,q}\cong H^{p,q}_{\bar\partial}$。
+**证明梗概** 由黎曼流形的 Hodge 定理，$H^k(X;\C)\cong\mathcal H^k_\C=\ker\Delta_\dd$；因 $\Delta_\dd$ 保型，$\mathcal H^k_\C=\bigoplus_{p+q=k}\mathcal H^{p,q}$。$\Delta_\dd$ 是实算子，复共轭把 $\mathcal H^{p,q}$ 映到 $\mathcal H^{q,p}$。又 $\mathcal H^{p,q}=\ker\Delta_{\bar\partial}$，对 $\bar\partial$ 的 Hodge 定理给出 $\mathcal H^{p,q}\cong H^{p,q}_{\bar\partial}$。
 
 **推论**（$X$ 为 $n$ 维紧 Kähler 流形）：
 
@@ -186,7 +186,7 @@ $$\int_{\mathbb{CP}^1}\omega_{FS}=\frac1\pi\int_0^{2\pi}\!\!\int_0^\infty\frac{r
 
 **不是 Kähler。** 紧 Kähler 流形的奇数阶 Betti 数为偶数，而 $b_1(X)=1$。或者：紧 Kähler 流形有 $b_2\ge1$，而 $b_2(X)=0$（因此 $X$ 上连辛形式都没有）。两条理由都只用到拓扑。
 
-这说明“复流形”严格大于“Kähler 流形”，而后者又严格大于“射影流形”（一般的复环面是 Kähler 的但不是射影的）。
+这说明“复流形”严格大于“Kähler 流形”，而后者又严格大于“射影流形”（维数 $\ge2$ 时，一般的复环面是 Kähler 的但不是射影的）。
 
 ## 例 3：复环面的 Hodge 菱形
 
@@ -204,11 +204,11 @@ $$\begin{matrix}&&h^{2,2}&&\\&h^{2,1}&&h^{1,2}&\\h^{2,0}&&h^{1,1}&&h^{0,2}\\&h^{
 
 # 易错点
 
-- 认为偶数维可定向流形都有殆复结构，或殆复结构都来自复结构。$S^4$ 没有殆复结构；$S^6$ 有殆复结构，但已知的那个不可积。
+- 认为偶数维可定向流形都有殆复结构，或殆复结构都来自复结构。$S^4$ 没有殆复结构；$S^6$ 上由八元数乘法给出的殆复结构不可积。
 - 把 Dolbeault 上同调当作拓扑不变量。$h^{p,q}$ 依赖复结构；只有在紧 Kähler 流形上，它们才被 $b_k=\sum h^{p,q}$ 与拓扑联系起来。
 - 在非 Kähler 流形上使用 Hodge 对称。Hopf 曲面的 $h^{1,0}=0\ne1=h^{0,1}$，$b_1=1$ 是奇数。
 - 混淆几种归一化。有的文献取 $\omega=i\,h_{j\bar k}\dd z^j\wedge\dd\bar z^k$ 或 $\omega=i\partial\bar\partial\rho$，与本文相差因子 $2$；检验标准是 $\C$ 上 $\frac i2\dd z\wedge\dd\bar z=\dd x\wedge\dd y$。
-- 认为复流形上有全纯的单位分解。全纯函数的刚性使局部全纯对象无法随意粘合；紧复流形上整体全纯函数只有常数。
+- 认为复流形上有全纯的单位分解。全纯函数的刚性使局部全纯对象无法随意粘合；连通的紧复流形上整体全纯函数只有常数。
 
 # 题库
 
@@ -276,7 +276,7 @@ Hopf 曲面微分同胚于 $S^3\times S^1$，$b_1=1$ 为奇数（且 $b_2=0$）�
 - ( ) $h^{1,0}=0$
 
 ### 解析
-第一条是 Hodge 对称（复共轭），第二条是 Serre 对偶，第三条因为 Kähler 类的幂 $[\omega^p]\ne0$ 是 $(p,p)$ 型的。第四条一般不成立：亏格 $g$ 的曲线（$n=1$）有 $h^{1,0}=g$ 而 $h^{1,1}=1$。第五条也不成立：复环面的 $h^{1,0}=n$。
+$h^{p,q}=h^{q,p}$ 是 Hodge 对称（复共轭），$h^{p,q}=h^{n-p,n-q}$ 是 Serre 对偶，$h^{p,p}\ge1$ 是因为 Kähler 类的幂 $[\omega^p]\ne0$ 是 $(p,p)$ 型的。$h^{p,q}=h^{p,n-q}$ 一般不成立：亏格 $g$ 的曲线（$n=1$）有 $h^{1,0}=g$ 而 $h^{1,1}=1$。$h^{1,0}=0$ 也不一定成立：$n$ 维复环面的 $h^{1,0}=n$。
 
 ## [choice] 难度4
 设 $X$ 是连通的紧 Kähler 曲面（复 $2$ 维），已知 $b_1(X)=0$，$h^{2,0}(X)=1$，Euler 示性数 $\chi(X)=24$。则 $h^{1,1}(X)$ 等于

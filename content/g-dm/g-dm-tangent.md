@@ -77,7 +77,7 @@ $$[X,Y]=\left(X^j\frac{\partial Y^i}{\partial x^j}-Y^j\frac{\partial X^i}{\parti
 
 $$[X,Y]_p=\frac{\dd}{\dd t}\Big|_{t=0}\dd(\theta_{-t})_{\theta_t(p)}\big(Y_{\theta_t(p)}\big)=:(\mathcal L_XY)_p,$$
 
-即 $[X,Y]$ 是 $Y$ 沿 $X$ 的流的变化率（Lie 导数）。由此可得：**$X$ 与 $Y$ 的流可交换（$\theta_t\circ\psi_s=\psi_s\circ\theta_t$）当且仅当 $[X,Y]=0$**。进一步，若 $X_1,\dots,X_k$ 逐点线性无关且两两交换，则局部存在坐标使 $X_i=\partial/\partial x^i$。
+即 $[X,Y]$ 是 $Y$ 沿 $X$ 的流的变化率（Lie 导数）。由此可得：**$X$ 与 $Y$ 的流可交换（$\theta_t\circ\psi_s=\psi_s\circ\theta_t$）当且仅当 $[X,Y]=0$**（$X,Y$ 完备时对一切 $t,s$ 成立；一般情形是在每点附近对充分小的 $t,s$ 成立）。进一步，若 $X_1,\dots,X_k$ 逐点线性无关且两两交换，则局部存在坐标使 $X_i=\partial/\partial x^i$。
 
 ## 分布与 Frobenius 定理
 
@@ -90,7 +90,7 @@ $M$ 上的秩 $k$ **分布** $D$ 是在每点光滑地选定一个 $k$ 维子空
 
 **证明梗概** 可积 $\Rightarrow$ 对合：与子流形相切的向量场的括号仍与之相切。对合 $\Rightarrow$ 可积：在 $p$ 附近取坐标使投影 $\pi:\R^n\to\R^k$ 限制在 $D_p$ 上是同构，于是可取 $D$ 的一组基 $X_i$ 满足 $\dd\pi(X_i)=\partial_i$。则 $\dd\pi([X_i,X_j])=[\partial_i,\partial_j]=0$；由对合性 $[X_i,X_j]\in D$，而 $\dd\pi|_D$ 单，故 $[X_i,X_j]=0$。$k$ 个两两交换的无关向量场可同时拉直为坐标向量场，即得平坦图卡。
 
-秩 $1$ 的分布总是对合的（$[fX,gX]$ 仍平行于 $X$），对应于“ODE 总有解”。秩 $\ge2$ 时对合性是真正的条件。
+秩 $1$ 的分布总是对合的（$[fX,gX]$ 仍平行于 $X$），对应于“ODE 总有解”。秩 $k$ 满足 $2\le k<n$ 时，对合性是真正的条件（$k=n$ 时分布就是整个 $TM$，自动对合）。
 
 # 例题
 
@@ -194,7 +194,7 @@ $\R$ 上的向量场 $X=x^2\,\dfrac{\dd}{\dd x}$ 过初值 $x(0)=1$ 的极大积
 - ( ) $\operatorname{span}\{\partial_x-y\,\partial_z,\ \partial_y+x\,\partial_z\}$
 
 ### 解析
-由 Frobenius 定理只需检查括号是否落回分布。四个分布的生成元的括号依次为：$[\partial_x,\partial_y+x\,\partial_z]=\partial_z$；$[\partial_x+y\,\partial_z,\partial_y]=-\partial_z$；$[\partial_x+z\,\partial_z,\partial_y]=0$；$[\partial_x-y\,\partial_z,\partial_y+x\,\partial_z]=2\,\partial_z$。在第一、二、四个分布里，$\partial_z$ 都不是两个生成元的线性组合（比较 $\partial_x$、$\partial_y$ 的系数即知系数必须全为零），所以不对合、不可积。只有第三个对合，积分曲面是 $\{ze^{-x}=C\}$。
+由 Frobenius 定理只需检查括号是否落回分布。逐个计算生成元的括号：$[\partial_x,\partial_y+x\,\partial_z]=\partial_z$；$[\partial_x+y\,\partial_z,\partial_y]=-\partial_z$；$[\partial_x+z\,\partial_z,\partial_y]=0$；$[\partial_x-y\,\partial_z,\partial_y+x\,\partial_z]=2\,\partial_z$。括号为 $\partial_z$ 的非零常数倍的那三个分布里，$\partial_z$ 都不是两个生成元的线性组合（比较 $\partial_x$、$\partial_y$ 的系数即知系数必须全为零），所以不对合、不可积。只有 $\operatorname{span}\{\partial_x+z\,\partial_z,\partial_y\}$ 对合，积分曲面是 $\{ze^{-x}=C\}$。
 
 ## [multi] 难度3
 设 $X,Y,Z$ 是光滑流形 $M$ 上的光滑向量场，$f\in C^\infty(M)$。下列结论中正确的有
@@ -205,7 +205,7 @@ $\R$ 上的向量场 $X=x^2\,\dfrac{\dd}{\dd x}$ 过初值 $x(0)=1$ 的极大积
 - (x) 若 $F:M\to N$ 是微分同胚，则 $F_*[X,Y]=[F_*X,F_*Y]$
 
 ### 解析
-反对称性和 Jacobi 恒等式直接由定义 $[X,Y]=XY-YX$ 得到（对任何结合代数里的对易子都成立）。自然性成立，因为 Lie 括号的定义只用到光滑结构。第三条错误：对函数 $g$ 计算 $[fX,Y]g=fX(Yg)-Y(fXg)=f[X,Y]g-(Yf)(Xg)$，即 $[fX,Y]=f[X,Y]-(Yf)X$，多出一个导数项，说明括号不是 $C^\infty(M)$-线性的。
+反对称性和 Jacobi 恒等式直接由定义 $[X,Y]=XY-YX$ 得到（对任何结合代数里的对易子都成立）。自然性成立，因为 Lie 括号的定义只用到光滑结构。$[fX,Y]=f[X,Y]$ 不成立：对函数 $g$ 计算 $[fX,Y]g=fX(Yg)-Y(fXg)=f[X,Y]g-(Yf)(Xg)$，即 $[fX,Y]=f[X,Y]-(Yf)X$，多出一个导数项，说明括号不是 $C^\infty(M)$-线性的。
 
 ## [open] 难度3
 设 $v\in T_pM$ 是 $p$ 处的导子。证明：(1) 若 $c$ 是常值函数，则 $v(c)=0$；(2) 若 $f,g\in C^\infty(M)$ 在 $p$ 的某个邻域 $U$ 上相等，则 $v(f)=v(g)$。

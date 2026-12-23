@@ -86,7 +86,7 @@ $$S=\operatorname{tr}_gRic=g^{jk}R_{jk}=\sum_{i\ne j}K(e_i,e_j).$$
 
 常曲率 $\kappa$ 时：$Ric=(n-1)\kappa\,g$，$S=n(n-1)\kappa$。
 
-满足 $Ric=\lambda g$（$\lambda$ 为常数）的度量称为 **Einstein 度量**。常曲率 $\Rightarrow$ Einstein $\Rightarrow$ 常数量曲率，反过来都不成立（例 2）。
+满足 $Ric=\lambda g$（$\lambda$ 为常数）的度量称为 **Einstein 度量**。常曲率 $\Rightarrow$ Einstein $\Rightarrow$ 常数量曲率，反过来都不成立：$S^2\times S^2$ 是 Einstein 而非常曲率的（例 2），$S^1\times S^2$ 的乘积度量数量曲率为常数而不是 Einstein 的（沿 $S^1$ 方向 $Ric=0$，沿 $S^2$ 方向 $Ric=g$）。
 
 **低维的特殊性**：
 
@@ -221,7 +221,7 @@ $4$ 维黎曼流形的曲率张量 $R_{ijkl}$ 在一点处的独立分量个数�
 - ( ) $R_{ijkl}=R_{ikjl}$
 
 ### 解析
-前两个是反对称性与成对交换的对称性，第三个是第一 Bianchi 恒等式（前三个指标轮换求和）。最后一个不成立：例如常曲率空间中 $R_{ijkl}=\kappa(g_{il}g_{jk}-g_{ik}g_{jl})$，而 $R_{ikjl}=\kappa(g_{il}g_{kj}-g_{ij}g_{kl})$，两者不同。
+$R_{ijkl}=-R_{jikl}$ 与 $R_{ijkl}=R_{klij}$ 分别是反对称性与成对交换的对称性，$R_{ijkl}+R_{jkil}+R_{kijl}=0$ 是第一 Bianchi 恒等式（对 $i,j,k$ 轮换求和）。$R_{ijkl}=R_{ikjl}$ 不成立：例如常曲率空间中 $R_{ijkl}=\kappa(g_{il}g_{jk}-g_{ik}g_{jl})$，而 $R_{ikjl}=\kappa(g_{il}g_{kj}-g_{ij}g_{kl})$，两者不同。
 
 ## [choice] 难度4
 $S^2\times S^2$（两个单位球面的乘积度量）的截面曲率的取值范围是

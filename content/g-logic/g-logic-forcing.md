@@ -52,7 +52,7 @@ $V=L$ 与 ZFC 相对一致，但不能由 ZFC 证明（力迫可以添加不可�
 **力迫偏序。** $(\mathbb P,\le,\mathbb 1)\in M$ 是带最大元 $\mathbb 1$ 的偏序集，元素称为**条件**。$p\le q$ 读作“$p$ 比 $q$ 强”（$p$ 包含更多信息）。若 $p,q$ 没有公共的更强条件，称它们**不相容**，记 $p\perp q$。
 
 - $D\subseteq\mathbb P$ **稠密**：对每个 $p$ 存在 $q\le p$，$q\in D$。
-- $G\subseteq\mathbb P$ 是**滤子**：向上封闭，且 $G$ 中任意两个元素在 $G$ 中有公共的更强条件。
+- $G\subseteq\mathbb P$ 是**滤子**：非空，向上封闭，且 $G$ 中任意两个元素在 $G$ 中有公共的更强条件。
 - 滤子 $G$ 是 **$M$-脱殊**的：对每个属于 $M$ 的稠密集 $D$，$G\cap D\ne\varnothing$。
 
 **引理（存在性）** 因为 $M$ 可数，对每个 $p\in\mathbb P$ 都存在包含 $p$ 的 $M$-脱殊滤子。
