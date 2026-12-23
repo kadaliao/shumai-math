@@ -100,14 +100,14 @@ $$\operatorname{Var}_\theta T\ge\frac{[g'(\theta)]^2}{nI(\theta)}.$$
 
 $$g'(\theta)=\int T\,\frac{\partial\ln L}{\partial\theta}\,L\,\dd x=E(TS_n)=\operatorname{Cov}(T,S_n).$$
 
-由 Cauchy–Schwarz 不等式，$[g'(\theta)]^2=\operatorname{Cov}(T,S_n)^2\le\operatorname{Var}T\cdot nI(\theta)$。等号成立当且仅当 $T$ 是 $S_n$ 的线性函数。
+由 Cauchy–Schwarz 不等式，$[g'(\theta)]^2=\operatorname{Cov}(T,S_n)^2\le\operatorname{Var}T\cdot nI(\theta)$。等号成立当且仅当 $T$ 是 $S_n$ 的线性函数（系数可以依赖 $\theta$）。
 
 方差达到这个下界的无偏估计称为**有效估计**。例如泊松总体中 $\operatorname{Var}\bar X=\frac\lambda n=\frac{1}{nI(\lambda)}$，正态总体中 $\operatorname{Var}\bar X=\frac{\sigma^2}{n}$，$\bar X$ 都是有效估计：在无偏估计里不可能有比它更好的。
 
 两点提醒：
 
 - **下界不一定能达到。** 等号要求估计量恰好是得分的线性函数，条件相当苛刻（见例 2 和题库）。
-- **正则条件不可少。** $U(0,\theta)$ 的密度非零范围依赖 $\theta$，定理不适用；那里 $\frac{n+1}{n}X_{(n)}$ 的方差是 $\frac{\theta^2}{n(n+2)}$，以 $\frac{1}{n^2}$ 的速度趋于零，比任何 $\frac{c}{n}$ 形式的下界都小。
+- **正则条件不可少。** $U(0,\theta)$ 的密度非零范围依赖 $\theta$，定理不适用；那里 $\frac{n+1}{n}X_{(n)}$ 的方差是 $\frac{\theta^2}{n(n+2)}$，以 $\frac{1}{n^2}$ 的速度趋于零，$n$ 充分大时比任何 $\frac{c}{n}$（$c>0$）形式的下界都小。
 
 极大似然估计的大样本性质也由 Fisher 信息刻画：在正则条件下，$\sqrt n(\hat\theta_{\text{MLE}}-\theta)\xrightarrow{d}N\left(0,\frac{1}{I(\theta)}\right)$，即 $n$ 很大时它近似无偏，方差近似达到下界。
 
@@ -149,7 +149,7 @@ $$\frac{n}{n+2}\theta^2-\frac{n^2}{(n+1)^2}\theta^2=\frac{n\theta^2}{(n+1)^2(n+2
 
 **$\hat\theta_3$。** 无偏，方差为 $\frac{(n+1)^2}{n^2}\cdot\frac{n\theta^2}{(n+1)^2(n+2)}=\frac{\theta^2}{n(n+2)}$。
 
-**比较。** 取 $n=10$，三者的均方误差依次是 $\frac{\theta^2}{30}$、$\frac{\theta^2}{66}$、$\frac{\theta^2}{120}$。两个无偏估计中 $\hat\theta_3$ 比 $\hat\theta_1$ 有效（$n\ge2$ 时 $\frac{1}{n(n+2)}<\frac{1}{3n}$），而且随 $n$ 增大差距越来越悬殊：一个是 $\frac1n$ 的量级，一个是 $\frac{1}{n^2}$ 的量级。有偏的 $\hat\theta_2$ 也比无偏的矩估计 $\hat\theta_1$ 好。三者的偏差和方差都趋于零，都是相合估计。
+**比较。** 取 $n=10$，三者的均方误差依次是 $\frac{\theta^2}{30}$、$\frac{\theta^2}{66}$、$\frac{\theta^2}{120}$。两个无偏估计中 $\hat\theta_3$ 比 $\hat\theta_1$ 有效（$n\ge2$ 时 $\frac{1}{n(n+2)}<\frac{1}{3n}$），而且随 $n$ 增大差距越来越悬殊：一个是 $\frac1n$ 的量级，一个是 $\frac{1}{n^2}$ 的量级。$n\ge3$ 时，有偏的 $\hat\theta_2$ 也比无偏的矩估计 $\hat\theta_1$ 好。三者的偏差和方差都趋于零，都是相合估计。
 
 ## 例 2：泊松总体中的 Cramér–Rao 下界
 
@@ -224,7 +224,7 @@ $\operatorname{MSE}=\operatorname{Var}+b^2=0.04+0.1^2=0.05$。答成 $0.14$ 是�
 - ( ) $X_1+X_2-X_3$
 
 ### 解析
-四个估计量的系数之和都是 $1$，都无偏。方差等于 $\sigma^2$ 乘以系数的平方和：依次为 $\frac13$、$\frac12$、$\frac{1+4+9}{36}=\frac{7}{18}$、$3$。最小的是等权平均。一般地，在 $\sum a_i=1$ 的约束下 $\sum a_i^2$ 当且仅当各 $a_i=\frac1n$ 时最小。
+四个估计量的系数之和都是 $1$，都无偏。方差等于 $\sigma^2$ 乘以系数的平方和：$\frac{X_1+X_2+X_3}{3}$ 的是 $\frac13$，$\frac{X_1+X_2}{2}$ 的是 $\frac12$，$\frac{X_1+2X_2+3X_3}{6}$ 的是 $\frac{1+4+9}{36}=\frac{7}{18}$，$X_1+X_2-X_3$ 的是 $3$。最小的是等权平均。一般地，在 $\sum a_i=1$ 的约束下 $\sum a_i^2$ 当且仅当各 $a_i=\frac1n$ 时最小。
 
 ## [fill] 难度2
 设 $X_1,\dots,X_{25}$ 来自泊松总体 $P(\lambda)$。当 $\lambda=4$ 时，$\lambda$ 的无偏估计的方差的 Cramér–Rao 下界为 ____
@@ -265,7 +265,7 @@ $X_{(3)}$ 的密度是 $\frac{3x^2}{\theta^3}$，$EX_{(3)}=\int_0^\theta\frac{3x
 - ( ) 无偏估计的均方误差一定不大于有偏估计的均方误差
 
 ### 解析
-第一条：$EX_1=\mu$，但 $X_1$ 的分布不随 $n$ 变化，不会向 $\mu$ 集中。第二条：它的期望是 $\frac{n-1}{n}\sigma^2\ne\sigma^2$；又它等于 $\frac1n\sum X_i^2-\bar X^2$，由大数定律依概率收敛于 $EX^2-\mu^2=\sigma^2$。第三条是大数定律。第四条错：均方误差是方差加偏差平方，有偏估计可以用小得多的方差换来更小的均方误差，例如 $U(0,\theta)$ 中 $n\ge3$ 时，有偏的 $X_{(n)}$ 就比无偏的 $2\bar X$ 均方误差更小。
+$EX_1=\mu$，但 $X_1$ 的分布不随 $n$ 变化，不会向 $\mu$ 集中，所以无偏而不相合。$\frac1n\sum(X_i-\bar X)^2$ 的期望是 $\frac{n-1}{n}\sigma^2\ne\sigma^2$，有偏；又它等于 $\frac1n\sum X_i^2-\bar X^2$，由大数定律依概率收敛于 $EX^2-\mu^2=\sigma^2$，所以相合。$\bar X$ 的相合性就是大数定律。无偏估计的均方误差不一定更小：均方误差是方差加偏差平方，有偏估计可以用小得多的方差换来更小的均方误差，例如 $U(0,\theta)$ 中 $n\ge3$ 时，有偏的 $X_{(n)}$ 就比无偏的 $2\bar X$ 均方误差更小。
 
 ## [fill] 难度3
 设 $\hat\theta_1$、$\hat\theta_2$ 是 $\theta$ 的两个相互独立的无偏估计，方差分别为 $1$ 和 $4$。在形如 $a\hat\theta_1+(1-a)\hat\theta_2$ 的无偏估计中，使方差最小的 $a=$ ____

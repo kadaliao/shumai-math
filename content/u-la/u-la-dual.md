@@ -305,7 +305,7 @@ $\Lambda^2(\R^4)$ 以 $e_i\wedge e_j$（$1\le i<j\le4$）为基，个数是 $\bi
 - ( ) $B(x,y)=x_1x_2+y_1y_2$
 
 ### 解析
-双线性型的每一项必须恰好含一个 $x$ 的坐标和一个 $y$ 的坐标，即形如 $\sum g_{ij}x_iy_j$。$x_1y_2-x_2y_1$ 与 $x_1y_1+2x_2y_1$ 都是这种形式。$x_1+y_1$ 不是：把 $x$ 换成 $2x$，值变成 $2x_1+y_1$，不等于原来的 $2$ 倍（它是 $(x,y)$ 整体的线性函数，但不是双线性的）。$x_1x_2+y_1y_2$ 也不是：把 $x$ 换成 $2x$，第一项变成 $4$ 倍而第二项不变。
+双线性型的每一项必须恰好含一个 $x$ 的坐标和一个 $y$ 的坐标，即形如 $\sum g_{ij}x_iy_j$。$x_1y_2-x_2y_1$ 与 $x_1y_1+2x_2y_1$ 都是这种形式。$x_1+y_1$ 不是：把 $x$ 换成 $2x$，值变成 $2x_1+y_1$，不等于原来的 $2$ 倍（它是 $(x,y)$ 整体的线性函数，但不是双线性的）。$x_1x_2+y_1y_2$ 也不是：把 $x$ 换成 $2x$，$x_1x_2$ 变成 $4$ 倍而 $y_1y_2$ 不变。
 
 ## [choice] 难度3
 $\R^2$ 上的双线性型 $B(x,y)=x_1y_2$ 在基 $b_1=(1,1)^{\mathrm T}$，$b_2=(1,-1)^{\mathrm T}$ 下的度量矩阵是
@@ -316,7 +316,7 @@ $\R^2$ 上的双线性型 $B(x,y)=x_1y_2$ 在基 $b_1=(1,1)^{\mathrm T}$，$b_2=
 - ( ) $\frac12\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$
 
 ### 解析
-直接按定义算 $g'_{ij}=B(b_i,b_j)$，即“$b_i$ 的第一个坐标乘 $b_j$ 的第二个坐标”：$B(b_1,b_1)=1$，$B(b_1,b_2)=-1$，$B(b_2,b_1)=1$，$B(b_2,b_2)=-1$，所以是 $\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$。用公式 $P^{\mathrm T}GP$（$G=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$）结果相同。$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 是标准基下的矩阵；带系数 $\frac12$ 的是误用 $P^{-1}GP$ 的结果；$\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$ 是把行列的角色弄反。
+直接按定义算 $g'_{ij}=B(b_i,b_j)$，即“$b_i$ 的横坐标乘 $b_j$ 的纵坐标”：$B(b_1,b_1)=1$，$B(b_1,b_2)=-1$，$B(b_2,b_1)=1$，$B(b_2,b_2)=-1$，所以是 $\begin{pmatrix}1&-1\\1&-1\end{pmatrix}$。用公式 $P^{\mathrm T}GP$（$G=\begin{pmatrix}0&1\\0&0\end{pmatrix}$，$P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$）结果相同。$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 是标准基下的矩阵；带系数 $\frac12$ 的是误用 $P^{-1}GP$ 的结果；$\begin{pmatrix}1&1\\-1&-1\end{pmatrix}$ 是把行列的角色弄反。
 
 ## [tf] 难度3
 设 $V$ 是有限维向量空间。取一组基 $e_1,\dots,e_n$，把 $e_i$ 对应到对偶基中的 $e^i$，这样得到的同构 $V\to V^*$ 与基的选取无关。

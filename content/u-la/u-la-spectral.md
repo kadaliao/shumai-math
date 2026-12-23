@@ -96,7 +96,7 @@ $$\lambda_{\min}\le\frac{x^{\mathrm T}Ax}{x^{\mathrm T}x}\le\lambda_{\max},$$
 
 **定理（复数域上的谱定理）.** 复方阵 $A$ 能被酉矩阵对角化（存在酉矩阵 $U$ 使 $U^{\mathrm H}AU$ 为对角矩阵），当且仅当 $A$ 是正规矩阵。
 
-“仅当”很容易：若 $A=UDU^{\mathrm H}$，则 $A^{\mathrm H}=UD^{\mathrm H}U^{\mathrm H}$，$AA^{\mathrm H}=UDD^{\mathrm H}U^{\mathrm H}=UD^{\mathrm H}DU^{\mathrm H}=A^{\mathrm H}A$，因为对角矩阵彼此可交换。“当”的证明思路：先用与上面相同的归纳法证明任何复方阵都酉相似于一个上三角矩阵 $T$（Schur 引理）；$A$ 正规则 $T$ 也正规；再比较 $T^{\mathrm H}T$ 与 $TT^{\mathrm H}$ 的对角元，可以推出正规的上三角矩阵必为对角矩阵。
+“仅当”很容易：若 $A=UDU^{\mathrm H}$，则 $A^{\mathrm H}=UD^{\mathrm H}U^{\mathrm H}$，$AA^{\mathrm H}=UDD^{\mathrm H}U^{\mathrm H}=UD^{\mathrm H}DU^{\mathrm H}=A^{\mathrm H}A$，因为对角矩阵彼此可交换。“当”的证明思路：先用与上面相同的归纳法证明任何复方阵都酉相似于一个上三角矩阵 $T$（Schur 三角化定理）；$A$ 正规则 $T$ 也正规；再比较 $T^{\mathrm H}T$ 与 $TT^{\mathrm H}$ 的对角元，可以推出正规的上三角矩阵必为对角矩阵。
 
 Hermite 矩阵是正规矩阵，所以谱定理对它成立，并且特征值是实数（证明与性质 1 相同）。要注意的是，实的正规矩阵如果不对称，就只能在**复数域**上用酉矩阵对角化。例如旋转矩阵 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 是正交矩阵，因而正规，但它没有实特征值。
 

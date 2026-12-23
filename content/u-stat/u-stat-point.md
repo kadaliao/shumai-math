@@ -73,7 +73,7 @@ $$\ln L(\mu,\sigma^2)=-\frac n2\ln(2\pi)-\frac n2\ln\sigma^2-\frac{1}{2\sigma^2}
 
 $$\hat\mu=\bar X,\qquad\hat\sigma^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2.$$
 
-**求导失效的情形：$U(0,\theta)$。** 密度是 $\frac1\theta$（$0<x<\theta$），所以
+**求导失效的情形：$U(0,\theta)$。** 密度取为 $\frac1\theta$（$0<x\le\theta$；改变密度在一个点处的值不影响分布，把右端点包括进来，最大值才取得到），所以
 
 $$L(\theta)=\begin{cases}\theta^{-n},&\theta\ge x_{(n)},\\0,&\theta<x_{(n)},\end{cases}$$
 
@@ -157,7 +157,7 @@ $$\frac{L(N)}{L(N-1)}=\frac{\binom{N-200}{85}}{\binom{N-201}{85}}\cdot\frac{\bin
 
 这个比值大于 $1$ 等价于 $(N-200)(N-100)>N(N-285)$，展开化简即 $20000>15N$，$N<1333.3$。所以 $N\le1333$ 时 $L(N)>L(N-1)$，$N\ge1334$ 时 $L(N)<L(N-1)$：似然函数先增后减，在 $N=1333$ 处最大，$\hat N=1333$。
 
-这与直观的比例推算一致：池塘里有记号的鱼占 $\frac{200}{N}$，样本里占 $\frac{15}{100}$，两者相等给出 $N\approx1333$。一般地，做记号 $M$ 条、再捕 $n$ 条、其中 $k$ 条有记号时，$\hat N=\left\lfloor\frac{Mn}{k}\right\rfloor$。
+这与直观的比例推算一致：池塘里有记号的鱼占 $\frac{200}{N}$，样本里占 $\frac{15}{100}$，两者相等给出 $N\approx1333$。一般地，做记号 $M$ 条、再捕 $n$ 条、其中 $k$ 条有记号时，$\hat N=\left\lfloor\frac{Mn}{k}\right\rfloor$（$\frac{Mn}{k}$ 恰为整数时，$\frac{Mn}{k}-1$ 也同样使似然达到最大）。
 
 # 易错点
 
@@ -213,7 +213,7 @@ $EX=\frac\theta2$，所以 $\hat\theta=2\bar X$。$\bar x=\frac{3.2+1.5+4.6+2.7}
 - ( ) $\dfrac{1}{n}\displaystyle\sum_{i=1}^n(X_i-\mu)^2$
 
 ### 解析
-解似然方程组得 $\hat\mu=\bar X$，$\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2$。分母是 $n-1$ 的是样本方差 $S^2$，它不是极大似然估计。最后一个式子含未知参数 $\mu$，根本不是统计量（它是 $\mu$ 已知时 $\sigma^2$ 的极大似然估计）。
+解似然方程组得 $\hat\mu=\bar X$，$\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2$。分母是 $n-1$ 的是样本方差 $S^2$，它不是极大似然估计。$\frac1n\sum(X_i-\mu)^2$ 含未知参数 $\mu$，根本不是统计量（它是 $\mu$ 已知时 $\sigma^2$ 的极大似然估计）。
 
 ## [choice] 难度3
 某种元件的寿命（年）服从 $Exp(\lambda)$。测得 $n$ 个元件的平均寿命为 $\bar x=2$。则“元件寿命超过 $1$ 年”的概率 $e^{-\lambda}$ 的极大似然估计值是
@@ -254,7 +254,7 @@ $EX=\frac{\theta}{\theta+1}$，令它等于 $\bar x$：$\frac{\theta}{\theta+1}=
 - ( ) 似然函数 $L(\theta)$ 是参数 $\theta$ 的概率密度，对 $\theta$ 积分等于 $1$
 
 ### 解析
-第一条是矩估计的优点。第二条是不变性。第三条错：$U(0,\theta)$ 的似然函数 $\theta^{-n}$ 导数恒不为零，最大值在边界 $\theta=x_{(n)}$ 处取得；参数只取整数时也无法求导。第四条错：例如只做一次伯努利试验且成功，$L(p)=p$，在 $[0,1]$ 上积分是 $\frac12$。
+只需知道总体矩与参数的关系，这是矩估计的优点。$e^{-\hat\theta}$ 是 $e^{-\theta}$ 的极大似然估计，这是不变性。“总可以通过令导数为零求得”不对：$U(0,\theta)$ 的似然函数 $\theta^{-n}$ 导数恒不为零，最大值在边界 $\theta=x_{(n)}$ 处取得；参数只取整数时也无法求导。似然函数也不是 $\theta$ 的概率密度：例如只做一次伯努利试验且成功，$L(p)=p$，在 $[0,1]$ 上积分是 $\frac12$。
 
 ## [tf] 难度3
 设总体服从 $U(\theta,\theta+1)$，$\theta$ 未知，样本容量 $n\ge2$。则 $\theta$ 的极大似然估计是唯一的。
@@ -265,7 +265,7 @@ $EX=\frac{\theta}{\theta+1}$，令它等于 $\bar x$：$\frac{\theta}{\theta+1}=
 把密度取为在 $\theta\le x\le\theta+1$ 上等于 $1$，那么只要所有观测都落在 $[\theta,\theta+1]$ 内，似然函数就等于 $1$，否则等于 $0$。条件等价于 $x_{(n)}-1\le\theta\le x_{(1)}$。这个区间里的每一个 $\theta$ 都使似然达到最大值 $1$，极大似然估计不唯一（区间长度 $1-(x_{(n)}-x_{(1)})$ 以概率 $1$ 为正）。
 
 ## [choice] 难度4
-设总体的密度为 $f(x;\theta)=\dfrac{2x}{\theta^2}$（$0<x<\theta$），$\theta>0$ 未知。$\theta$ 的极大似然估计是
+设总体的密度为 $f(x;\theta)=\dfrac{2x}{\theta^2}$（$0<x\le\theta$），$\theta>0$ 未知。$\theta$ 的极大似然估计是
 
 - ( ) $\dfrac32\bar X$
 - ( ) $2\bar X$

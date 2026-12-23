@@ -213,7 +213,7 @@ $$E(\bar XS^2)=E\bar X\cdot ES^2=\mu\sigma^2.$$
 - ( ) $N(0,1)$
 
 ### 解析
-这是正态总体抽样分布定理的第 2 条。$n$ 个偏差 $X_i-\bar X$ 满足一个线性约束（和为零），所以自由度是 $n-1$ 而不是 $n$；把 $\bar X$ 换成 $\mu$ 才是 $\chi^2(n)$。
+这是正态总体抽样分布定理中关于样本方差的结论。$n$ 个偏差 $X_i-\bar X$ 满足一个线性约束（和为零），所以自由度是 $n-1$ 而不是 $n$；把 $\bar X$ 换成 $\mu$ 才是 $\chi^2(n)$。
 
 ## [fill] 难度2
 设 $X_1,\dots,X_5$ 相互独立，都服从 $N(0,1)$，$Y=X_1^2+\dots+X_5^2$。则 $\operatorname{Var}Y=$ ____
@@ -262,7 +262,7 @@ $\sum(X_i-\bar X)^2=(n-1)S^2$，而 $ES^2=\sigma^2$ 对任何总体都成立，�
 - (x) $\dfrac{1}{\sigma^2}\displaystyle\sum_{i=1}^n(X_i-\mu)^2\sim\chi^2(n)$
 
 ### 解析
-第一、二条是抽样分布定理的内容。第四条：$\frac{X_i-\mu}{\sigma}$ 是 $n$ 个独立的标准正态变量，平方和服从 $\chi^2(n)$。第三条错：把 $\mu$ 换成 $\bar X$ 后自由度少 $1$，应为 $\chi^2(n-1)$。
+“$\bar X$ 与 $S^2$ 独立”和“$\frac{\sqrt n(\bar X-\mu)}{S}\sim t(n-1)$”是抽样分布定理的内容。用 $\mu$ 作中心时，$\frac{X_i-\mu}{\sigma}$ 是 $n$ 个独立的标准正态变量，平方和 $\frac{1}{\sigma^2}\sum(X_i-\mu)^2$ 服从 $\chi^2(n)$。把 $\mu$ 换成 $\bar X$ 后自由度少 $1$，$\frac{1}{\sigma^2}\sum(X_i-\bar X)^2$ 服从的是 $\chi^2(n-1)$，不是 $\chi^2(n)$。
 
 ## [choice] 难度3
 设 $X_1,X_2,X_3$ 相互独立，都服从 $N(0,1)$。要使 $c\cdot\dfrac{X_1}{\sqrt{X_2^2+X_3^2}}$ 服从 $t(2)$，常数 $c$ 应取

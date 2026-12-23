@@ -182,7 +182,7 @@ $$\|v-p\|=\frac43\sqrt3=\frac{4\sqrt3}{3}.$$
 
 ## 例 3：函数空间里的最佳逼近
 
-在 $C[-1,1]$ 中取内积 $\langle f,g\rangle=\displaystyle\int_{-1}^1f(x)g(x)\,\dd x$。在所有一次函数 $a+bx$ 中，求使 $\displaystyle\int_{-1}^1\left(x^2-a-bx\right)^2\dd x$ 最小的那一个，并求最小值。
+在 $C[-1,1]$ 中取内积 $\langle f,g\rangle=\displaystyle\int_{-1}^1f(x)g(x)\,\dd x$。在所有形如 $a+bx$ 的函数（次数不超过 $1$ 的多项式）中，求使 $\displaystyle\int_{-1}^1\left(x^2-a-bx\right)^2\dd x$ 最小的那一个，并求最小值。
 
 ### 解
 
@@ -196,7 +196,7 @@ $$\langle x^2,1\rangle=\int_{-1}^1x^2\,\dd x=\frac23,\quad\langle1,1\rangle=2,\q
 
 $$\operatorname{proj}_W(x^2)=\frac{2/3}{2}\cdot1+0\cdot x=\frac13.$$
 
-最佳的一次函数是常数 $\dfrac13$（$a=\frac13$，$b=0$）。最小值为
+最佳的函数是常数 $\dfrac13$（$a=\frac13$，$b=0$）。最小值为
 
 $$\int_{-1}^1\left(x^2-\frac13\right)^2\dd x=\int_{-1}^1\left(x^4-\frac23x^2+\frac19\right)\dd x=\frac25-\frac49+\frac29=\frac8{45}.$$
 

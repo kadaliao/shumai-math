@@ -38,14 +38,14 @@ u-la-vecspace | 向量空间与子空间 | u-la-matrix, h-vec-coord | 公理、�
 u-la-basis | 线性相关、基与维数 | u-la-vecspace | 线性无关、基、坐标、维数公式
 u-la-rank | 矩阵的秩与线性方程组解的结构 | u-la-basis, u-la-inverse | 行秩等于列秩、基础解系
 u-la-linmap | 线性映射 | u-la-basis | 核与像、秩-零化度定理、矩阵表示与基变换
-u-la-eigen | 特征值与特征向量 | u-la-linmap, u-la-det | 特征多项式、代数重数与几何重数
+u-la-eigen | 特征值与特征向量 | u-la-linmap, u-la-det, u-la-rank | 特征多项式、代数重数与几何重数
 u-la-diag | 相似与对角化 | u-la-eigen | 可对角化条件、矩阵的幂、Cayley–Hamilton 定理
 u-la-inner | 内积空间与正交化 | u-la-basis, h-vec-dot | Gram–Schmidt、正交补、正交投影
 u-la-spectral | 对称矩阵与谱定理 | u-la-diag, u-la-inner | 实对称矩阵正交对角化、正规矩阵、酉矩阵
 u-la-quadform | 二次型与正定性 | u-la-spectral | 标准形、惯性定理、正定判别
 u-la-jordan | 若尔当标准形 | u-la-diag | 广义特征空间、最小多项式、Jordan 块
 u-la-svd | 奇异值分解与最小二乘 | u-la-spectral | SVD、伪逆、低秩逼近、最小二乘解
-u-la-dual | 对偶空间与张量初步 | u-la-linmap | 对偶基、双线性型、张量积、外积
+u-la-dual | 对偶空间与张量初步 | u-la-linmap, u-la-rank | 对偶基、双线性型、张量积、外积
 
 @domain u-ode | 常微分方程 | ana | 用导数描述演化规律
 u-ode-first | 一阶常微分方程 | u-ana-ftc, u-mv-partial | 可分离变量、线性方程、恰当方程与积分因子
@@ -83,10 +83,10 @@ u-stat-point | 点估计 | u-stat-sample | 矩估计、极大似然估计
 u-stat-quality | 估计量的评价 | u-stat-point | 无偏性、均方误差、相合性、Fisher 信息与 Cramér–Rao 下界、充分统计量
 u-stat-interval | 区间估计 | u-stat-sample | 枢轴量法、正态总体均值与方差的置信区间
 u-stat-test | 假设检验 | u-stat-interval, h-prob-chi2 | 两类错误、p 值、正态总体的 t 检验与 χ² 检验
-u-stat-np | Neyman–Pearson 引理与似然比检验 | u-stat-test | 最大功效检验、似然比统计量
-u-stat-regress | 线性回归模型 | u-stat-test, u-la-svd, h-prob-regression | 最小二乘估计、Gauss–Markov 定理、显著性检验
+u-stat-np | Neyman–Pearson 引理与似然比检验 | u-stat-test, u-stat-point | 最大功效检验、似然比统计量
+u-stat-regress | 线性回归模型 | u-stat-test, u-la-svd, h-prob-regression, u-stat-quality | 最小二乘估计、Gauss–Markov 定理、显著性检验
 u-stat-anova | 方差分析 | u-stat-regress | 单因素方差分析、平方和分解、F 检验
-u-stat-bayes | 贝叶斯统计 | u-stat-point, u-prob-condexp | 先验与后验、共轭先验、贝叶斯估计
+u-stat-bayes | 贝叶斯统计 | u-stat-point, u-prob-condexp, u-stat-quality | 先验与后验、共轭先验、贝叶斯估计
 u-stat-nonpar | 非参数方法与自助法 | u-stat-test | 符号检验、秩和检验、经验分布函数、bootstrap
 
 @domain u-nt | 初等数论 | nt | 整数的算术：整除、同余与不定方程
