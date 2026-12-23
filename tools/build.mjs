@@ -6,6 +6,7 @@ import path from 'node:path';
 import katex from 'katex';
 import { loadCurriculum, ROOT, BRANCHES } from './lib/curriculum.mjs';
 import { parseNode, validateNode, positionalRef } from './lib/content.mjs';
+import { makeLinker } from './lib/links.mjs';
 
 const cur = loadCurriculum();
 if (cur.errors.length) {
@@ -21,6 +22,8 @@ fs.mkdirSync(nodesDir, { recursive: true });
 let ready = 0;
 let broken = 0;
 let questions = 0;
+let links = 0;
+const linkRefs = makeLinker(cur.nodes);
 const graphNodes = [];
 for (const n of cur.nodes) {
   const file = path.join(ROOT, 'content', n.domain, n.id + '.md');
@@ -34,16 +37,21 @@ for (const n of cur.nodes) {
       g.ok = 1;
       ready++;
       questions += node.questions.length;
+      const linked = (src) => {
+        const r = linkRefs(src, n.id);
+        links += r.count;
+        return r.text;
+      };
       fs.writeFileSync(
         path.join(nodesDir, n.id + '.json'),
         JSON.stringify({
           id: n.id,
-          intuition: node.intuition,
-          lesson: node.lesson,
-          examples: node.examples,
-          pitfalls: node.pitfalls,
+          intuition: linked(node.intuition),
+          lesson: linked(node.lesson),
+          examples: node.examples.map((e) => ({ ...e, q: linked(e.q), a: linked(e.a) })),
+          pitfalls: linked(node.pitfalls),
           // 解析按位置指代选项的题保持原顺序，避免“第一项”指错。
-          questions: node.questions.map((q) => (positionalRef(q) ? { ...q, keepOrder: true } : q)),
+          questions: node.questions.map((q) => ({ ...q, stem: linkRefs(q.stem, n.id, { plain: true }).text, explain: linked(q.explain), ...(positionalRef(q) && { keepOrder: true }) })),
         }),
       );
     }
@@ -91,4 +99,4 @@ for (const f of [
   copy('three/examples/jsm/' + f, 'three/addons/' + f);
 }
 
-console.log(`构建完成：${cur.nodes.length} 个知识点，其中 ${ready} 个已有内容（${broken} 个仍有校验错误），共 ${questions} 道题。`);
+console.log(`构建完成：${cur.nodes.length} 个知识点，其中 ${ready} 个已有内容（${broken} 个仍有校验错误），共 ${questions} 道题，篇目之间的链接 ${links} 处。`);

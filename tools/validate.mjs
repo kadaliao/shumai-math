@@ -9,6 +9,7 @@ import path from 'node:path';
 import katex from 'katex';
 import { loadCurriculum, ROOT } from './lib/curriculum.mjs';
 import { parseNode, validateNode } from './lib/content.mjs';
+import { danglingRefs } from './lib/links.mjs';
 
 const args = process.argv.slice(2);
 const quiet = args.includes('--quiet');
@@ -47,6 +48,8 @@ let warnCount = 0;
 const totals = { questions: 0, examples: 0, formulas: 0 };
 const missingIds = [];
 
+const allIds = new Set(cur.nodes.map((n) => n.id));
+const allDomains = new Set(cur.domains.map((d) => d.id));
 for (const n of selected) {
   const file = path.join(ROOT, 'content', n.domain, n.id + '.md');
   if (!fs.existsSync(file)) {
@@ -54,7 +57,9 @@ for (const n of selected) {
     missingIds.push(n.id);
     continue;
   }
-  const node = validateNode(parseNode(fs.readFileSync(file, 'utf8')), { id: n.id, stage: n.stage, katex });
+  const src = fs.readFileSync(file, 'utf8');
+  const node = validateNode(parseNode(src), { id: n.id, stage: n.stage, katex });
+  for (const id of danglingRefs(src, allIds, allDomains)) node.errors.push(`引用了不存在的知识点 ${id}`);
   warnCount += node.warnings.length;
   if (node.errors.length) {
     bad++;
