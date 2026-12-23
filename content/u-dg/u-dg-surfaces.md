@@ -182,7 +182,7 @@ $\mathbf x_u=(-2\sin u,2\cos u,0)$，$E=\mathbf x_u\cdot\mathbf x_u=4\sin^2u+4\c
 - ( ) $(1+v^2)(\dd u^2+\dd v^2)$
 
 ### 解析
-$\mathbf x_u=(-v\sin u,v\cos u,1)$，$\mathbf x_v=(\cos u,\sin u,0)$。$E=v^2+1$，$F=-v\sin u\cos u+v\cos u\sin u=0$，$G=1$。漏掉 $\mathbf x_u$ 的第三个分量会得到 $v^2\,\dd u^2+\dd v^2$，那是平面极坐标的第一基本形式；第三项把 $E$ 与 $G$ 写反了。
+$\mathbf x_u=(-v\sin u,v\cos u,1)$，$\mathbf x_v=(\cos u,\sin u,0)$。$E=v^2+1$，$F=-v\sin u\cos u+v\cos u\sin u=0$，$G=1$。漏掉 $\mathbf x_u$ 的 $z$ 分量会得到 $v^2\,\dd u^2+\dd v^2$，那是平面极坐标的第一基本形式；$\dd u^2+(1+v^2)\,\dd v^2$ 把 $E$ 与 $G$ 写反了。
 
 ## [fill] 难度2
 旋转抛物面 $\mathbf x(u,v)=(u,\ v,\ u^2+v^2)$ 在 $(u,v)=(1,1)$ 处，面积元的系数 $\sqrt{EG-F^2}=$ ____
@@ -279,4 +279,4 @@ $$\cos\angle(w_1,w_2)=\frac{\lambda(a_1a_2+b_1b_2)}{\lambda\sqrt{a_1^2+b_1^2}\sq
 
 因子 $\lambda$ 在分子分母中约去，角度不变。
 
-**注** 长度被放缩了 $\sqrt\lambda=\dfrac{2}{1+u^2+v^2}$ 倍，且放缩倍数与方向无关，这正是保角映射的特征。它不是等距：平面上的大圆盘被压缩到北极附近的小区域里。事实上球面的任何一小片都不可能等距地摊平，原因要等到 Gauss 绝妙定理才能说清。
+**注** 长度被放缩了 $\sqrt\lambda=\dfrac{2}{1+u^2+v^2}$ 倍，且放缩倍数与方向无关，这正是保角映射的特征。它不是等距：平面上远离原点的大片区域被压缩到北极附近的小区域里。事实上球面的任何一小片都不可能等距地摊平，原因要等到 Gauss 绝妙定理才能说清。

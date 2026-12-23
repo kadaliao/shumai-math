@@ -171,7 +171,7 @@ $$(-\infty,0)\cup[1,+\infty)=\bigcup_{n\ge1}[-n,0)\ \cup\ \bigcup_{n\ge2}[1,n)$$
 - ( ) $\{\varnothing,\ X,\ \{a,b\},\ \{b,c\}\}$
 
 ### 解析
-逐条检查公理。第一个缺 $\{a\}\cup\{b\}=\{a,b\}$，对并不封闭；第三个不含 $X$；第四个缺 $\{a,b\}\cap\{b,c\}=\{b\}$，对交不封闭。第二个是一串套着的集合 $\varnothing\subset\{a\}\subset\{a,b\}\subset X$，任意并、交都还在族里，是拓扑。
+逐条检查公理。$\{\varnothing,X,\{a\},\{b\}\}$ 缺 $\{a\}\cup\{b\}=\{a,b\}$，对并不封闭；$\{\varnothing,\{a\},\{b\},\{a,b\}\}$ 不含 $X$；$\{\varnothing,X,\{a,b\},\{b,c\}\}$ 缺 $\{a,b\}\cap\{b,c\}=\{b\}$，对交不封闭。$\{\varnothing,X,\{a\},\{a,b\}\}$ 是一串套着的集合 $\varnothing\subset\{a\}\subset\{a,b\}\subset X$，任意并、交都还在族里，是拓扑。
 
 ## [fill] 难度2
 两个元素的集合 $X=\{a,b\}$ 上一共有 ____ 个不同的拓扑。

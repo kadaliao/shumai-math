@@ -155,7 +155,7 @@ u-top-complete | 完备性与 Baire 纲定理 | u-top-metric, u-ana-seqlim | 完
 u-top-spaces | 拓扑空间与连续映射 | u-top-metric | 拓扑、基、闭包与内部、同胚、子空间拓扑
 u-top-product | 积拓扑与商拓扑 | u-top-spaces, u-logic-relations | 乘积空间、粘合空间、环面与射影平面的构造
 u-top-connected | 连通性 | u-top-spaces | 连通与道路连通、连通分支
-u-top-compact | 紧致性 | u-top-spaces | 开覆盖、Heine–Borel、列紧、Tychonoff 定理
+u-top-compact | 紧致性 | u-top-spaces, u-top-complete, u-top-product | 开覆盖、Heine–Borel、列紧、Tychonoff 定理
 u-top-separation | 分离公理与 Urysohn 引理 | u-top-compact | T0–T4、正规空间、Tietze 扩张、度量化
 u-top-homotopy | 同伦与基本群初步 | u-top-product, u-top-connected, u-alg-group | 道路同伦、基本群、圆周的基本群、Brouwer 不动点（二维）
 u-top-surfaces | 曲面分类与欧拉示性数 | u-top-homotopy, u-disc-planar | 多边形表示、可定向性、亏格、分类定理
