@@ -198,7 +198,7 @@ $\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}$ 单调递减趋于 $0$，由 Le
 - ( ) $\lim\limits_{n\to\infty}na_n=0$
 
 ### 解析
-第一项是比值判别法。第三项说明 $a_n\sim\frac3{n^2}$，与收敛的 p-级数同敛散。第二项不够：$a_n=\frac1n$ 满足 $\frac{a_{n+1}}{a_n}=\frac n{n+1}<1$，但发散。第四项也不够：$a_n=\frac1{n\ln n}$（$n\ge2$）满足 $na_n=\frac1{\ln n}\to0$，但由凝聚判别法它发散；“比 $\frac1n$ 高阶”还不足以保证收敛。
+“$\frac{a_{n+1}}{a_n}\to\frac12$”满足比值判别法。“$n^2a_n\to3$”说明 $a_n\sim\frac3{n^2}$，与收敛的 p-级数同敛散。“对一切 $n$ 都有 $\frac{a_{n+1}}{a_n}<1$”不够：$a_n=\frac1n$ 满足 $\frac{a_{n+1}}{a_n}=\frac n{n+1}<1$，但发散。“$na_n\to0$”也不够：$a_n=\frac1{n\ln n}$（$n\ge2$）满足 $na_n=\frac1{\ln n}\to0$，但由凝聚判别法它发散；“比 $\frac1n$ 高阶”还不足以保证收敛。
 
 ## [tf] 难度3
 若级数 $\sum\limits_{n=1}^\infty a_n$ 收敛，则 $\sum\limits_{n=1}^\infty a_n^2$ 也收敛。

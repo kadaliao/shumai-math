@@ -44,7 +44,7 @@ $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x\to x_0}\frac{f(x)-f(x_0)
 - $|x|$ 在 $0$ 处连续，但 $f'_+(0)=1\ne-1=f'_-(0)$；
 - $\sqrt[3]{x}$ 在 $0$ 处连续，差商 $h^{-2/3}\to+\infty$，有竖直切线但不可导；
 - $x\sin\dfrac1x$（补充定义 $f(0)=0$）在 $0$ 处连续，差商 $\sin\dfrac1h$ 振荡，左右导数都不存在；
-- **Weierstrass 函数** $W(x)=\sum\limits_{n=0}^\infty a^n\cos(b^n\pi x)$（$0<a<1$）在 $\R$ 上处处连续。Weierstrass 证明了当 $b$ 为奇数且 $ab>1+\frac{3\pi}2$ 时它处处不可导，后来 Hardy 把条件放宽到 $ab\ge1$。
+- **Weierstrass 函数** $W(x)=\sum\limits_{n=0}^\infty a^n\cos(b^n\pi x)$（$0<a<1$）在 $\R$ 上处处连续。Weierstrass 证明了当 $b$ 为正奇数且 $ab>1+\frac{3\pi}2$ 时它处处不可导；1916 年 Hardy 证明只要 $b>1$（不必是整数）且 $ab\ge1$ 就够了。这个界不能再降：$b>1$ 而 $ab<1$ 时，逐项求导后的级数一致收敛，$W$ 处处可导。
 
 ## 微分
 
@@ -87,7 +87,7 @@ $$(\sin x)^{(n)}=\sin\left(x+\frac{n\pi}2\right),\qquad(a^x)^{(n)}=a^x(\ln a)^n,
 
 ## 参数方程求导
 
-设 $x=\varphi(t)$，$y=\psi(t)$ 都可导，$\varphi'(t)\ne0$，则
+设 $x=\varphi(t)$，$y=\psi(t)$ 在某区间上都可导，$\varphi'(t)\ne0$（下面的二阶导数公式还要求 $\varphi,\psi$ 二阶可导），则
 
 $$\frac{\dd y}{\dd x}=\frac{\psi'(t)}{\varphi'(t)},\qquad\frac{\dd^2y}{\dd x^2}=\frac{\dd}{\dd t}\left(\frac{\dd y}{\dd x}\right)\Big/\frac{\dd x}{\dd t}=\frac{\psi''\varphi'-\psi'\varphi''}{(\varphi')^3}.$$
 
@@ -234,7 +234,7 @@ $x|x|$：差商为 $|h|\to0$，可导，导数为 $0$。$|\sin x|$：右侧差�
 ### 解析
 在 $0$ 处的差商为 $\dfrac{|h|^\alpha}{h}\sin\dfrac1h$，其绝对值为 $|h|^{\alpha-1}\left|\sin\frac1h\right|$：当 $\alpha>1$ 时趋于 $0$，$f'(0)=0$；当 $\alpha\le1$ 时极限不存在。所以可导当且仅当 $\alpha>1$。
 
-$x\ne0$ 时，$f'(x)=\alpha|x|^{\alpha-1}\operatorname{sgn}(x)\sin\dfrac1x-|x|^{\alpha-2}\cos\dfrac1x$。$\alpha>1$ 时第一项趋于 $0$；第二项当 $\alpha>2$ 时趋于 $0$，当 $\alpha=2$ 时是 $-\cos\frac1x$（振荡），当 $1<\alpha<2$ 时无界。所以 $f'$ 在 $0$ 处连续当且仅当 $\alpha>2$。两者相比较，所求范围是 $1<\alpha\le2$。
+$x\ne0$ 时，$f'(x)=\alpha|x|^{\alpha-1}\operatorname{sgn}(x)\sin\dfrac1x-|x|^{\alpha-2}\cos\dfrac1x$。$\alpha>1$ 时含 $\sin\frac1x$ 的部分趋于 $0$；含 $\cos\frac1x$ 的部分当 $\alpha>2$ 时趋于 $0$，当 $\alpha=2$ 时是 $-\cos\frac1x$（振荡），当 $1<\alpha<2$ 时无界。所以 $f'$ 在 $0$ 处连续当且仅当 $\alpha>2$。两者相比较，所求范围是 $1<\alpha\le2$。
 
 ## [open] 难度4
 设 $f$ 在 $x=0$ 的某个邻域 $(-r,r)$ 内有定义，并且满足 $|f(x)|\le x^2$。

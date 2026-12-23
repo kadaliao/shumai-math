@@ -54,7 +54,7 @@ $$|a_n-a|<\varepsilon,$$
 
 $$\left(1+\frac1n\right)^{\frac{n}{n+1}}\le\frac{n\left(1+\frac1n\right)+1}{n+1}=1+\frac1{n+1},$$
 
-两边 $n+1$ 次方得 $e_n\le e_{n+1}$。又由二项式展开，$e_n\le1+1+\frac1{2!}+\cdots+\frac1{n!}<1+1+\frac12+\frac14+\cdots<3$。它的极限记为 $e$。
+两边 $n+1$ 次方得 $e_n\le e_{n+1}$。又由二项式展开，$e_n\le1+1+\frac1{2!}+\cdots+\frac1{n!}\le1+1+\frac12+\cdots+\frac1{2^{n-1}}<3$。它的极限记为 $e$。
 
 ## 致密性定理（Bolzano–Weierstrass）
 
@@ -162,7 +162,7 @@ $$|a_m-a_n|=\sum_{k=n+1}^{m}\frac1{k^2}<\sum_{k=n+1}^{m}\left(\frac1{k-1}-\frac1
 - ( ) 对任意 $N$，存在 $\varepsilon>0$，使得当 $n>N$ 时 $|a_n-a|<\varepsilon$
 
 ### 解析
-“邻域外只有有限项”就是“存在 $N$，第 $N$ 项以后全在邻域内”，与定义等价。第二项只说明 $a$ 是聚点，$a_n=(-1)^n$、$a=1$ 满足它却不收敛。第三项的 $N$ 不依赖 $\varepsilon$，意味着 $n>N$ 时 $a_n=a$，比收敛强得多（$\frac1n\to0$ 就不满足）。第四项只说明数列有界（$\varepsilon$ 可以取得很大），$(-1)^n$ 对任何 $a$ 都满足。
+“邻域外只有有限项”就是“存在 $N$，第 $N$ 项以后全在邻域内”，与定义等价。“有无穷多项落在邻域之内”只说明 $a$ 是聚点，$a_n=(-1)^n$、$a=1$ 满足它却不收敛。“存在 $N$，使得对任意 $\varepsilon>0$……”中的 $N$ 不依赖 $\varepsilon$，意味着 $n>N$ 时 $a_n=a$，比收敛强得多（$\frac1n\to0$ 就不满足）。“对任意 $N$，存在 $\varepsilon>0$……”只说明数列有界（$\varepsilon$ 可以取得很大），$(-1)^n$ 对任何 $a$ 都满足。
 
 ## [fill] 难度2
 $\lim\limits_{n\to\infty}\left(\sqrt{n^2+n}-n\right)=$ ____
@@ -201,7 +201,7 @@ $\cos\frac{2n\pi}3$ 以 $3$ 为周期：$n=3k$ 时为 $1$，$n=3k+1$ 与 $n=3k+2
 - ( ) 对每个固定的正整数 $p$，都有 $\lim\limits_{n\to\infty}(a_{n+p}-a_n)=0$
 
 ### 解析
-第一项是单调有界定理。第二项：奇、偶两个子列覆盖了所有的项，对给定的 $\varepsilon$ 取两个 $N$ 中较大的即可。第四项就是 Cauchy 条件（$m=n+p$）。第三项的反例是 $a_n=\sin\sqrt n$：有界，$|a_{n+1}-a_n|\le\sqrt{n+1}-\sqrt n\to0$，但它在 $[-1,1]$ 中来回振荡而不收敛。第五项的反例是调和数列 $H_n$：对固定的 $p$，$H_{n+p}-H_n\le\frac pn\to0$，但 $H_n\to+\infty$。第四、五两项的区别在于 $N$ 是否对所有 $p$ **一致**。
+“单调递增且有上界”就是单调有界定理。“$\{a_{2n}\}$ 与 $\{a_{2n-1}\}$ 收敛于同一极限”：奇、偶两个子列覆盖了所有的项，对给定的 $\varepsilon$ 取两个 $N$ 中较大的即可。“存在 $N$，当 $n>N$ 时对一切 $p$ 都有 $|a_{n+p}-a_n|<\varepsilon$”就是 Cauchy 条件（$m=n+p$）。“有界且 $a_{n+1}-a_n\to0$”的反例是 $a_n=\sin\sqrt n$：有界，$|a_{n+1}-a_n|\le\sqrt{n+1}-\sqrt n\to0$，但它在 $[-1,1]$ 中来回振荡而不收敛。“对每个固定的 $p$ 都有 $a_{n+p}-a_n\to0$”的反例是调和数列 $H_n$：对固定的 $p$，$H_{n+p}-H_n\le\frac pn\to0$，但 $H_n\to+\infty$。它与 Cauchy 条件的区别在于 $N$ 是否对所有 $p$ **一致**。
 
 ## [tf] 难度4
 若数列 $\{a_n\}$ 的子列 $\{a_{2n}\}$ 与 $\{a_{3n}\}$ 都收敛，则 $\{a_n\}$ 收敛。

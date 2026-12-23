@@ -134,7 +134,7 @@ $$\lim_{x\to0^+}\sin x\ln x=\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}
 
 **用 Rolle 定理。** 存在 $\xi\in(a,b)$ 使 $g'(\xi)=e^{\lambda\xi}\bigl(f'(\xi)+\lambda f(\xi)\bigr)=0$，约去 $e^{\lambda\xi}\ne0$ 即得结论。
 
-常见的配对：要证 $\xi f'(\xi)+f(\xi)=0$ 用 $xf(x)$；要证 $f'(\xi)+\lambda f(\xi)=0$ 用 $e^{\lambda x}f(x)$；要证 $\xi f'(\xi)-f(\xi)=0$ 用 $\dfrac{f(x)}x$。
+常见的配对：要证 $\xi f'(\xi)+f(\xi)=0$ 用 $xf(x)$；要证 $f'(\xi)+\lambda f(\xi)=0$ 用 $e^{\lambda x}f(x)$；要证 $\xi f'(\xi)-f(\xi)=0$ 用 $\dfrac{f(x)}x$（要求区间 $[a,b]$ 不含 $0$）。
 
 # 易错点
 
@@ -155,7 +155,7 @@ $$\lim_{x\to0^+}\sin x\ln x=\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}
 - ( ) $2$
 
 ### 解析
-$\dfrac{f(3)-f(0)}{3-0}=\dfrac{27}3=9$，令 $f'(\xi)=3\xi^2=9$，得 $\xi=\pm\sqrt3$，其中在 $(0,3)$ 内的是 $\sqrt3$。选 $\frac32$ 是想当然地取了区间中点；只有二次函数的中值点才恰好是中点。
+$\dfrac{f(3)-f(0)}{3-0}=\dfrac{27}3=9$，令 $f'(\xi)=3\xi^2=9$，得 $\xi=\pm\sqrt3$，其中在 $(0,3)$ 内的是 $\sqrt3$。选 $\frac32$ 是想当然地取了区间中点；“中值点总是区间中点”是二次函数的特性，对一般函数不成立。
 
 ## [tf] 难度2
 Cauchy 中值定理可以这样证明：由 Lagrange 定理，存在 $\xi\in(a,b)$ 使 $f(b)-f(a)=f'(\xi)(b-a)$，$g(b)-g(a)=g'(\xi)(b-a)$，两式相除即得结论。

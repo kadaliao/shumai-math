@@ -38,7 +38,7 @@ $$\begin{aligned}
 &\int\sec^2x\,\dd x=\tan x+C,&&\int\frac{\dd x}{\sqrt{1-x^2}}=\arcsin x+C.
 \end{aligned}$$
 
-补充几个常用结果（$a>0$）：
+其中 $\int a^x\,\dd x$ 一式要求 $a>0$ 且 $a\ne1$；每个公式都在被积函数有定义的区间上成立。补充几个常用结果（$a>0$）：
 
 $$\int\tan x\,\dd x=-\ln|\cos x|+C,\quad\int\frac{\dd x}{x^2+a^2}=\frac1a\arctan\frac xa+C,\quad\int\frac{\dd x}{\sqrt{x^2\pm a^2}}=\ln\left|x+\sqrt{x^2\pm a^2}\right|+C.$$
 
@@ -108,7 +108,7 @@ $$\sin x=\frac{2t}{1+t^2},\qquad\cos x=\frac{1-t^2}{1+t^2},\qquad\dd x=\frac{2\,
 
 ### 解
 
-令 $x=a\sin t$，$t\in\left[-\dfrac\pi2,\dfrac\pi2\right]$。在这个范围内 $\cos t\ge0$，所以 $\sqrt{a^2-x^2}=a\cos t$，$\dd x=a\cos t\,\dd t$。
+令 $x=a\sin t$，$t\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，对应 $|x|<a$。在这个范围内 $\cos t>0$，所以 $\sqrt{a^2-x^2}=a\cos t$，$\dd x=a\cos t\,\dd t$。
 
 $$\int\sqrt{a^2-x^2}\,\dd x=a^2\int\cos^2t\,\dd t=a^2\int\frac{1+\cos2t}2\,\dd t=\frac{a^2}2t+\frac{a^2}2\sin t\cos t+C.$$
 
@@ -185,7 +185,7 @@ $\int xe^{x^2}\,\dd x$ 等于
 - ( ) $\dfrac{x^2}2e^{x^2}+C$
 
 ### 解析
-凑微分：$x\,\dd x=\dfrac12\dd(x^2)$，所以 $\int xe^{x^2}\,\dd x=\dfrac12\int e^{x^2}\dd(x^2)=\dfrac12e^{x^2}+C$。验证：$\left(\frac12e^{x^2}\right)'=\frac12e^{x^2}\cdot2x=xe^{x^2}$。最后一个选项是把 $x$ 和 $e^{x^2}$ 分别积分再相乘，没有这样的法则。
+凑微分：$x\,\dd x=\dfrac12\dd(x^2)$，所以 $\int xe^{x^2}\,\dd x=\dfrac12\int e^{x^2}\dd(x^2)=\dfrac12e^{x^2}+C$。验证：$\left(\frac12e^{x^2}\right)'=\frac12e^{x^2}\cdot2x=xe^{x^2}$。“$\frac{x^2}2e^{x^2}+C$”是只把 $x$ 积分成 $\frac{x^2}2$、让 $e^{x^2}$ 原样保留再相乘，没有这样的法则。
 
 ## [multi] 难度2
 下列函数中，是 $\sin x\cos x$ 的原函数的有
@@ -196,7 +196,7 @@ $\int xe^{x^2}\,\dd x$ 等于
 - ( ) $\dfrac14\cos2x$
 
 ### 解析
-逐个求导验证：$\left(\frac12\sin^2x\right)'=\sin x\cos x$；$\left(-\frac12\cos^2x\right)'=-\cos x\cdot(-\sin x)=\sin x\cos x$；$\left(-\frac14\cos2x\right)'=\frac12\sin2x=\sin x\cos x$；$\left(\frac14\cos2x\right)'=-\frac12\sin2x$，符号相反。前三个函数形式不同，但两两之差是常数：$\frac12\sin^2x-\left(-\frac12\cos^2x\right)=\frac12$。
+逐个求导验证：$\left(\frac12\sin^2x\right)'=\sin x\cos x$；$\left(-\frac12\cos^2x\right)'=-\cos x\cdot(-\sin x)=\sin x\cos x$；$\left(-\frac14\cos2x\right)'=\frac12\sin2x=\sin x\cos x$；$\left(\frac14\cos2x\right)'=-\frac12\sin2x$，符号相反。三个正确的函数形式不同，但两两之差是常数：$\frac12\sin^2x-\left(-\frac12\cos^2x\right)=\frac12$。
 
 ## [fill] 难度2
 设 $\dfrac{x+5}{(x-1)(x+2)}=\dfrac{A}{x-1}+\dfrac{B}{x+2}$，则 $A=$ ____

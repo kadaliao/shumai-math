@@ -9,7 +9,7 @@ u-ana-cont | 连续函数 | u-ana-fnlim | 间断点分类、介值定理、最�
 u-ana-deriv | 导数与微分 | u-ana-cont, h-calc-rules | 可导与连续、求导法则、高阶导数、隐函数与参数方程求导
 u-ana-mvt | 微分中值定理与洛必达法则 | u-ana-deriv | Rolle、Lagrange、Cauchy 中值定理、洛必达法则
 u-ana-taylor | 泰勒公式 | u-ana-mvt | Peano 余项与 Lagrange 余项、常见展开、凸性与拐点
-u-ana-indef | 不定积分 | u-ana-deriv | 换元法、分部积分、有理函数积分
+u-ana-indef | 不定积分 | u-ana-mvt | 换元法、分部积分、有理函数积分
 u-ana-riemann | 定积分与黎曼可积性 | u-ana-indef, u-ana-cont, h-calc-integral | Darboux 和、可积条件、积分中值定理
 u-ana-ftc | 微积分基本定理与积分应用 | u-ana-riemann | 变上限积分、牛顿-莱布尼茨公式、面积弧长体积
 u-ana-improper | 反常积分 | u-ana-ftc | 无穷积分与瑕积分、比较判别法、绝对收敛与条件收敛

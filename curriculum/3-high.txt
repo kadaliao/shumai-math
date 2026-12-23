@@ -70,7 +70,7 @@ h-ana-hyperbola | 双曲线 | h-ana-ellipse | 定义、标准方程、渐近线�
 h-ana-parabola | 抛物线 | h-ana-circle, m-fn-quadratic | 定义、标准方程、焦点弦
 h-ana-conic | 直线与圆锥曲线 | h-ana-ellipse, h-ana-hyperbola, h-ana-parabola, m-eq-discriminant | 联立与韦达、弦长公式、中点弦与点差法
 h-ana-locus | 轨迹方程与定点定值 | h-ana-conic | 求轨迹的方法、定点定值与最值范围问题
-h-ana-param | 参数方程与极坐标 | h-ana-circle, h-trig-def | 极坐标与直角坐标互化、常见曲线的参数方程
+h-ana-param | 参数方程与极坐标 | h-ana-circle, h-ana-ellipse, h-ana-parabola, h-trig-def | 极坐标与直角坐标互化、常见曲线的参数方程
 
 @domain h-calc | 导数及其应用 | ana | 微积分的入门：变化率与函数性态
 h-calc-concept | 导数的概念与几何意义 | h-fn-mono, h-ana-line | 平均变化率、瞬时变化率、切线方程

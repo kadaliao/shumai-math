@@ -190,7 +190,7 @@ $x=0$ 是区间内部的瑕点，必须拆成 $\int_{-1}^0\dfrac{\dd x}x+\int_0^
 - ( ) $\int_2^{+\infty}\dfrac{\dd x}{x\ln x}$
 
 ### 解析
-第一项：$x\to+\infty$ 时被积函数 $\sim\dfrac1{x^{3/2}}$，$p=\frac32>1$，收敛。第二项：$\sim\dfrac1x$，发散。第三项：$0$ 是瑕点，$\dfrac1{\sin x}\sim\dfrac1x$（$x\to0^+$），$p=1$，发散。第四项：$\int_2^A\dfrac{\dd x}{x\ln x}=\ln\ln A-\ln\ln2\to+\infty$，发散；它比 $\dfrac1x$ 小，但小得不够多。
+$\dfrac1{x\sqrt{x+1}}\sim\dfrac1{x^{3/2}}$（$x\to+\infty$），$p=\frac32>1$，收敛。$\dfrac1{\sqrt{x^2+1}}\sim\dfrac1x$（$x\to+\infty$），发散。$\int_0^1\dfrac{\dd x}{\sin x}$ 以 $0$ 为瑕点，$\dfrac1{\sin x}\sim\dfrac1x$（$x\to0^+$），$p=1$，发散。对 $\dfrac1{x\ln x}$ 直接计算：$\int_2^A\dfrac{\dd x}{x\ln x}=\ln\ln A-\ln\ln2\to+\infty$，发散；它比 $\dfrac1x$ 小，但小得不够多。
 
 ## [fill] 难度3
 $\int_1^{+\infty}\dfrac{\ln x}{x^2}\,\dd x=$ ____
@@ -213,7 +213,7 @@ $$\int_1^A\frac{\ln x}{x^2}\,\dd x=-\frac{\ln x}x\Big|_1^A+\int_1^A\frac{\dd x}{
 - (x) 若 $\int_a^{+\infty}f(x)\,\dd x$ 收敛，且 $\lim\limits_{x\to+\infty}f(x)$ 存在，则这个极限等于 $0$
 
 ### 解析
-第一项是“绝对收敛必收敛”。第二项错：$\int_0^{+\infty}\sin(x^2)\,\dd x$ 收敛（令 $t=x^2$ 化为 $\int\frac{\sin t}{2\sqrt t}\dd t$，用 Dirichlet 判别法），但 $\sin(x^2)$ 没有极限。第三项错：$f(x)=\frac1x$ 趋于 $0$，积分却发散。第四项对：设极限为 $L\ne0$，不妨 $L>0$，则 $x$ 充分大时 $f(x)>\frac L2$，$\int_{A}^{2A}f>\frac{LA}2\to+\infty$，与 Cauchy 准则矛盾。
+“$\int|f|$ 收敛则 $\int f$ 收敛”就是绝对收敛必收敛。“积分收敛则 $f(x)\to0$”错：$\int_0^{+\infty}\sin(x^2)\,\dd x$ 收敛（令 $t=x^2$ 化为 $\int\frac{\sin t}{2\sqrt t}\dd t$，用 Dirichlet 判别法），但 $\sin(x^2)$ 没有极限。“$f(x)\to0$ 则积分收敛”错：$f(x)=\frac1x$ 趋于 $0$，积分却发散。“积分收敛且极限存在，则极限为 $0$”对：反设极限为 $L\ne0$，不妨 $L>0$，则 $x$ 充分大时 $f(x)>\frac L2$，$\int_{A}^{2A}f>\frac{LA}2\to+\infty$，与 Cauchy 准则矛盾。
 
 ## [choice] 难度4
 设 $p>0$。反常积分 $\int_1^{+\infty}\dfrac{\sin x}{x^p}\,\dd x$ **条件收敛**的 $p$ 的取值范围是

@@ -50,7 +50,7 @@ $$\begin{cases}x=f(t),\\y=g(t),\end{cases}$$
 
 | 曲线 | 普通方程 | 参数方程 |
 | --- | --- | --- |
-| 过点 $(x_0,y_0)$、倾斜角为 $\alpha$ 的直线 | $y-y_0=\tan\alpha\,(x-x_0)$ | $x=x_0+t\cos\alpha$，$y=y_0+t\sin\alpha$（$t$ 为参数） |
+| 过点 $(x_0,y_0)$、倾斜角为 $\alpha$ 的直线 | $y-y_0=\tan\alpha\,(x-x_0)$（$\alpha\ne\frac{\pi}{2}$） | $x=x_0+t\cos\alpha$，$y=y_0+t\sin\alpha$（$t$ 为参数） |
 | 圆 | $(x-a)^2+(y-b)^2=r^2$ | $x=a+r\cos\theta$，$y=b+r\sin\theta$（$\theta$ 为参数） |
 | 椭圆 | $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ | $x=a\cos\varphi$，$y=b\sin\varphi$（$\varphi$ 为参数） |
 | 抛物线 | $y^2=2px$ | $x=2pt^2$，$y=2pt$（$t$ 为参数） |
@@ -225,7 +225,7 @@ $$\left(1+\frac35t\right)^2+\left(\frac45t\right)^2=4\implies t^2+\frac65t-3=0.$
 - (x) 曲线 $C$ 的焦距是 $2\sqrt7$
 
 ### 解析
-由 $\cos\varphi=\frac x4$，$\sin\varphi=\frac y3$ 平方相加得 $\frac{x^2}{16}+\frac{y^2}{9}=1$，第一项正确。$\varphi=\frac{\pi}{3}$ 时 $x=4\times\frac12=2$，$y=3\times\frac{\sqrt3}{2}=\frac{3\sqrt3}{2}$，第二项正确。这个点与原点连线的斜率是 $\frac{3\sqrt3}{4}$，而 $\tan\frac{\pi}{3}=\sqrt3$，两者不等，可见 $\varphi$ 不是 $OM$ 的倾斜角，第三项错误。$c=\sqrt{16-9}=\sqrt7$，焦距 $2\sqrt7$，第四项正确。
+由 $\cos\varphi=\frac x4$，$\sin\varphi=\frac y3$ 平方相加得 $\frac{x^2}{16}+\frac{y^2}{9}=1$，普通方程正确。$\varphi=\frac{\pi}{3}$ 时 $x=4\times\frac12=2$，$y=3\times\frac{\sqrt3}{2}=\frac{3\sqrt3}{2}$，对应的点也正确。这个点与原点连线的斜率是 $\frac{3\sqrt3}{4}$，而 $\tan\frac{\pi}{3}=\sqrt3$，两者不等，可见 $\varphi$ 不是 $OM$ 的倾斜角，这条说法错误。$c=\sqrt{16-9}=\sqrt7$，焦距是 $2\sqrt7$，正确。
 
 ## [choice] 难度3
 在极坐标系中，射线 $\theta=\dfrac{\pi}{6}$（$\rho\ge0$）与曲线 $C_1:\ \rho=4\cos\theta$ 交于异于极点的点 $A$，与曲线 $C_2:\ \rho=4\sin\theta$ 交于异于极点的点 $B$，则 $|AB|$ 等于

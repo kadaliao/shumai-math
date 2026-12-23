@@ -96,7 +96,7 @@ $$\lim_{x\to0}\frac{\ln(1+x)}{x}=1,\qquad\lim_{x\to0}\frac{e^x-1}{x}=1,\qquad\li
 
 **常用等价无穷小**（$x\to0$）：
 
-$$\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\sim e^x-1\sim x,\qquad1-\cos x\sim\frac{x^2}2,\qquad(1+x)^\alpha-1\sim\alpha x.$$
+$$\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\sim e^x-1\sim x,\qquad1-\cos x\sim\frac{x^2}2,\qquad(1+x)^\alpha-1\sim\alpha x\ (\alpha\ne0).$$
 
 **等价代换定理** 若 $\alpha\sim\alpha_1$，$\beta\sim\beta_1$，且 $\lim\dfrac{\alpha_1}{\beta_1}f(x)$ 存在，则 $\lim\dfrac{\alpha}{\beta}f(x)=\lim\dfrac{\alpha_1}{\beta_1}f(x)$。代换只能对**乘除因子**进行；在加减法中各自代换可能丢掉决定性的高阶项。
 
@@ -173,7 +173,7 @@ $\dfrac{\sin3x}{x}=3\cdot\dfrac{\sin3x}{3x}$，令 $t=3x\to0$，$\dfrac{\sin t}t
 - ( ) $\lim\limits_{x\to\pi}\dfrac{\sin x}{x}$
 
 ### 解析
-第一项令 $t=\frac1x\to0$，化为 $\frac{\sin t}t\to1$。第二项：$|\sin x|\le1$，$\frac1x\to0$，有界量乘无穷小，极限为 $0$。第三项同理，$\left|x\sin\frac1x\right|\le|x|\to0$。第四项直接代入得 $\frac{\sin\pi}\pi=0$。判断是否是“重要极限”，要看正弦里面的量是否趋于零并与分母一致，而不是看形状。
+$x\to\infty$ 时的 $x\sin\frac1x$：令 $t=\frac1x\to0$，化为 $\frac{\sin t}t\to1$。$x\to\infty$ 时的 $\frac{\sin x}x$：$|\sin x|\le1$，$\frac1x\to0$，有界量乘无穷小，极限为 $0$。$x\to0$ 时的 $x\sin\frac1x$ 同理，$\left|x\sin\frac1x\right|\le|x|\to0$。$x\to\pi$ 时的 $\frac{\sin x}x$ 直接代入得 $\frac{\sin\pi}\pi=0$。判断是否是“重要极限”，要看正弦里面的量是否趋于零并与分母一致，而不是看形状。
 
 ## [tf] 难度2
 若存在一个数列 $\{x_n\}$ 满足 $x_n\to x_0$、$x_n\ne x_0$，且 $\lim\limits_{n\to\infty}f(x_n)=A$，则 $\lim\limits_{x\to x_0}f(x)=A$。
@@ -212,7 +212,7 @@ $\tan x-\sin x=\tan x(1-\cos x)\sim x\cdot\dfrac{x^2}2=\dfrac{x^3}2$，与 $x^3$
 - ( ) $x^2\sin\dfrac1x\sim x^2$
 
 ### 解析
-第一项：$(1+x)^\alpha-1\sim\alpha x$ 取 $\alpha=\frac12$；或有理化 $\sqrt{1+x}-1=\frac{x}{\sqrt{1+x}+1}$，与 $\frac x2$ 之比趋于 $1$。第二项：$\ln(1+t)\sim t$，令 $t=2x$。第三项：$\frac{1-\cos x}{x^2}\to\frac12\ne1$，正确的是 $1-\cos x\sim\frac{x^2}2$。第四项：两者之比是 $\sin\frac1x$，没有极限，它们甚至不能比较阶。
+$\sqrt{1+x}-1\sim\frac x2$ 成立：在 $(1+x)^\alpha-1\sim\alpha x$ 中取 $\alpha=\frac12$；或有理化 $\sqrt{1+x}-1=\frac{x}{\sqrt{1+x}+1}$，与 $\frac x2$ 之比趋于 $1$。$\ln(1+2x)\sim2x$ 成立：在 $\ln(1+t)\sim t$ 中令 $t=2x$。$1-\cos x\sim x^2$ 不成立：$\frac{1-\cos x}{x^2}\to\frac12\ne1$，正确的是 $1-\cos x\sim\frac{x^2}2$。$x^2\sin\frac1x\sim x^2$ 不成立：两者之比是 $\sin\frac1x$，没有极限，它们甚至不能比较阶。
 
 ## [choice] 难度4
 设 $f(u)=\begin{cases}0,&u\ne0,\\1,&u=0,\end{cases}$ $g(x)=x\sin\dfrac1x$（$x\ne0$）。已知 $\lim\limits_{x\to0}g(x)=0$，$\lim\limits_{u\to0}f(u)=0$。则 $\lim\limits_{x\to0}f(g(x))$
