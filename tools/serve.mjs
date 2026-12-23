@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'web');
-const port = Number(process.argv[2] || process.env.PORT || 8765);
+const wanted = Number(process.env.PORT || process.argv[2] || 8765);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -20,8 +20,7 @@ const types = {
   '.ttf': 'font/ttf',
 };
 
-http
-  .createServer((req, res) => {
+const server = http.createServer((req, res) => {
     let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.join(root, rel);
@@ -40,5 +39,18 @@ http
       });
       res.end(buf);
     });
-  })
-  .listen(port, '127.0.0.1', () => console.log(`数学宇宙已启动：http://localhost:${port}`));
+  });
+
+// 端口被占用时自动往后找一个空闲的
+let port = wanted;
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE' && port < wanted + 30) {
+    port += 1;
+    server.listen(port, '127.0.0.1');
+    return;
+  }
+  console.error(`无法启动本地服务：${err.message}`);
+  process.exit(1);
+});
+server.on('listening', () => console.log(`数脉已启动：http://localhost:${port}`));
+server.listen(port, '127.0.0.1');

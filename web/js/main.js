@@ -1,0 +1,157 @@
+// 入口：把图谱数据、学习进度、三维场景和界面接在一起。
+import { loadGraph, loadNodeContent } from './core/graph.js';
+import { createStore } from './core/store.js';
+import { BRANCH_COLORS } from './core/theme.js';
+import { createScene } from './scene/scene.js';
+import { createPanel } from './ui/panel.js';
+import { createHud } from './ui/hud.js';
+
+const boot = document.getElementById('boot');
+
+async function start() {
+  const graph = await loadGraph();
+  const store = createStore(graph);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const panelRoot = document.getElementById('panel');
+
+  let selected = null;
+  let branchFocus = null;
+
+  const scene = createScene({
+    canvas: document.getElementById('stage'),
+    labelRoot: document.getElementById('labels'),
+    graph,
+    store,
+    reducedMotion,
+    onPick: (n) => (n ? select(n) : deselect()),
+  });
+
+  const panel = createPanel({
+    root: panelRoot,
+    graph,
+    store,
+    loadContent: loadNodeContent,
+    actions: { navigate: (n) => select(n), close: () => deselect() },
+  });
+
+  const hud = createHud({
+    graph,
+    store,
+    scene,
+    actions: {
+      navigate: (n) => select(n),
+      home() {
+        deselect();
+        scene.resetView();
+      },
+      stage(s) {
+        deselect();
+        scene.flyToStage(s);
+        hud.showCaption(s.name, s.desc, 5000);
+      },
+      branch(id) {
+        deselect();
+        branchFocus = id;
+        hud.setBranch(id);
+        scene.focus(id ? graph.nodes.filter((n) => n.branch === id) : null);
+        if (id) scene.resetView();
+      },
+      grown() {
+        if (store.stats().mastered === 0 && !selected) hud.showCaption('从一个光点开始', '点图谱里任意一个光点，读讲解、做训练，把它点亮。答对的题会让它和前置知识之间长出突触。', 9000);
+        else hud.hideCaption();
+      },
+    },
+  });
+
+  function focusOn(n) {
+    // 高亮“它依赖的一切”和“它直接通向的”
+    const nodes = new Set([n, ...graph.ancestors(n), ...n.next]);
+    const edges = graph.edges.filter((e) => (nodes.has(e.from) && nodes.has(e.to) && e.to !== n && !n.next.includes(e.to)) || e.to === n || e.from === n);
+    scene.focus(nodes, edges);
+  }
+
+  function select(n, { tab, fly = true } = {}) {
+    hud.closePop();
+    hud.hideCaption();
+    if (branchFocus) {
+      branchFocus = null;
+      hud.setBranch(null);
+    }
+    selected = n;
+    scene.select(n);
+    focusOn(n);
+    panel.open(n, { tab });
+    scene.setInset(window.innerWidth > 900 ? panel.width : 0);
+    if (fly) scene.flyToNode(n);
+    if (location.hash !== `#/${n.id}`) history.replaceState(null, '', `#/${n.id}`);
+  }
+
+  function deselect() {
+    if (!selected && !branchFocus) return;
+    selected = null;
+    branchFocus = null;
+    hud.setBranch(null);
+    scene.select(null);
+    scene.focus(null);
+    panel.close();
+    scene.setInset(0);
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  store.on((change) => {
+    scene.refresh();
+    if (change.reset) return;
+    const a = change.answered;
+    if (a?.correct) scene.fire(graph.byId.get(a.id));
+    const bulk = change.ids.length > 3;
+    if (!bulk) {
+      change.newSynapses.forEach((e, k) => {
+        setTimeout(() => {
+          scene.formSynapse(e);
+          hud.toast(`新突触形成：<b>${e.from.title}</b> 接通 <b>${e.to.title}</b>`, { color: BRANCH_COLORS[e.to.branch] });
+        }, 700 + k * 450);
+      });
+      for (const id of change.newlyMastered) {
+        const n = graph.byId.get(id);
+        hud.toast(`已点亮 <b>${n.title}</b>`, { color: BRANCH_COLORS[n.branch] });
+        if (!a) scene.fire(n, { power: 1.5 });
+      }
+    }
+    if (selected) focusOn(selected);
+  });
+
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && selected && !/input|textarea/i.test(document.activeElement.tagName)) deselect();
+  });
+  window.addEventListener('resize', () => scene.setInset(selected && window.innerWidth > 900 ? panel.width : 0));
+  window.addEventListener('hashchange', () => {
+    const n = graph.byId.get(location.hash.replace(/^#\//, ''));
+    if (n && n !== selected) select(n);
+  });
+
+  boot.classList.add('out');
+  setTimeout(() => boot.remove(), 900);
+
+  const deep = graph.byId.get(location.hash.replace(/^#\//, ''));
+  const seen = localStorage.getItem('shumai.seenIntro');
+  if (deep) {
+    scene.setGrowth(1.2);
+    select(deep);
+  } else {
+    scene.playGrowth(seen ? 4 : 11);
+    try {
+      localStorage.setItem('shumai.seenIntro', '1');
+    } catch {
+      /* 无痕模式下忽略 */
+    }
+  }
+
+  // 调试与自动化测试入口
+  window.__shumai = { graph, store, scene, panel, select, deselect };
+}
+
+start().catch((err) => {
+  console.error(err);
+  boot.classList.add('error');
+  boot.textContent = `没能启动：${err.message}\n\n请在项目目录运行 npm start，然后刷新页面。`;
+});

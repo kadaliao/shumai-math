@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>数脉：会生长的数学知识图谱</title>
+  <meta name="description" content="从数数到数学前沿的 570 个知识点，连成一棵会生长的神经树。学一个，点亮一个。">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "katex": "./vendor/katex/katex.mjs",
+      "marked": "./vendor/marked/marked.esm.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="数学知识神经图谱。可拖动旋转、滚轮缩放，点击光点打开知识点。"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brand" title="回到全景">
+      <span class="brand-mark">数脉</span>
+      <span class="brand-sub">会生长的数学知识图谱</span>
+    </a>
+    <div class="search" id="search">
+      <input id="search-input" type="search" placeholder="搜索知识点，例如 勾股定理、特征值、黎曼猜想" autocomplete="off" spellcheck="false" aria-label="搜索知识点">
+      <ul class="search-results" id="search-results" hidden></ul>
+    </div>
+    <div class="top-actions">
+      <dl class="stats" id="stats" aria-live="polite">
+        <div><dt>已点亮</dt><dd><b id="stat-mastered">0</b><span id="stat-total"></span></dd></div>
+        <div><dt>突触</dt><dd><b id="stat-synapses">0</b></dd></div>
+        <div><dt>连续学习</dt><dd><b id="stat-streak">0</b><span> 天</span></dd></div>
+      </dl>
+      <div class="seg" role="group" aria-label="图谱形态">
+        <button type="button" id="mode-tree" aria-pressed="true">知识树</button>
+        <button type="button" id="mode-brain" aria-pressed="false">大脑</button>
+      </div>
+      <button type="button" class="btn-quiet" id="menu-btn" aria-haspopup="dialog" aria-expanded="false">我的进度</button>
+    </div>
+  </header>
+
+  <nav class="ruler" id="ruler" aria-label="学段"></nav>
+
+  <section class="caption" id="caption" aria-live="polite">
+    <h2 id="caption-title"></h2>
+    <p id="caption-text"></p>
+  </section>
+
+  <footer class="dock">
+    <ul class="legend" id="legend" aria-label="分支"></ul>
+    <div class="dock-main">
+      <button type="button" class="btn" id="next-btn" aria-haspopup="dialog" aria-expanded="false">接下来学什么</button>
+      <button type="button" class="btn-quiet" id="review-btn" aria-haspopup="dialog" aria-expanded="false" hidden>待复习 <b id="review-count">0</b></button>
+    </div>
+    <div class="growth">
+      <button type="button" class="btn-quiet" id="growth-play">重播生长</button>
+      <input type="range" id="growth-range" min="0" max="1000" value="1000" aria-label="生长进度：从小学到前沿">
+    </div>
+  </footer>
+
+  <div class="popover" id="popover" role="dialog" hidden></div>
+  <aside class="panel" id="panel" aria-label="知识点" hidden></aside>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="boot" id="boot">正在唤醒 570 个神经元…</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
