@@ -239,7 +239,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
             'div',
             { class: `verdict ${sess.correct ? 'ok' : 'bad'}` },
             sess.correct ? '答对了' : '没答对',
-            !sess.correct && q.type === 'fill' && fillHint(sess.picked, q.answer) ? h('span', {}, fillHint(sess.picked, q.answer)) : null,
+            !sess.correct && q.type === 'fill' && fillHint(sess.picked, q.answer, { stem: q.stem }) ? h('span', {}, fillHint(sess.picked, q.answer, { stem: q.stem })) : null,
             !sess.correct && q.type === 'fill' ? h('span', {}, `正确答案：${q.answer[0]}`) : null,
             !sess.correct && q.type === 'tf' ? h('span', {}, `这个命题是${q.answer ? '对' : '错'}的`) : null,
           ),
@@ -293,7 +293,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
     };
 
     if (q.type === 'choice' || q.type === 'multi') {
-      if (!quiz.optionOrder.has(qi)) quiz.optionOrder.set(qi, shuffled(q.options.length));
+      if (!quiz.optionOrder.has(qi)) quiz.optionOrder.set(qi, q.keepOrder ? q.options.map((_, k) => k) : shuffled(q.options.length));
       const order = quiz.optionOrder.get(qi);
       const correctSet = new Set(q.type === 'choice' ? [q.answer] : q.answer);
       const picked = new Set(sess?.picked || []);
@@ -345,7 +345,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
       const input = h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', 'aria-label': '你的答案', disabled: !!sess, value: sess?.picked || '' });
       const go = () => {
         if (!input.value.trim()) return;
-        finish(checkFill(input.value, q.answer), { picked: input.value });
+        finish(checkFill(input.value, q.answer, { stem: q.stem }), { picked: input.value });
       };
       input.addEventListener('keydown', (ev) => ev.key === 'Enter' && go());
       box.append(h('div', { class: 'fill' }, input, sess ? null : h('button', { type: 'button', class: 'btn', onclick: go }, '提交')));

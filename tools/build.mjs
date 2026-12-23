@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
 import { loadCurriculum, ROOT, BRANCHES } from './lib/curriculum.mjs';
-import { parseNode, validateNode } from './lib/content.mjs';
+import { parseNode, validateNode, positionalRef } from './lib/content.mjs';
 
 const cur = loadCurriculum();
 if (cur.errors.length) {
@@ -42,7 +42,8 @@ for (const n of cur.nodes) {
           lesson: node.lesson,
           examples: node.examples,
           pitfalls: node.pitfalls,
-          questions: node.questions,
+          // 解析按位置指代选项的题保持原顺序，避免“第一项”指错。
+          questions: node.questions.map((q) => (positionalRef(q) ? { ...q, keepOrder: true } : q)),
         }),
       );
     }

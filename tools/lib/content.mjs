@@ -40,6 +40,15 @@ function textLen(s) {
   return s.replace(/\s+/g, '').length;
 }
 
+// 解析里按位置指代选项（“第一项”“前两个”“选项 A”）或题目（“上一题”）的写法。
+// 校验时给出警告；构建时命中的题不打乱选项顺序，保证解析与界面对得上。
+const POSITIONAL = /第\s*[一二三四五1-5]\s*[个项条句]|[前后]\s*[两二三四]\s*[个项条句]|最后\s*[一两]\s*[个项条句]|选项\s*[A-Ea-e](?![A-Za-z])|(?<![A-Za-z$\\{^_])[A-E]\s*[、和与]\s*[A-E]\s*(?:两项|都|均)|(?<![A-Za-z$\\{^_])[A-E]\s*(?:项|选项)|[上下前后]\s*一\s*[题问]/;
+export function positionalRef(q) {
+  if (q.type !== 'choice' && q.type !== 'multi') return null;
+  const m = (q.explain || '').match(POSITIONAL);
+  return m ? m[0] : null;
+}
+
 export function parseNode(src) {
   const errors = [];
   const warnings = [];
@@ -195,6 +204,11 @@ export function validateNode(node, { id, stage, katex }) {
   if (qs.length >= 4 && new Set(qs.map((q) => q.type)).size < 2) errors.push('题型过于单一，至少使用 2 种题型');
   const tfs = qs.filter((q) => q.type === 'tf');
   if (tfs.length >= 3 && new Set(tfs.map((q) => q.answer)).size === 1) warnings.push('判断题答案全部相同，建议对错混排');
+  // 界面会打乱选项顺序，解析里不能按位置指代选项；题目顺序也会按难度重排。
+  node.questions.forEach((q, i) => {
+    const hit = positionalRef(q);
+    if (hit) warnings.push(`第 ${i + 1} 题的解析按位置指代选项或题目（“${hit}”），选项和题目顺序会被打乱，请改为按内容指代`);
+  });
   const stems = qs.map((q) => q.stem.replace(/\s+/g, ''));
   if (new Set(stems).size !== stems.length) errors.push('题库中有重复的题干');
 
@@ -235,7 +249,8 @@ export function validateNode(node, { id, stage, katex }) {
         errors.push(`${where}：${m[1]} 块有误——${e.message}`);
       }
     }
-    if (/\\\(|\\\[/.test(text)) errors.push(`${where}：请用 $…$ / $$…$$ 写公式，不要用 \\( \\) 或 \\[ \\]`);
+    if (/(?<!\\)\\[([]/.test(text)) // `\\[2mm]` 是矩阵换行，不算
+       errors.push(`${where}：请用 $…$ / $$…$$ 写公式，不要用 \\( \\) 或 \\[ \\]`);
     if (/TODO|待补充|此处省略|（略）|\(略\)/.test(text)) errors.push(`${where}：有未完成的占位内容`);
   }
   node.stats = { lessonLen, examples: node.examples.length, questions: qs.length, formulas };

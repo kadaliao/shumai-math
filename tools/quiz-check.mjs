@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadCurriculum, ROOT } from './lib/curriculum.mjs';
 import { parseNode } from './lib/content.mjs';
+import { optionOrder } from './lib/shuffle.mjs';
 import { checkFill } from '../web/js/core/answer.js';
 
 const file = process.argv[2];
@@ -37,21 +38,24 @@ for (const [id, answers] of Object.entries(mine)) {
     }
     let ok;
     let key;
+    // 卷面上的第 k 个选项是源文件里的第 order[k] 个。
+    const order = q.options ? optionOrder(id, i, q.options.length) : [];
+    const letterOf = (src) => LETTERS[order.indexOf(src)];
     if (q.type === 'choice') {
-      key = LETTERS[q.answer];
+      key = letterOf(q.answer);
       ok = String(a).trim().toUpperCase() === key;
     } else if (q.type === 'multi') {
-      key = q.answer.map((k) => LETTERS[k]).join('');
+      key = q.answer.map(letterOf).sort().join('');
       ok = [...String(a).toUpperCase().replace(/[^A-E]/g, '')].sort().join('') === key;
     } else if (q.type === 'tf') {
       key = q.answer ? '对' : '错';
       ok = String(a).trim() === key;
     } else {
       key = q.answer.join(' / ');
-      ok = checkFill(String(a), q.answer);
+      ok = checkFill(String(a), q.answer, { stem: q.stem });
     }
     if (ok) same++;
-    else console.log(`✗ ${id} Q${i} [${q.type}] 标准答案：${key}　盲做答案：${a}\n    题干：${q.stem.replace(/\n+/g, ' ').slice(0, 120)}`);
+    else console.log(`✗ ${id} Q${i} [${q.type}] 标准答案（按卷面字母）：${key}　盲做答案：${a}\n    题干：${q.stem.replace(/\n+/g, ' ').slice(0, 120)}`);
   });
 }
 console.log(`\n共 ${total} 道客观题：一致 ${same}，不一致 ${total - same - missing}，未作答 ${missing}。`);
