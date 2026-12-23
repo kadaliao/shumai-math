@@ -153,7 +153,7 @@ $\alpha$ 是锐角，所以 $\cos\alpha=\frac45$。于是 $\sin\left(\alpha+\fra
 - ( ) $\sin 70^\circ\cos 20^\circ+\cos 70^\circ\sin 20^\circ$
 
 ### 解析
-逐个逆用公式：第一个是 $\cos(72^\circ-12^\circ)=\cos60^\circ=\frac12$；第二个是 $\sin(50^\circ-20^\circ)=\sin30^\circ=\frac12$；第三个是 $\cos(40^\circ+20^\circ)=\cos60^\circ=\frac12$；最后一个是 $\sin(70^\circ+20^\circ)=\sin90^\circ=1$。
+逐个逆用公式：$\cos 72^\circ\cos 12^\circ+\sin 72^\circ\sin 12^\circ=\cos(72^\circ-12^\circ)=\cos60^\circ=\frac12$；$\sin 50^\circ\cos 20^\circ-\cos 50^\circ\sin 20^\circ=\sin(50^\circ-20^\circ)=\sin30^\circ=\frac12$；$\cos 40^\circ\cos 20^\circ-\sin 40^\circ\sin 20^\circ=\cos(40^\circ+20^\circ)=\cos60^\circ=\frac12$；而 $\sin 70^\circ\cos 20^\circ+\cos 70^\circ\sin 20^\circ=\sin(70^\circ+20^\circ)=\sin90^\circ=1$，不等于 $\frac12$。
 
 ## [fill] 难度3
 若 $\tan\alpha$、$\tan\beta$ 是方程 $x^2-5x+6=0$ 的两个根，则 $\tan(\alpha+\beta)=$ ____
