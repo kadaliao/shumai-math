@@ -75,7 +75,7 @@ $$\pi_1(X)\cong\pi_1(U)*_{\pi_1(U\cap V)}\pi_1(V).$$
 | 射影平面 $\R P^2$ | $\langle a\mid a^2\rangle\cong\Z/2$ |
 | Klein 瓶 | $\langle a,b\mid abab^{-1}\rangle$ |
 | 亏格 $g$ 的可定向闭曲面 | $\langle a_1,b_1,\dots,a_g,b_g\mid[a_1,b_1]\cdots[a_g,b_g]\rangle$ |
-| 楔和 $X\vee Y$（基点有可缩的开邻域） | $\pi_1(X)*\pi_1(Y)$ |
+| 楔和 $X\vee Y$（基点有能形变收缩到基点的开邻域） | $\pi_1(X)*\pi_1(Y)$ |
 | 乘积 $X\times Y$ | $\pi_1(X)\times\pi_1(Y)$ |
 
 其中 $[a,b]=aba^{-1}b^{-1}$。基本群的交换化 $\pi_1^{\mathrm{ab}}$ 以后会重新出现：它就是一维同调群。
@@ -237,7 +237,7 @@ Klein 瓶的基本群 $G=\langle a,b\mid abab^{-1}\rangle$ 的交换化 $G^{\mat
 设 $X=\R P^2\vee\R P^2$。（1）求 $\pi_1(X)$；（2）证明它是无限群，而且不交换。
 
 ### 解析
-**（1）** 射影平面是 CW 复形，楔和点有可缩的开邻域，所以 $\pi_1(X)\cong\pi_1(\R P^2)*\pi_1(\R P^2)=\Z/2*\Z/2=\langle a,b\mid a^2,b^2\rangle$。
+**（1）** 射影平面是 CW 复形，楔和点有能形变收缩到该点的开邻域，所以 $\pi_1(X)\cong\pi_1(\R P^2)*\pi_1(\R P^2)=\Z/2*\Z/2=\langle a,b\mid a^2,b^2\rangle$。
 
 **（2）** 用自由积的泛性质构造同态。对整数 $n\ge3$，取正 $n$ 边形的对称群（二面体群）$D_n$，其中有两个反射 $s$、$t$，它们的反射轴夹角为 $\pi/n$，乘积 $st$ 是转角 $2\pi/n$ 的旋转，阶为 $n$。因为 $s^2=t^2=1$，$a\mapsto s$、$b\mapsto t$ 分别给出同态 $\Z/2\to D_n$，由泛性质它们延拓为同态 $\varphi_n\colon\Z/2*\Z/2\to D_n$，且 $\varphi_n(ab)=st$。
 

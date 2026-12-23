@@ -15,13 +15,13 @@ g-hom-groupcoh | 群的上同调 | g-hom-derived, u-alg-action, u-alg-galois | H
 g-at-fundgroup | 基本群与 van Kampen 定理 | u-top-homotopy | 同伦等价、自由积、常见空间基本群的计算
 g-at-covering | 覆叠空间 | g-at-fundgroup, u-alg-action | 提升性质、万有覆叠、覆叠与子群的 Galois 对应
 g-at-complexes | 单纯复形与 CW 复形 | u-top-surfaces, u-top-product | 胞腔结构、单纯同调的计算
-g-at-homology | 奇异同调 | g-at-complexes, g-hom-complexes | 定义、同伦不变性、长正合列、球面的同调
+g-at-homology | 奇异同调 | g-at-complexes, g-hom-complexes, g-at-fundgroup | 定义、同伦不变性、长正合列、球面的同调
 g-at-mv | 切除定理与 Mayer–Vietoris 序列 | g-at-homology | 切除、MV 序列、胞腔同调、度
 g-at-cohomology | 上同调与杯积 | g-at-mv, g-hom-derived | 万有系数定理、上同调环、Künneth 公式
 g-at-duality | Poincaré 对偶 | g-at-cohomology, g-dm-manifolds | 定向、基本类、卡积、对偶的应用
-g-at-homotopy | 高阶同伦群与纤维化 | g-at-covering, g-at-homology | 长正合列、Hurewicz 定理、Whitehead 定理、Hopf 纤维化
-g-at-bundles | 纤维丛与示性类 | g-at-cohomology, g-dm-bundles | 分类空间、Stiefel–Whitney 类、Chern 类、Euler 类
-g-at-spectral | 谱序列 | g-at-homotopy, g-hom-derived | 滤过与页、Serre 谱序列及其计算
+g-at-homotopy | 高阶同伦群与纤维化 | g-at-covering, g-at-mv | 长正合列、Hurewicz 定理、Whitehead 定理、Hopf 纤维化
+g-at-bundles | 纤维丛与示性类 | g-at-cohomology, g-dm-bundles, g-at-homotopy | 分类空间、Stiefel–Whitney 类、Chern 类、Euler 类
+g-at-spectral | 谱序列 | g-at-homotopy, g-hom-derived, g-at-cohomology | 滤过与页、Serre 谱序列及其计算
 g-at-ktheory | 拓扑 K 理论 | g-at-bundles | K 群、Bott 周期性、Hopf 不变量一问题
 
 @domain g-dm | 微分流形与黎曼几何 | geo | 弯曲空间上的微积分

@@ -127,7 +127,7 @@ $$H^*(X;R)\otimes_RH^*(Y;R)\to H^*(X\times Y;R)$$
 - $H^2=\operatorname{Hom}(0,\Z/2)\oplus\operatorname{Ext}(\Z/2,\Z/2)=\Z/2$；
 - $H^3=\operatorname{Hom}(\Z,\Z/2)\oplus\operatorname{Ext}(0,\Z/2)=\Z/2$。
 
-每个次数都是 $\Z/2$，与环结构 $(\Z/2)[\alpha]/(\alpha^4)$ 相符。注意 $H^2(\R P^3;\Z/2)$ 完全来自 $\operatorname{Ext}$ 项：这个次数上同调群是零，上同调却不是。
+每个次数都是 $\Z/2$，与环结构 $(\Z/2)[\alpha]/(\alpha^4)$ 相符。注意 $H^2(\R P^3;\Z/2)$ 完全来自 $\operatorname{Ext}$ 项：$H_2(\R P^3)=0$，但 $H^2(\R P^3;\Z/2)\ne0$。
 
 ## 例 2：$\C P^2$ 与 $S^2\vee S^4$ 不同伦等价
 

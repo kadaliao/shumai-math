@@ -89,7 +89,7 @@ $$p\sim q\iff\text{存在}\ v\in M\ \text{使}\ v^*v=p,\ vv^*=q.$$
 | $\mathrm{I}_n$ | 有极小投影，$1$ 是 $n$ 个极小投影之和 | $\{0,1,\dots,n\}$ | $M_n(\C)$ |
 | $\mathrm{I}_\infty$ | 有极小投影，$1$ 无限 | $\{0,1,2,\dots,\infty\}$ | $B(H)$，$\dim H=\infty$ |
 | $\mathrm{II}_1$ | 无极小投影，$1$ 有限 | $[0,1]$ | $L(\Gamma)$，$\Gamma$ 是无限 ICC 群 |
-| $\mathrm{II}_\infty$ | 无极小投影，有非零有限投影，$1$ 无限 | $[0,\infty]$ | $\mathrm{II}_1$ 因子与 $B(H)$ 的张量积 |
+| $\mathrm{II}_\infty$ | 无极小投影，有非零有限投影，$1$ 无限 | $[0,\infty]$ | $\mathrm{II}_1$ 因子与 $B(H)$（$\dim H=\infty$）的张量积 |
 | $\mathrm{III}$ | 非零投影都无限 | $\{0,\infty\}$ | 来自非保测群作用、量子场论 |
 
 这里的**维数函数** $D:P(M)\to[0,\infty]$ 满足：$D(p)=D(q)$ 当且仅当 $p\sim q$；$p\perp q$ 时 $D(p+q)=D(p)+D(q)$；$D(p)<\infty$ 当且仅当 $p$ 有限。它在相差一个正常数倍的意义下唯一，表中是适当规范化后的值域。$\mathrm{I}$ 型因子都同构于某个 $B(K)$，所以新东西全在 $\mathrm{II}$、$\mathrm{III}$ 型里。
@@ -114,7 +114,7 @@ $$\tau(\lambda_g\lambda_h)=\langle\delta_{gh},\delta_e\rangle=\begin{cases}1,&gh
 
 称群 $\Gamma$ 为 **ICC 群**，如果除单位元外每个共轭类都是无限集。**$L(\Gamma)$ 是因子当且仅当 $\Gamma$ 是 ICC 群**（例 3 与题库）。无限 ICC 群的例子：$\N$ 的有限支撑置换群 $S_\infty$、自由群 $\F_n$（$n\ge2$）。这样得到的都是 $\mathrm{II}_1$ 因子。
 
-展望：$\mathrm{II}_1$ 因子中有一个最“小”的，叫超有限 $\mathrm{II}_1$ 因子 $R$，可由矩阵代数 $M_{2^n}(\C)$ 的递增并逼近，$L(S_\infty)\cong R$；而 $L(\F_2)$ 与 $R$ 不同构。$L(\F_2)$ 与 $L(\F_3)$ 是否同构，是这个领域著名的未解决问题。
+展望：$\mathrm{II}_1$ 因子中有一个最“小”的，叫超有限 $\mathrm{II}_1$ 因子 $R$，可由矩阵代数 $M_{2^n}(\C)$ 的递增并逼近，$L(S_\infty)\cong R$；而 $L(\F_2)$ 与 $R$ 不同构。$L(\F_2)$ 与 $L(\F_3)$ 是否同构，几十年里一直是这个领域最著名的未解决问题；2026 年秋有预印本给出了二者同构的证明（截至 2026 年底未经同行评议）。
 
 # 例题
 

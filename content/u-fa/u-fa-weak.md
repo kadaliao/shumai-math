@@ -56,7 +56,7 @@ y: -1.3, 1.3
 | 空间 | $x_n\rightharpoonup x$ 等价于 |
 | --- | --- |
 | Hilbert 空间 $H$ | 对一切 $y\in H$，$\langle x_n,y\rangle\to\langle x,y\rangle$ |
-| $\ell^p$（$1<p<\infty$） | $(x_n)$ 有界，且每个坐标都收敛 |
+| $\ell^p$（$1<p<\infty$） | $(x_n)$ 有界，且每个坐标都收敛于 $x$ 的相应坐标 |
 | $L^p[a,b]$（$1<p<\infty$） | $(x_n)$ 有界，且对每个 $t\in[a,b]$，$\int_a^tx_n\to\int_a^tx$ |
 
 “有界”这个条件不能省，$p=1$ 时这类刻画也不成立（见题库）。$\ell^1$ 甚至有一个出人意料的性质（Schur）：其中点列弱收敛与强收敛等价。
@@ -99,7 +99,7 @@ $$\text{按范数收敛}\ \Longrightarrow\ \text{弱收敛（用}\ X^{**}\ \text
 
 $$\{x:\ |f_i(x)-f_i(x_0)|<\varepsilon,\ i=1,\dots,k\}\qquad(f_1,\dots,f_k\in X^*,\ \varepsilon>0).$$
 
-$X^*$ 上的**弱\*拓扑**是使所有“取值映射” $f\mapsto f(x)$（$x\in X$）都连续的最粗的拓扑。无穷维时，弱拓扑严格地比范数拓扑粗：上面的基本邻域包含平移后的无穷维子空间 $x_0+\bigcap_i\ker f_i$，所以每个弱开集都无界，开球不是弱开集。
+$X^*$ 上的**弱\*拓扑**是使所有“取值映射” $f\mapsto f(x)$（$x\in X$）都连续的最粗的拓扑。无穷维时，弱拓扑严格地比范数拓扑粗：上面的基本邻域包含平移后的无穷维子空间 $x_0+\bigcap_i\ker f_i$，所以每个非空弱开集都无界，开球不是弱开集。
 
 ## Banach–Alaoglu 定理
 

@@ -262,7 +262,7 @@ $\lambda-z$ 在 $A(\mathbb D)$ 中可逆，当且仅当 $\frac{1}{\lambda-z}$ �
 - ( ) $\|\hat a\|_\infty=\|a\|$
 
 ### 解析
-前三条是 Gelfand 定理的内容。$\Gamma$ 的核是全体谱半径为 $0$ 的元素：在代数 $\left\{\begin{pmatrix}\alpha&\beta\\0&\alpha\end{pmatrix}\right\}$ 里，$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 非零却被送到 $0$，所以 $\Gamma$ 不必是单射，更不必等距。即使 $\Gamma$ 是单射（如 $\ell^1(\Z)$），也常有 $\|\hat a\|_\infty<\|a\|$。
+$\Delta(A)$ 的紧性、$\hat a$ 的值域等于 $\sigma(a)$、$\|\hat a\|_\infty=r(a)$，都是 Gelfand 定理的内容。$\Gamma$ 的核是全体谱半径为 $0$ 的元素：在代数 $\left\{\begin{pmatrix}\alpha&\beta\\0&\alpha\end{pmatrix}\right\}$ 里，$\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 非零却被送到 $0$，所以 $\Gamma$ 不必是单射，更不必等距。即使 $\Gamma$ 是单射（如 $\ell^1(\Z)$），也常有 $\|\hat a\|_\infty<\|a\|$。
 
 ## [fill] 难度3
 在卷积代数 $\ell^1(\Z)$ 中，令 $a=3\delta_0+2\delta_1-2\delta_{-1}$。它的谱半径 $r(a)=$ ____
@@ -281,7 +281,7 @@ $\ell^1(\Z)$ 的特征标是 $\varphi_z$（$|z|=1$），所以 $\hat a(e^{i\thet
 - ( ) $a$ 在 $\ell^1(\Z_{\ge0})$ 中可逆，在 $\ell^1(\Z)$ 中不可逆
 
 ### 解析
-$\hat a(z)=1+2z$，唯一的零点是 $z=-\frac12$。$\ell^1(\Z)$ 的特征标对应 $|z|=1$，零点不在圆周上，所以 $a$ 可逆；事实上在 $|z|=1$ 上 $\frac{1}{1+2z}=\sum_{k\ge0}(-1)^k(2z)^{-k-1}$，逆元支撑在负整数上。$\ell^1(\Z_{\ge0})$ 的特征标对应 $|z|\le1$，$\varphi_{-1/2}(a)=0$，所以 $a$ 在子代数里不可逆。最后一个选项不可能出现：在子代数里可逆，在大代数里一定可逆。
+$\hat a(z)=1+2z$，唯一的零点是 $z=-\frac12$。$\ell^1(\Z)$ 的特征标对应 $|z|=1$，零点不在圆周上，所以 $a$ 可逆；事实上在 $|z|=1$ 上 $\frac{1}{1+2z}=\sum_{k\ge0}(-1)^k(2z)^{-k-1}$，逆元支撑在负整数上。$\ell^1(\Z_{\ge0})$ 的特征标对应 $|z|\le1$，$\varphi_{-1/2}(a)=0$，所以 $a$ 在子代数里不可逆。“在子代数里可逆、在大代数里不可逆”不可能出现：子代数里的逆元也是大代数里的逆元。
 
 ## [open] 难度4
 设 $A$ 是含幺复 Banach 代数（不必交换），$\varphi:A\to\C$ 是非零的线性泛函，且 $\varphi(ab)=\varphi(a)\varphi(b)$。不预设 $\varphi$ 连续，证明 $|\varphi(a)|\le\|a\|$ 对所有 $a$ 成立，并且 $\|\varphi\|=1$。

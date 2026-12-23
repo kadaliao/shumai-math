@@ -188,7 +188,7 @@ u-cx-series | 泰勒级数与洛朗级数 | u-cx-formula, u-ana-power | 零点�
 u-cx-residue | 留数定理及其应用 | u-cx-series, u-ana-improper | 留数计算、用留数算实积分
 u-cx-argument | 辐角原理与 Rouché 定理 | u-cx-residue | 零点计数、开映射定理
 u-cx-conformal | 共形映射与 Möbius 变换 | u-cx-holo | 保角性、分式线性变换、交比
-u-cx-riemann | Riemann 映射定理 | u-cx-conformal, u-cx-formula | Schwarz 引理、正规族、定理内容与意义
+u-cx-riemann | Riemann 映射定理 | u-cx-conformal, u-cx-formula, u-cx-argument | Schwarz 引理、正规族、定理内容与意义
 u-cx-continuation | 解析延拓与 Γ、ζ 函数初步 | u-cx-series, u-mv-param | 延拓的唯一性、Γ 函数的亚纯延拓、ζ 函数与 Euler 乘积
 
 @domain u-fa | 泛函分析 | ana | 无穷维空间上的线性代数与分析
@@ -197,7 +197,7 @@ u-fa-operators | 有界线性算子 | u-fa-normed | 算子范数、有界等价�
 u-fa-hilbert | Hilbert 空间 | u-fa-normed, u-la-inner | 正交投影、Riesz 表示定理、标准正交基
 u-fa-hb | Hahn–Banach 定理与对偶空间 | u-fa-operators, u-logic-choice | 延拓形式与分离形式、自反空间
 u-fa-baire | 一致有界、开映射与闭图像定理 | u-fa-operators, u-top-complete | 三大定理及典型应用
-u-fa-weak | 弱收敛与弱*拓扑 | u-fa-hb | 弱收敛、Banach–Alaoglu 定理
+u-fa-weak | 弱收敛与弱*拓扑 | u-fa-hb, u-fa-baire, u-top-compact | 弱收敛、Banach–Alaoglu 定理
 u-fa-compact | 紧算子与 Fredholm 理论 | u-fa-hilbert, u-fa-operators | 紧算子的性质、Fredholm 择一、积分方程
 u-fa-spectral | 谱理论与自伴算子 | u-fa-compact, u-la-spectral | 谱的分类、紧自伴算子的谱定理
 u-fa-distributions | 广义函数与 Fourier 变换 | u-fa-weak, u-ana-fourier, u-real-lp | 分布、δ 函数、弱导数、Plancherel 定理
@@ -221,4 +221,4 @@ u-opt-uncon | 无约束优化 | u-opt-convexset, u-num-roots | 梯度下降、Ne
 u-opt-kkt | 约束优化与 KKT 条件 | u-opt-duality, u-mv-extrema | Lagrange 函数、KKT、约束规范
 u-opt-convex | 凸优化 | u-opt-kkt | 凸规划的全局最优性、Slater 条件、典型问题类
 u-opt-game | 博弈论初步 | u-opt-duality, u-prob-expect | 零和博弈与极小极大定理、Nash 均衡
-u-opt-variation | 变分法 | u-mv-extrema, u-ode-linear | 泛函极值、Euler–Lagrange 方程、最速降线与等周问题
+u-opt-variation | 变分法 | u-mv-extrema, u-ode-linear, u-opt-convexset | 泛函极值、Euler–Lagrange 方程、最速降线与等周问题

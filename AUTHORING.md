@@ -133,6 +133,7 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | --- | --- | --- | --- |
 | 黎曼猜想与 Dirichlet $L$ 函数 | 11 月 20 日 | Alpöge 与 Claude，Lean 证明；第三方已独立编译，陈述已核对，未经同行评议 | f-nt-rh |
 | Dedekind ζ、有限阶 Hecke 与 Artin $L$ 函数 | 12 月 | OpenAI 等，Lean；陈述仍在核对 | f-nt-rh |
+| abc 猜想（及有效 Mordell、Szpiro、Vojta 等） | 12 月 7 日起 | Alpöge 等借助 Claude（41 条陈述）与 OpenAI 各有一套 Lean 证明；第三方已独立编译。整数 abc 的陈述与公开的形式化猜想文本一致，其余陈述是否忠实仍待核对；未经同行评议 | f-nt-abc |
 | BSD 猜想的秩部分、椭圆曲线 $L$ 函数的黎曼猜想 | 12 月 | OpenAI；只限 $\Q$ 上，不含首项系数公式 | f-nt-bsd |
 | Yang–Mills 理论的存在性 | 10 月 | OpenAI；不含质量间隙 | f-mp-yangmills |
 | Navier–Stokes 与 Euler 方程的有限时间爆破 | 9 月起 | 分带外力、无外力、全空间、有边界等不同版本，必须写清是哪一种 | f-ana-ns |

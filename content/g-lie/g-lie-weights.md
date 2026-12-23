@@ -96,7 +96,7 @@ $$\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha=\omega_1+\cdots+\omega_l.$$
 
 $$L(\omega_k)=\Lambda^k\C^n,\qquad L(m\omega_1)=\operatorname{Sym}^m\C^n,\qquad\text{伴随表示}=L(\omega_1+\omega_{n-1}).$$
 
-伴随表示的最高权总是最高根，对 $\mathfrak{sl}_n$ 是 $\epsilon_1-\epsilon_n$。对偶表示的最高权是 $-w_0\lambda$（$w_0$ 是 $W$ 的最长元）；对 $\mathfrak{sl}_n$，$L(\omega_k)^*\cong L(\omega_{n-k})$。
+$\mathfrak g$ 单时伴随表示不可约，它的最高权就是最高根，对 $\mathfrak{sl}_n$ 是 $\epsilon_1-\epsilon_n$。对偶表示的最高权是 $-w_0\lambda$（$w_0$ 是 $W$ 的最长元）；对 $\mathfrak{sl}_n$，$L(\omega_k)^*\cong L(\omega_{n-k})$。
 
 ## 特征标与 Weyl 公式
 

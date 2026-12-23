@@ -84,7 +84,7 @@ $$\int_{-R}^R\frac{P(x)}{Q(x)}\,\dd x+\int_{C_R}\frac{P(z)}{Q(z)}\,\dd z=2\pi i\
 >
 > $$\int_{-\infty}^{+\infty}\frac{P(x)}{Q(x)}e^{iax}\,\dd x=2\pi i\sum_{\operatorname{Im}a_k>0}\operatorname{Res}\left(\frac{P(z)}{Q(z)}e^{iaz},a_k\right).$$
 
-分别取实部和虚部，就得到含 $\cos ax$ 和 $\sin ax$ 的积分。这里次数只要求相差 $1$，比第二类宽松，靠的是下面的引理。
+当 $P$、$Q$ 是实系数多项式时，分别取实部和虚部，就得到含 $\cos ax$ 和 $\sin ax$ 的积分。这里次数只要求相差 $1$，比第二类宽松，靠的是下面的引理。
 
 > **Jordan 引理** 设 $a>0$，$C_R$ 是上半圆弧 $z=Re^{i\theta}$（$0\le\theta\le\pi$）。如果 $g$ 在 $C_R$ 上连续，且 $M(R)=\max\limits_{z\in C_R}|g(z)|\to0$（$R\to+\infty$），那么
 >
@@ -95,7 +95,7 @@ $$\int_{-R}^R\frac{P(x)}{Q(x)}\,\dd x+\int_{C_R}\frac{P(z)}{Q(z)}\,\dd z=2\pi i\
 - **必须用 $e^{iaz}$，不能用 $\cos az$ 或 $\sin az$。** $\cos az=\dfrac{e^{iaz}+e^{-iaz}}{2}$ 中的 $e^{-iaz}$ 在上半平面指数增长，弧上的积分不趋于零。
 - 若 $a<0$，$e^{iaz}$ 在**下**半平面才衰减，要改用下半圆围道，这时围道是顺时针方向，结果多一个负号。
 
-如果被积函数在实轴上有 $1$ 阶极点，就用小半圆弧把它绕开；让小半圆的半径趋于零，同样可以算出积分，$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=\frac{\pi}{2}$ 就是这样得到的（见题库最后一题）。
+如果被积函数在实轴上有 $1$ 阶极点，就用小半圆弧把它绕开；让小半圆的半径趋于零，同样可以算出积分，$\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=\frac{\pi}{2}$ 就是这样得到的（题库中有一道题专门推导它）。
 
 # 例题
 

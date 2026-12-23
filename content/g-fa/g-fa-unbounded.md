@@ -65,7 +65,7 @@ $$D(T^*)=\{\eta\in H:\ \xi\mapsto\langle T\xi,\eta\rangle\ \text{在}\ D(T)\ \te
 
 $$\|(T\pm i)\xi\|^2=\|T\xi\|^2+\|\xi\|^2\qquad(\xi\in D(T)).$$
 
-所以 $T\pm i$ 是单射，逆有界，并且 $T$ 闭时 $\mathrm{Ran}(T\pm i)$ 是闭子空间；再结合 $\ker(T^*\mp i)=\mathrm{Ran}(T\pm i)^\perp$ 就得到 (2)$\Leftrightarrow$(3)。(3)$\Rightarrow$(1) 见题库最后一题。
+所以 $T\pm i$ 是单射，逆有界，并且 $T$ 闭时 $\mathrm{Ran}(T\pm i)$ 是闭子空间；再结合 $\ker(T^*\mp i)=\mathrm{Ran}(T\pm i)^\perp$ 就得到 (2)$\Leftrightarrow$(3)。(3)$\Rightarrow$(1) 的证明见题库。
 
 **亏指标。** 对闭对称算子 $T$，令 $n_\pm=\dim\ker(T^*\mp i)$。von Neumann 的扩张理论说：
 
@@ -268,7 +268,7 @@ $E(B)$ 是乘以 $\chi_B$，所以 $\langle E([1,5])\xi,\xi\rangle=\int_1^5|\xi(
 - (x) 若 $T$ 自伴，$S$ 是 $T$ 的对称扩张，则 $S=T$
 
 ### 解析
-伴随算子的图是一个正交补的像，总是闭的。对称算子满足 $T\subset T^*$，而 $T^*$ 闭，所以 $T$ 可闭。自伴算子极大对称：$T\subset S\subset S^*\subset T^*=T$。第三条不对：$[0,1]$ 上带边界条件 $f(0)=f(1)=0$ 的 $-i\frac{\dd}{\dd x}$ 闭且对称，亏指标是 $(1,1)$，不自伴。
+伴随算子的图是一个正交补的像，总是闭的。对称算子满足 $T\subset T^*$，而 $T^*$ 闭，所以 $T$ 可闭。自伴算子极大对称：$T\subset S\subset S^*\subset T^*=T$。“对称且闭就自伴”不对：$[0,1]$ 上带边界条件 $f(0)=f(1)=0$ 的 $-i\frac{\dd}{\dd x}$ 闭且对称，亏指标是 $(1,1)$，不自伴。
 
 ## [choice] 难度3
 在 $L^2(\R)$ 上令 $(U(t)f)(x)=f(x-t)$。按 $U(t)=e^{itA}$ 的约定，它的生成元 $A$ 是

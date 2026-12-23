@@ -55,7 +55,7 @@ $$\begin{pmatrix}1&0\\-ca^{-1}&1\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix
 
 第 4 条由第 2 条和区间的连通性得出。第 3 条：由 Atkinson 定理，$T+tK$（$0\le t\le1$）是一条 Fredholm 算子的连续道路。
 
-事实上 $\mathrm{ind}$ 给出 $\mathcal F$ 的道路连通分支与 $\Z$ 的一一对应：两个 Fredholm 算子可以用 Fredholm 算子的连续道路相连，当且仅当它们指标相同。更进一步（Atiyah–Jänich 定理），对紧 Hausdorff 空间 $X$，一族 Fredholm 算子 $x\mapsto T_x$ 的“指标丛” $[\ker T_x]-[\mathrm{coker}\,T_x]$ 给出同构
+事实上 $\mathrm{ind}$ 给出 $\mathcal F$ 的道路连通分支与 $\Z$ 的一一对应：两个 Fredholm 算子可以用 Fredholm 算子的连续道路相连，当且仅当它们指标相同。更进一步（Atiyah–Jänich 定理），对紧 Hausdorff 空间 $X$，一族 Fredholm 算子 $x\mapsto T_x$ 的“指标丛” $[\ker T_x]-[\mathrm{coker}\,T_x]$（核的维数随 $x$ 跳变时，先作有限秩修正使它成为向量丛）给出同构
 
 $$[X,\mathcal F]\cong K(X),$$
 
@@ -236,12 +236,12 @@ $$\mathrm{ind}\,D=\sum_kb_{2k}-\sum_kb_{2k+1}=\sum_p(-1)^pb_p=\chi(M).$$
 指标对乘积可加：$\mathrm{ind}\,S=-1$，$\mathrm{ind}\,S^*=1$，所以 $\mathrm{ind}\left(S^3(S^*)^5\right)=3\times(-1)+5\times1=2$。
 
 ## [tf] 难度2
-若 $T$ 是 Fredholm 算子，$K$ 是紧算子，则 $\dim\ker(T+K)=\dim\ker T$。
+设 $T$ 是 Fredholm 算子，$K$ 是紧算子。若 $\dim\ker(T+K)=\dim\ker T+2$，则 $\dim\mathrm{coker}\,(T+K)=\dim\mathrm{coker}\,T+2$。
 
-= 错
+= 对
 
 ### 解析
-紧扰动保持的是指标，不是核的维数。取 $T=I$，$K=-p_0$（到 $e_0$ 上的秩一投影的相反数），则 $\ker T=0$，而 $\ker(T+K)$ 是 $1$ 维的；余核也同时从 $0$ 维变成 $1$ 维，指标仍是 $0$。
+紧扰动不改变 Fredholm 性，也不改变指标：$\dim\ker(T+K)-\dim\mathrm{coker}\,(T+K)=\dim\ker T-\dim\mathrm{coker}\,T$。核多出 $2$ 维，余核必须同时多出 $2$ 维。要注意保持不变的只是这个差，核的维数本身可以改变：取 $T=I$，$K=-(p_0+p_1)$（到 $e_0,e_1$ 张成的平面上的投影的相反数），核与余核都从 $0$ 维变成 $2$ 维，指标始终是 $0$。
 
 ## [choice] 难度3
 设 $f(z)=(z-2)\left(z-\frac12\right)$，$T_f$ 是 $H^2(\mathbb T)$ 上以 $f$ 为符号的 Toeplitz 算子。则 $\mathrm{ind}\,T_f$ 等于
