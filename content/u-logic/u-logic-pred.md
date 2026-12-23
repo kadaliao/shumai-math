@@ -273,7 +273,7 @@ $\forall x\,(P(x)\land Q(x))$ 与 $\forall x\,P(x)\land\forall x\,Q(x)$ 逻辑�
 - ( ) $(\exists x\,P(x)\land\exists x\,Q(x))\to\exists x\,(P(x)\land Q(x))$
 
 ### 解析
-第一个：若有一个 $y_0$ 使所有 $x$ 都满足 $R(x,y_0)$，那么对每个 $x$，取 $y=y_0$ 即可。第二个：论域非空，取其中任一元素 $a$，由 $\forall x\,P(x)$ 得 $P(a)$，于是 $\exists x\,P(x)$。后两个在论域 $\N$、$P$ 解释为“偶数”、$Q$ 解释为“奇数”的结构中为假：每个数是偶数或奇数，但并非全是偶数或全是奇数；有偶数也有奇数，但没有既偶又奇的数。
+$\exists y\,\forall x\,R(x,y)\to\forall x\,\exists y\,R(x,y)$ 有效：若有一个 $y_0$ 使所有 $x$ 都满足 $R(x,y_0)$，那么对每个 $x$，取 $y=y_0$ 即可。$\forall x\,P(x)\to\exists x\,P(x)$ 有效：论域非空，取其中任一元素 $a$，由 $\forall x\,P(x)$ 得 $P(a)$，于是 $\exists x\,P(x)$。含 $P$、$Q$ 的两个公式在论域 $\N$、$P$ 解释为“偶数”、$Q$ 解释为“奇数”的结构中都为假：每个数是偶数或奇数，但并非全是偶数或全是奇数；有偶数也有奇数，但没有既偶又奇的数。
 
 ## [tf] 难度3
 在结构 $(\Q,\cdot,1)$ 中，句子 $\forall x\,\exists y\,(x\cdot y=1)$ 为真。
@@ -311,7 +311,7 @@ $\forall x\,(P(x)\land Q(x))$ 与 $\forall x\,P(x)\land\forall x\,Q(x)$ 逻辑�
 - ( ) $\forall x\,\forall y\,\bigl(x<y\to\exists z\,(x<z\land z<y)\bigr)$
 
 ### 解析
-第三个句子说“每个元素都有紧挨着它的后继”：在 $\Z$ 中取 $y=x+1$，为真；在 $\Q$ 中任何 $x<y$ 之间都有 $\frac{x+y}2$，为假。第一个（没有最大元）在两个结构中都为真。第二个（有最小元）在两个结构中都为假。第四个（稠密性）正好反过来，在 $\Q$ 中真、在 $\Z$ 中假。
+$\forall x\,\exists y\,\bigl(x<y\land\neg\exists z\,(x<z\land z<y)\bigr)$ 说“每个元素都有紧挨着它的后继”：在 $\Z$ 中取 $y=x+1$，为真；在 $\Q$ 中任何 $x<y$ 之间都有 $\frac{x+y}2$，为假。$\forall x\,\exists y\,(x<y)$（没有最大元）在两个结构中都为真。$\exists x\,\forall y\,\neg(y<x)$（有最小元）在两个结构中都为假。说“任何 $x<y$ 之间还有元素”的那个句子（稠密性）正好反过来，在 $\Q$ 中真、在 $\Z$ 中假。
 
 ## [open] 难度4
 (1) 证明：对任意公式 $\varphi$，$\exists y\,\forall x\,\varphi\models\forall x\,\exists y\,\varphi$。

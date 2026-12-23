@@ -87,7 +87,7 @@ $$G/\ker\varphi\cong\operatorname{im}\varphi,\qquad a\ker\varphi\mapsto\varphi(a
 
 典型应用——要证明 $G/N\cong H$，就构造一个满同态 $G\to H$ 使核为 $N$：
 
-$$\mathrm{GL}_n(\R)/\mathrm{SL}_n(\R)\cong\R^\times,\qquad S_n/A_n\cong\Z/2,\qquad\Z/n\Z\cong\Z/n,\qquad\R/\Z\cong S^1.$$
+$$\mathrm{GL}_n(\R)/\mathrm{SL}_n(\R)\cong\R^\times,\qquad S_n/A_n\cong\Z/2\ (n\ge2),\qquad\Z/n\Z\cong\Z/n,\qquad\R/\Z\cong S^1.$$
 
 对有限群，$|G|=|\ker\varphi|\cdot|\operatorname{im}\varphi|$；因此 $|\operatorname{im}\varphi|$ 同时整除 $|G|$ 和 $|H|$。
 

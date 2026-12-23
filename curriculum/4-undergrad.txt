@@ -113,7 +113,7 @@ u-alg-fgab | 有限生成阿贝尔群的结构 | u-alg-hom, u-nt-crt | 直积、
 u-alg-solvable | 可解群与合成列 | u-alg-sylow | 导群、Jordan–Hölder 定理、A_n 的单性
 u-alg-ring | 环与理想 | u-alg-group | 环、整环、域的定义，理想、素理想与极大理想
 u-alg-quotring | 商环与环同态 | u-alg-ring, u-alg-hom | 环同构定理、环论的中国剩余定理、分式域
-u-alg-domains | 欧氏环、主理想整环与唯一分解整环 | u-alg-quotring, u-nt-division | ED⊂PID⊂UFD、Gauss 整数
+u-alg-domains | 欧氏环、主理想整环与唯一分解整环 | u-alg-quotring, u-nt-division, u-nt-quadres | ED⊂PID⊂UFD、Gauss 整数
 u-alg-polyring | 多项式环 | u-alg-domains | 带余除法、不可约性判别、Gauss 引理、Eisenstein 判别法
 u-alg-field | 域扩张 | u-alg-polyring, u-la-basis | 代数扩张、次数公式、分裂域、尺规作图不可能问题
 u-alg-finite | 有限域 | u-alg-field | 存在唯一性、乘法群循环、Frobenius 自同构

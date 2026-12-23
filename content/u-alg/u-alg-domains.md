@@ -103,7 +103,7 @@ $$N(r)=N(\beta)\cdot\left|\frac\alpha\beta-q\right|^2\le N(\beta)\left(\frac14+\
 2. $p\equiv3\pmod4$：$p$ 仍是素元。平方数模 $4$ 只能余 $0$ 或 $1$，$a^2+b^2$ 模 $4$ 不可能余 $3$，所以没有范数为 $p$ 的元素。
 3. $p\equiv1\pmod4$：$p=(a+b\mathrm i)(a-b\mathrm i)$，两个因子是互不相伴的素元。
 
-第 3 条的理由：数论中知道，$p\equiv1\pmod4$ 时 $-1$ 是模 $p$ 的平方剩余，即存在整数 $n$ 使 $p\mid n^2+1=(n+\mathrm i)(n-\mathrm i)$。但 $\frac{n\pm\mathrm i}{p}$ 不是 Gauss 整数，所以 $p$ 不整除 $n\pm\mathrm i$，$p$ 不是素元。$\Z[\mathrm i]$ 是 UFD，不可约元都是素元，故 $p$ 可约：$p=\pi\rho$，$N(\pi)=N(\rho)=p$。设 $\pi=a+b\mathrm i$，就有 $p=a^2+b^2$，$\rho=\overline\pi$。
+第 3 条的理由：数论中知道，$p\equiv1\pmod4$ 时 $-1$ 是模 $p$ 的平方剩余，即存在整数 $n$ 使 $p\mid n^2+1=(n+\mathrm i)(n-\mathrm i)$。但 $\frac{n\pm\mathrm i}{p}$ 不是 Gauss 整数，所以 $p$ 不整除 $n\pm\mathrm i$，$p$ 不是素元。$\Z[\mathrm i]$ 是 UFD，不可约元都是素元，故 $p$ 可约：$p=\pi\rho$，$N(\pi)=N(\rho)=p$。设 $\pi=a+b\mathrm i$，就有 $p=a^2+b^2$，$\rho=\overline\pi$。两个因子不相伴：$\pi$ 的相伴元是 $\pm(a+b\mathrm i)$、$\pm(-b+a\mathrm i)$，若其中有 $a-b\mathrm i$，则 $ab=0$ 或 $a=\pm b$，$p$ 就是平方数或 $2a^2$，与 $p$ 是奇素数矛盾。
 
 **推论（Fermat 两平方和定理）** 奇素数 $p$ 能写成两个整数的平方和，当且仅当 $p\equiv1\pmod4$。
 
@@ -259,7 +259,7 @@ $\Z[\sqrt{-5}]$ 中 $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$，四个因子都不�
 - ( ) 整环中，不可约元一定是素元
 
 ### 解析
-$F[x]$ 以次数为 $\delta$ 可以做带余除法，是欧氏环，因而是 PID。PID 中非零素理想 $(p)$ 由素元生成，素元不可约，不可约元生成极大理想。素元不可约在任何整环中都成立。第三项的反例是 $\Z[x]$：它是 UFD，但 $(2,x)$ 不是主理想。第五项的反例是 $\Z[\sqrt{-5}]$ 中的 $2$。
+$F[x]$ 以次数为 $\delta$ 可以做带余除法，是欧氏环，因而是 PID。PID 中非零素理想 $(p)$ 由素元生成，素元不可约，不可约元生成极大理想。素元不可约在任何整环中都成立。“唯一分解整环中每个理想都是主理想”的反例是 $\Z[x]$：它是 UFD，但 $(2,x)$ 不是主理想。“不可约元一定是素元”的反例是 $\Z[\sqrt{-5}]$ 中的 $2$。
 
 ## [choice] 难度3
 关于 $5$ 在 $\Z[\mathrm i]$ 中的分解，下列说法正确的是
@@ -270,7 +270,7 @@ $F[x]$ 以次数为 $\delta$ 可以做带余除法，是欧氏环，因而是 PI
 - ( ) $5=(2+\mathrm i)(2-\mathrm i)$ 与 $5=(1+2\mathrm i)(1-2\mathrm i)$ 是两种本质不同的分解
 
 ### 解析
-$2\pm\mathrm i$ 的范数是素数 $5$，所以都是素元。$2+\mathrm i$ 的相伴元是 $2+\mathrm i,\ -2-\mathrm i,\ -1+2\mathrm i,\ 1-2\mathrm i$，其中没有 $2-\mathrm i$，两者不相伴。$(2+\mathrm i)^2=3+4\mathrm i$，它的相伴元是 $\pm(3+4\mathrm i)$、$\pm(-4+3\mathrm i)$，都不是 $5$。最后一项错在 $1+2\mathrm i=\mathrm i(2-\mathrm i)$、$1-2\mathrm i=-\mathrm i(2+\mathrm i)$，两种写法只差单位，是同一个分解。
+$2\pm\mathrm i$ 的范数是素数 $5$，所以都是素元。$2+\mathrm i$ 的相伴元是 $2+\mathrm i,\ -2-\mathrm i,\ -1+2\mathrm i,\ 1-2\mathrm i$，其中没有 $2-\mathrm i$，两者不相伴。$(2+\mathrm i)^2=3+4\mathrm i$，它的相伴元是 $\pm(3+4\mathrm i)$、$\pm(-4+3\mathrm i)$，都不是 $5$。因为 $1+2\mathrm i=\mathrm i(2-\mathrm i)$、$1-2\mathrm i=-\mathrm i(2+\mathrm i)$，$(1+2\mathrm i)(1-2\mathrm i)$ 与 $(2+\mathrm i)(2-\mathrm i)$ 只差单位，是同一个分解，不是“本质不同”的两种。
 
 ## [choice] 难度3
 在 $\Z[\mathrm i]$ 中，$2$ 与 $1+3\mathrm i$ 的最大公因子（不计相伴）是

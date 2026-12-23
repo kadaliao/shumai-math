@@ -198,7 +198,7 @@ $6\Z$ 对减法封闭，是子群。奇数集不含 $0$，且奇数之差是偶�
 - (x) $aH\cap bH\ne\varnothing$
 
 ### 解析
-$aH=bH\iff b\in aH$（因 $b=be\in bH$；反之 $b=ah$ 给出 $bH=ahH=aH$）$\iff a^{-1}b\in H$。两个左陪集相交非空则必相等，所以第四项也等价。$ab^{-1}\in H$ 刻画的是**右**陪集相等 $Ha=Hb$；在 $D_3$ 中取 $H=\{e,s\}$，$a=r$，$b=sr^2$，则 $aH=bH$，但 $ab^{-1}=r\cdot sr^2=(rs)r^2=sr^2\cdot r^2=sr\notin H$（反射 $sr^2$ 的逆元是它自己）。
+$aH=bH\iff b\in aH$（因 $b=be\in bH$；反之 $b=ah$ 给出 $bH=ahH=aH$）$\iff a^{-1}b\in H$。两个左陪集相交非空则必相等，所以 $aH\cap bH\ne\varnothing$ 也与它等价。$ab^{-1}\in H$ 刻画的是**右**陪集相等 $Ha=Hb$；在 $D_3$ 中取 $H=\{e,s\}$，$a=r$，$b=sr^2$，则 $aH=bH$，但 $ab^{-1}=r\cdot sr^2=(rs)r^2=sr^2\cdot r^2=sr\notin H$（反射 $sr^2$ 的逆元是它自己）。
 
 ## [choice] 难度3
 设 $H,K$ 是有限群 $G$ 的两个子群，$|H|=12$，$|K|=35$。则 $|H\cap K|$ 等于

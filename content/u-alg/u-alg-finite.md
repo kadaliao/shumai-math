@@ -274,7 +274,7 @@ $\F_3$ 上首一的二次不可约多项式共有 ____ 个。
 - ( ) $\alpha^2+\alpha+1$
 
 ### 解析
-由 $\alpha^3+\alpha+1=0$ 得 $\alpha^3+\alpha=1$（特征 $2$），即 $\alpha(\alpha^2+1)=1$，所以 $\alpha^{-1}=\alpha^2+1$。也可以用 $\alpha^7=1$：$\alpha^{-1}=\alpha^6=\alpha^2+1$。其余选项分别是 $\alpha^4$、$\alpha^3$、$\alpha^5$。
+由 $\alpha^3+\alpha+1=0$ 得 $\alpha^3+\alpha=1$（特征 $2$），即 $\alpha(\alpha^2+1)=1$，所以 $\alpha^{-1}=\alpha^2+1$。也可以用 $\alpha^7=1$：$\alpha^{-1}=\alpha^6=\alpha^2+1$。另外三个元素也都是 $\alpha$ 的幂：$\alpha+1=\alpha^3$，$\alpha^2+\alpha=\alpha^4$，$\alpha^2+\alpha+1=\alpha^5$。
 
 ## [multi] 难度3
 设 $n\ge2$，$\sigma:\F_{p^n}\to\F_{p^n}$，$\sigma(a)=a^p$。下列说法正确的有

@@ -93,7 +93,7 @@ $$0,1,2,\dots,\ \omega,\omega+1,\dots,\ \omega\cdot2,\dots,\ \omega\cdot3,\dots,
 | 左消去律：$\alpha+\beta=\alpha+\gamma\Rightarrow\beta=\gamma$ | 右消去律：$1+\omega=2+\omega$ 但 $1\ne2$ |
 | $\beta<\gamma\Rightarrow\alpha+\beta<\alpha+\gamma$ | $\beta<\gamma\Rightarrow\beta+\alpha<\gamma+\alpha$（只有 $\le$）|
 
-计算时的实用规则是“小的加在大的前面会被吸收”：对自然数 $n$ 有 $n+\omega=\omega$；同理 $\omega+\omega^2=\omega^2$。所以 $(\omega+1)+\omega=\omega+(1+\omega)=\omega+\omega=\omega\cdot2$。
+计算时的实用规则是“$\omega$ 的次数较低的，加在次数较高的前面会被吸收”：对自然数 $n$ 有 $n+\omega=\omega$；同理 $\omega+\omega^2=\omega^2$。只是“较小”还不够：$\omega<\omega\cdot2$，次数却相同，$\omega+\omega\cdot2=\omega\cdot3$，没有被吸收。所以 $(\omega+1)+\omega=\omega+(1+\omega)=\omega+\omega=\omega\cdot2$。
 
 **Cantor 范式。** 每个序数 $\alpha>0$ 可以唯一地写成
 
@@ -255,7 +255,7 @@ $\omega$ 是极限序数，$2^\omega=\sup\{2^n:n<\omega\}=\sup\{1,2,4,8,\dots\}=
 - ( ) $\omega\cdot2=2\cdot\omega$
 
 ### 解析
-$\omega+\omega^2=\omega\cdot1+\omega\cdot\omega=\omega\cdot(1+\omega)=\omega\cdot\omega=\omega^2$。$3+\omega\cdot2=(3+\omega)+\omega=\omega+\omega=\omega\cdot2$。$\omega^2+\omega$ 是在 $\omega^2$ 之后再接一列 $\omega$，严格大于 $\omega^2$（由 $0<\omega$ 得 $\omega^2+0<\omega^2+\omega$）。$\omega\cdot2=\omega+\omega>\omega=2\cdot\omega$。小的加在大的**前面**才会被吸收。
+$\omega+\omega^2=\omega\cdot1+\omega\cdot\omega=\omega\cdot(1+\omega)=\omega\cdot\omega=\omega^2$。$3+\omega\cdot2=(3+\omega)+\omega=\omega+\omega=\omega\cdot2$。$\omega^2+\omega$ 是在 $\omega^2$ 之后再接一列 $\omega$，严格大于 $\omega^2$（由 $0<\omega$ 得 $\omega^2+0<\omega^2+\omega$）。$\omega\cdot2=\omega+\omega>\omega=2\cdot\omega$。$\omega$ 的次数较低的加在次数较高的**前面**才会被吸收，加在后面不会。
 
 ## [fill] 难度3
 小于 $\omega\cdot3+5$ 的极限序数共有 ____ 个（按本节约定，$0$ 不算极限序数）。

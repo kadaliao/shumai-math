@@ -210,7 +210,7 @@ $\mathrm{i}+\mathrm{i}^2+\mathrm{i}^3+\cdots+\mathrm{i}^{2025}$ 的值是
 - ( ) $-1+\mathrm{i}$
 
 ### 解析
-$\mathrm{i}$ 的幂以 $4$ 为周期，且连续四项之和 $\mathrm{i}+\mathrm{i}^2+\mathrm{i}^3+\mathrm{i}^4=\mathrm{i}-1-\mathrm{i}+1=0$。$2025=4\times506+1$，前 $2024$ 项恰好分成 $506$ 组，和为 $0$，只剩最后一项 $\mathrm{i}^{2025}=\mathrm{i}^{4\times506+1}=\mathrm{i}$。若项数除以 $4$ 余 $2$、$3$、$0$，和分别是 $-1+\mathrm{i}$、$-1$、$0$。
+$\mathrm{i}$ 的幂以 $4$ 为周期，且连续四项之和 $\mathrm{i}+\mathrm{i}^2+\mathrm{i}^3+\mathrm{i}^4=\mathrm{i}-1-\mathrm{i}+1=0$。$2025=4\times506+1$，前 $2024$ 项恰好分成 $506$ 组，和为 $0$，只剩末项 $\mathrm{i}^{2025}=\mathrm{i}^{4\times506+1}=\mathrm{i}$。若项数除以 $4$ 余 $2$、$3$、$0$，和分别是 $-1+\mathrm{i}$、$-1$、$0$。
 
 ## [fill] 难度3
 已知 $2-\mathrm{i}$ 是关于 $x$ 的实系数方程 $x^2+px+q=0$ 的一个根，则 $p+q=$ ____

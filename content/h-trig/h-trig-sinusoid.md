@@ -272,4 +272,4 @@ $y=\sin\left(2x-\frac{\pi}{3}\right)=\sin2\left(x-\frac{\pi}{6}\right)$，是把
 
 $$3\pi\le\omega\pi+\frac{\pi}{3}<4\pi\quad\Longrightarrow\quad\frac83\le\omega<\frac{11}{3}.$$
 
-端点是这道题的关键：$\omega=\frac83$ 时右端点恰为 $3\pi$，第三个零点刚好取到，符合；$\omega=\frac{11}{3}$ 时右端点为 $4\pi$，出现第四个零点，不符合。$\left[\frac53,\frac83\right)$ 对应的是恰有 $2$ 个零点的情形。
+端点是这道题的关键：$\omega=\frac83$ 时右端点恰为 $3\pi$，零点 $3\pi$ 刚好取到，符合；$\omega=\frac{11}{3}$ 时右端点为 $4\pi$，多出零点 $4\pi$，不符合。$\left[\frac53,\frac83\right)$ 对应的是恰有 $2$ 个零点的情形。
