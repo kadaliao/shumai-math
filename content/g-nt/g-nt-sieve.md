@@ -23,19 +23,19 @@ $$\mathcal A_d=\#\{a\in\mathcal A:d\mid a\}=X\,g(d)+r_d,$$
 
 **Legendre 公式。** 由 $\sum_{d\mid m}\mu(d)=\mathbf 1_{m=1}$，
 $$S(\mathcal A,\mathcal P,z)=\sum_{d\mid P(z)}\mu(d)\mathcal A_d=X\prod_{p<z}(1-g(p))+\sum_{d\mid P(z)}\mu(d)r_d.$$
-取 $\mathcal A=\{n\le x\}$，$g(d)=\frac1d$，$|r_d|\le1$，$z=\sqrt x$，左边是 $\pi(x)-\pi(\sqrt x)+1$。但余项之和可以大到 $2^{\pi(z)}$，只有 $z$ 是 $\log x$ 量级时才可控。而且“主项”本身也不可信：由 Mertens 定理 $\prod_{p<z}(1-\frac1p)\sim\frac{e^{-\gamma}}{\log z}$，取 $z=\sqrt x$ 得 $2e^{-\gamma}\frac{x}{\log x}\approx1.12\frac{x}{\log x}$，与素数定理不符。余项不是可以忽略的小量。
+取 $\mathcal A=\{n\le x\}$，$g(d)=\frac1d$，$|r_d|\le1$，$z=\sqrt x$（设 $\sqrt x$ 不是素数），左边是 $\pi(x)-\pi(\sqrt x)+1$。但余项之和可以大到 $2^{\pi(z)}$，只有 $z$ 是 $\log x$ 量级时才可控。而且“主项”本身也不可信：由 Mertens 定理 $\prod_{p<z}(1-\frac1p)\sim\frac{e^{-\gamma}}{\log z}$，取 $z=\sqrt x$ 得 $2e^{-\gamma}\frac{x}{\log x}\approx1.12\frac{x}{\log x}$，与素数定理不符。余项不是可以忽略的小量。
 
 ## Brun 筛
 
 把 Möbius 函数的恒等式换成不等式（Bonferroni 不等式）：对任意 $m\ge1$、$k\ge0$，
 $$\sum_{\substack{d\mid m\\\omega(d)\le2k+1}}\mu(d)\ \le\ \mathbf 1_{m=1}\ \le\sum_{\substack{d\mid m\\\omega(d)\le2k}}\mu(d),$$
-其中 $\omega(d)$ 是素因子个数。只保留素因子少的 $d$，项数从 $2^{\pi(z)}$ 降到多项式量级，$z$ 可以取到 $x$ 的一个小幂次。代价是得到的不再是渐近公式，而是上界和下界。
+其中 $\omega(d)$ 是素因子个数。只保留素因子少的 $d$，项数大大减少，$z$ 可以从 $\log x$ 量级提高到 $x^{c/\log\log x}$（$c>0$ 是小常数），余项仍然可控；下面定理中的因子 $(\log\log x)^2$ 就是这样来的。Brun 随后又改进了截断方式：把素数按大小分段，对每一段分别限制素因子的个数，这时 $z$ 可以取到 $x$ 的一个小幂次。代价是得到的不再是渐近公式，而是上界和下界。
 
 **定理（Brun，1919）** 记 $\pi_2(x)=\#\{p\le x:p+2\text{ 也是素数}\}$。则 $\pi_2(x)\ll\dfrac{x(\log\log x)^2}{(\log x)^2}$。因此孪生素数的倒数和
 $$\sum_{p,\,p+2\text{ 均为素数}}\left(\frac1p+\frac1{p+2}\right)$$
 收敛（其值 $\approx1.902$，称为 Brun 常数）。
 
-对比 $\sum_p\frac1p$ 发散：孪生素数即使有无穷多对，也比全体素数稀疏得多。Brun 还用下界筛证明了：存在无穷多个 $n$ 使 $n$ 与 $n+2$ 都至多有 $9$ 个素因子；每个充分大的偶数是两个这种“殆素数”之和。
+对比 $\sum_p\frac1p$ 发散：孪生素数即使有无穷多对，也比全体素数稀疏得多。Brun 还用改进后的下界筛证明了：存在无穷多个 $n$ 使 $n$ 与 $n+2$ 都至多有 $9$ 个素因子；每个充分大的偶数是两个这种“殆素数”之和。
 
 ## Selberg 筛
 
@@ -45,13 +45,13 @@ $$\mathbf 1_{\gcd(a,P(z))=1}\le\Big(\sum_{d\mid\gcd(a,P(z))}\lambda_d\Big)^2.$$
 $$S(\mathcal A,\mathcal P,z)\le\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\mathcal A_{[d_1,d_2]}=X\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}\,g([d_1,d_2])+\sum_{d_1,d_2}\lambda_{d_1}\lambda_{d_2}r_{[d_1,d_2]}.$$
 限制 $\lambda_d$ 只在 $d<\sqrt D$ 上非零（控制余项），再在约束 $\lambda_1=1$ 下把主项的二次型取到最小。这个极值问题可以显式求解：
 
-**定理（Selberg）** 设 $h(d)=\prod_{p\mid d}\frac{g(p)}{1-g(p)}$，$G=\sum_{d<\sqrt D,\ d\mid P(z)}h(d)$。则
+**定理（Selberg）** 设对每个 $p\mid P(z)$ 有 $0<g(p)<1$，$h(d)=\prod_{p\mid d}\frac{g(p)}{1-g(p)}$，$G=\sum_{d<\sqrt D,\ d\mid P(z)}h(d)$。则
 $$S(\mathcal A,\mathcal P,z)\le\frac XG+\sum_{d<D,\ d\mid P(z)}3^{\omega(d)}|r_d|.$$
 
 典型推论：
 
 - **Brun–Titchmarsh 不等式**：对 $1\le q<x$，$\gcd(a,q)=1$，$\pi(x;q,a)\le\dfrac{2x}{\varphi(q)\log(x/q)}$。它对很大的模 $q$ 也成立，这是目前素数定理型的结果做不到的。
-- **孪生素数的上界**：$\pi_2(x)\le(8+o(1))\,C_2\dfrac{x}{(\log x)^2}$，$C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)\approx0.66$。猜想的真值是 $2C_2\frac{x}{(\log x)^2}$，筛法的上界恰好大了 $4$ 倍。
+- **孪生素数的上界**：记 $C_2=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)\approx0.66$，猜想的真值是 $2C_2\frac{x}{(\log x)^2}$。只用 Selberg 筛得到的上界是它的 $8$ 倍；对 $\{p+2\}$ 用筛法，并用 Bombieri–Vinogradov 定理控制余项，得到 $\pi_2(x)\le(8+o(1))\,C_2\dfrac{x}{(\log x)^2}$，是猜想值的 $4$ 倍（Bombieri–Davenport，1966）。此后的改进把倍数降到了约 $3.3$，但离 $1$ 仍然很远。
 
 **奇偶性障碍（Selberg）。** 上面的“多出常数倍”不是技术缺陷。经典筛法只使用 $\mathcal A_d$ 的信息，而这类信息无法区分“有奇数个素因子的数”与“有偶数个素因子的数”。所以单靠筛法得不到素数个数的正下界，上界也总差一个常数因子。要突破它必须加入筛法之外的输入。
 
@@ -161,7 +161,7 @@ Brun 定理表明孪生素数只有有限多对。
 = 错
 
 ### 解析
-Brun 定理说的是孪生素数的倒数和收敛，即孪生素数“稀疏”。收敛的级数可以有无穷多项，所以它不能推出有限性。孪生素数是否有无穷多对仍是未解决的猜想；目前已知的是存在无穷多对相邻素数之差不超过 $246$。
+Brun 定理说的是孪生素数的倒数和收敛，即孪生素数“稀疏”。收敛的级数可以有无穷多项，所以它不能推出有限性。孪生素数是否有无穷多对仍是未解决的猜想；经同行评议的最好结果是：存在无穷多对相邻素数，其差不超过 $246$（2026 年有预印本给出略小的界）。
 
 ## [choice] 难度3
 陈景润定理（1973）的内容是

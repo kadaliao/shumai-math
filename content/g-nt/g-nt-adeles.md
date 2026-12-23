@@ -71,7 +71,7 @@ $$\mathbb{I}_K/(K^\times\cdot U_K)\cong\operatorname{Cl}(K).$$
 
 **$K=\Q$ 的情形。** 因为 $h_\Q=1$ 且 $\Z^\times=\{\pm1\}$，有直积分解
 $$\mathbb{I}_\Q=\Q^\times\times\R_{>0}\times\widehat\Z^\times,\qquad C_\Q\cong\R_{>0}\times\widehat\Z^\times.$$
-其中 $\widehat\Z^\times=\varprojlim(\Z/n)^\times$ 正是全体分圆域合起来的 Galois 群 $\operatorname{Gal}(\Q(\zeta_\infty)/\Q)$。这不是巧合：类域论说 $C_K$ 的“有限商”与 $K$ 的阿贝尔扩张的 Galois 群一一对应。
+其中 $\widehat\Z^\times=\varprojlim(\Z/n)^\times$ 正是全体分圆域合起来的 Galois 群 $\operatorname{Gal}(\Q(\zeta_\infty)/\Q)$。这不是巧合：类域论说 $C_K$ 的有限指数开子群与 $K$ 的有限阿贝尔扩张一一对应，相应的商群就是扩张的 Galois 群。
 
 # 例题
 
@@ -182,7 +182,7 @@ $|x|=|{-10}|_\infty\cdot\left|\tfrac12\right|_2\cdot|25|_5=10\cdot2\cdot\frac1{2
 - ( ) $\prod_{v\mid\infty}\{1\}\times{\prod}'_{v\nmid\infty}K_v^\times$
 
 ### 解析
-映射 $x\mapsto\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(x_{\mathfrak p})}$ 把伊代尔满射到分式理想群，核恰是“每个有限分量都是单位、无穷分量任意”的伊代尔，即 $\prod_{v\mid\infty}K_v^\times\times\prod_{v\nmid\infty}\mathcal{O}_v^\times$；再模去主伊代尔（对应主理想）就得到类群。取 $U=\mathbb{I}_K^1$ 时商是 $\R_{>0}$ 的商，丢失了类群的信息；只取无穷分量时商远大于类群（没有模掉各处的局部单位）；取全体有限伊代尔时商里完全看不到理想。
+映射 $x\mapsto\prod_{\mathfrak p}\mathfrak p^{v_{\mathfrak p}(x_{\mathfrak p})}$ 把伊代尔满射到分式理想群，核恰是“每个有限分量都是单位、无穷分量任意”的伊代尔，即 $\prod_{v\mid\infty}K_v^\times\times\prod_{v\nmid\infty}\mathcal{O}_v^\times$；再模去主伊代尔（对应主理想）就得到类群。取 $U=\mathbb{I}_K^1$ 时，因为 $K^\times\subseteq\mathbb{I}_K^1$，商是 $\mathbb{I}_K/\mathbb{I}_K^1\cong\R_{>0}$，丢失了类群的信息；只取无穷分量时商远大于类群（没有模掉各处的局部单位）；取全体有限伊代尔时商里完全看不到理想。
 
 ## [open] 难度3
 对 $K=\Q$ 证明乘积公式：对任意 $x\in\Q^\times$，$|x|_\infty\prod_p|x|_p=1$。

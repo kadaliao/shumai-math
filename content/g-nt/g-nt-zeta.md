@@ -74,7 +74,9 @@ $$\psi(x)=x+O\left(x\exp\left(-c'\sqrt{\log x}\right)\right).$$
 
 **Riemann 猜想（RH）** 所有非平凡零点的实部都等于 $\frac12$。它等价于
 $$\psi(x)=x+O\left(\sqrt x\log^2x\right),\qquad\text{也等价于}\qquad\pi(x)=\operatorname{Li}(x)+O\left(\sqrt x\log x\right).$$
-截至 2026 年 RH 仍未解决。已知的事实包括：临界线上有无穷多个零点（Hardy），占全部零点的正比例（Selberg），目前已知比例超过五分之二；数值上已验证了极大量的零点都在临界线上。但没有任何 $\varepsilon>0$ 使得“零点实部 $\le1-\varepsilon$”被证明。
+已经确立的事实包括：临界线上有无穷多个零点（Hardy），占全部非平凡零点的正比例（Selberg），到 2020 年这个比例已被推进到略高于 $\frac5{12}$；数值上已验证了极大量的零点都在临界线上。但在经同行评议的文献中，RH 还没有证明，甚至没有任何 $\varepsilon>0$ 使得“非平凡零点的实部都 $\le1-\varepsilon$”被证明。
+
+2026 年 10 月以来出现了几份借助 AI 得到的声明。其中 Levent Alpöge 与 Claude 在 11 月 20 日公布的 RH（连同 Dirichlet $L$ 函数的情形）的 Lean 形式化证明，已由第三方独立编译，所证的陈述也经过核对；但截至 2026 年 12 月，它还没有经过同行评议，也没有被充分理解的人类可读证明。所以既不能说 RH 毫无进展，也不能把它当作已被数学界接受的定理来引用。本节的定理都不依赖这些声明，详细情况见前沿部分的“黎曼猜想”。
 
 # 例题
 
@@ -124,7 +126,7 @@ $$\psi(10)=3\log2+2\log3+\log5+\log7=\log2520\approx7.83,\qquad\theta(10)=\log(2
 
 # 易错点
 
-- 在 $\operatorname{Re}s\le1$ 还用级数 $\sum n^{-s}$ 或 Euler 乘积来理解 $\zeta$。它们只在 $\operatorname{Re}s>1$ 收敛；$\zeta(-1)=-\frac1{12}$ 是延拓后的函数值，不是级数的和。
+- 在 $\operatorname{Re}s\le1$ 还用级数 $\sum n^{-s}$ 或 Euler 乘积来理解 $\zeta$。级数只在 $\operatorname{Re}s>1$ 收敛，Euler 乘积也只在这个半平面绝对收敛；$\zeta(-1)=-\frac1{12}$ 是延拓后的函数值，不是级数的和。
 - 把平凡零点算进 Riemann 猜想。RH 只涉及临界带内的非平凡零点；$s=-2,-4,\dots$ 是零点，实部当然不是 $\frac12$。
 - 认为素数定理需要 Riemann 猜想。素数定理只需要直线 $\operatorname{Re}s=1$ 上无零点，这是 1896 年就证明了的；RH 给出的是最优的误差项。
 - 混淆 $\frac{x}{\log x}$ 与 $\operatorname{Li}(x)$ 作为逼近的质量。两者都渐近于 $\pi(x)$，但 $\pi(x)-\frac{x}{\log x}$ 的量级是 $\frac{x}{\log^2x}$，远大于 $\pi(x)-\operatorname{Li}(x)$。RH 的等价形式必须用 $\operatorname{Li}(x)$。
@@ -168,7 +170,7 @@ $\psi(10)=\log N$，其中正整数 $N=$ ____
 $\psi(10)=\sum_{n\le10}\Lambda(n)$。素数幂 $2,4,8$ 各贡献 $\log2$；$3,9$ 各贡献 $\log3$；$5,7$ 各贡献自身的对数。所以 $N=2^3\cdot3^2\cdot5\cdot7=2520=\operatorname{lcm}(1,\dots,10)$。漏掉素数幂会得到 $\theta(10)$ 对应的 $210$。
 
 ## [multi] 难度3
-下列命题中，截至 2026 年已经被证明的有
+下列命题中，哪些是早已无条件证明的定理（不依赖 Riemann 猜想，也不依赖 2026 年的新声明）？
 
 - (x) $\psi(x)\sim x$（$x\to\infty$）
 - (x) 对一切实数 $t\ne0$，$\zeta(1+it)\ne0$
@@ -176,7 +178,7 @@ $\psi(10)=\sum_{n\le10}\Lambda(n)$。素数幂 $2,4,8$ 各贡献 $\log2$；$3,9$
 - (x) $\zeta$ 在临界线 $\operatorname{Re}s=\frac12$ 上有无穷多个零点
 
 ### 解析
-$\psi(x)\sim x$ 是素数定理，$\zeta(1+it)\ne0$ 是它的解析核心，都在 1896 年由 Hadamard 和 de la Vallée-Poussin 证明。临界线上有无穷多个零点是 Hardy 的定理（1914）。误差项为 $O(\sqrt x\log x)$ 的命题等价于 Riemann 猜想，尚未被证明；目前无条件的误差项是 $O(x\exp(-c\sqrt{\log x}))$ 型（及其改进），远弱于 $\sqrt x$ 量级。
+$\psi(x)\sim x$ 是素数定理，$\zeta(1+it)\ne0$ 是它的解析核心，都在 1896 年由 Hadamard 和 de la Vallée-Poussin 证明。临界线上有无穷多个零点是 Hardy 的定理（1914）。误差项为 $O(\sqrt x\log x)$ 的命题等价于 Riemann 猜想，不属于早已证明的定理：2026 年 11 月公布的 Lean 形式化证明尚未经过同行评议，而此前文献中无条件的误差项只有 $O(x\exp(-c\sqrt{\log x}))$ 型（及其改进），远弱于 $\sqrt x$ 量级。
 
 ## [choice] 难度3
 在显式公式 $\psi(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\cdots$ 中，一个实部为 $\beta$ 的非平凡零点 $\rho=\beta+i\gamma$ 对应的项，其绝对值随 $x$ 增长的量级是

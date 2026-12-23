@@ -67,7 +67,7 @@ $$\mathcal{O}_K=\begin{cases}\Z[\sqrt d], & d\equiv 2,3\pmod 4,\\ \Z\left[\dfrac
 
 设 $\zeta_n=e^{2\pi i/n}$，$K=\Q(\zeta_n)$。则 $[K:\Q]=\varphi(n)$，$\operatorname{Gal}(K/\Q)\cong(\Z/n\Z)^\times$，并且
 $$\mathcal{O}_K=\Z[\zeta_n].$$
-当 $n=p$ 是奇素数时，$d_K=(-1)^{(p-1)/2}p^{\,p-2}$。关键在于 $\zeta_p-1$ 的极小多项式 $\Phi_p(x+1)$ 是关于 $p$ 的 Eisenstein 多项式，且 $N(1-\zeta_p)=\Phi_p(1)=p$，而 $\operatorname{disc}(\Phi_p)$ 是 $p$ 的幂，所以指数 $[\mathcal{O}_K:\Z[\zeta_p]]$ 只能是 $1$。
+当 $n=p$ 是奇素数时，$d_K=(-1)^{(p-1)/2}p^{\,p-2}$。关键在于 $\zeta_p-1$ 的极小多项式 $\Phi_p(x+1)$ 是关于 $p$ 的 Eisenstein 多项式，且 $N(1-\zeta_p)=\Phi_p(1)=p$，而 $\operatorname{disc}(\Phi_p)$ 的绝对值是 $p$ 的幂，所以指数 $[\mathcal{O}_K:\Z[\zeta_p]]$ 只能是 $1$。
 
 | $K$ | $\mathcal{O}_K$ | $d_K$ | $(r_1,r_2)$ |
 | --- | --- | --- | --- |

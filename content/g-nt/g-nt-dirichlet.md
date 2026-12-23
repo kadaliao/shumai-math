@@ -59,7 +59,7 @@ $$\log F(s)=\sum_p\sum_{m\ge1}\frac{1}{mp^{ms}}\sum_\chi\chi(p^m)=\varphi(q)\sum
 
 **第三步（实特征）。** 这是难点，上面的论证只差一点：一个零点恰好抵消极点，没有矛盾。改为考虑 $\zeta(s)L(s,\chi)=\sum a_nn^{-s}$，其中 $a_n=\sum_{d\mid n}\chi(d)\ge0$，且 $a_{m^2}\ge1$。若 $L(1,\chi)=0$，这个函数在 $\operatorname{Re}s>0$ 全纯；Landau 关于非负系数 Dirichlet 级数的定理说此时级数在 $\operatorname{Re}s>0$ 收敛。但在 $s=\frac12$ 处 $\sum a_nn^{-1/2}\ge\sum_m\frac1m=\infty$，矛盾。
 
-（另一条路是下一步的解析类数公式：对实本原特征，$L(1,\chi)$ 等于某个二次域的类数乘上正的常数。）
+（另一条路是后面要学的解析类数公式：对实本原特征，$L(1,\chi)$ 等于某个二次域的类数乘上正的常数。）
 
 ## Dirichlet 定理
 
@@ -133,7 +133,7 @@ $$\int_0^1\frac{\dd x}{1+x+x^2}=\frac{2}{\sqrt3}\left[\arctan\frac{2x+1}{\sqrt3}
 # 易错点
 
 - 忘记特征在与 $q$ 不互素的整数上取值为 $0$。于是主特征 $\chi_0$ 不是常数函数 $1$，$L(s,\chi_0)$ 也不等于 $\zeta(s)$，而是少了 $p\mid q$ 的 Euler 因子。
-- 认为非主特征的 $L$ 级数在 $s=1$ 处绝对收敛。它只是条件收敛（靠 $\chi$ 的抵消），绝对收敛域仍是 $\operatorname{Re}s>1$，Euler 乘积也只在那里成立。
+- 认为非主特征的 $L$ 级数在 $s=1$ 处绝对收敛。它只是条件收敛（靠 $\chi$ 的抵消），绝对收敛域仍是 $\operatorname{Re}s>1$，Euler 乘积也只在那里绝对收敛，不能随意拿到 $\operatorname{Re}s\le1$ 去用。
 - 把“$L(1,\chi)\ne0$”当成显然的事实。复特征的情形是软论证，实特征的情形才是真正的难点；后来的 Siegel 零点问题正是这一困难的定量版本。
 - 把 Dirichlet 密度与自然密度混同。定理的经典证明给出的是 $\sum p^{-s}$ 的渐近，推出无穷多个素数和 Dirichlet 密度；自然密度需要更强的素数定理型论证。
 - 正交关系用错求和对象：一个是固定 $\chi$ 对 $n$ 求和，另一个是固定 $n$ 对 $\chi$ 求和。筛选公式里要取共轭 $\overline{\chi(a)}$。

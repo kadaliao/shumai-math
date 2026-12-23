@@ -81,11 +81,11 @@ g-nt-ideals | 理想的唯一分解与类群 | g-nt-fields | 唯一分解的失�
 g-nt-minkowski | 数的几何、类数有限性与单位定理 | g-nt-ideals | Minkowski 界、Dirichlet 单位定理
 g-nt-ramification | 素理想的分解与分歧 | g-nt-ideals, u-alg-galois | efg 公式、分解群与惯性群、Frobenius 元
 g-nt-padic | p 进数与局部域 | g-nt-ramification, u-top-complete | 赋值与完备化、Hensel 引理、Ostrowski 定理、局部-整体原理
-g-nt-adeles | 阿代尔与伊代尔 | g-nt-padic | 限制直积、强逼近、伊代尔类群
+g-nt-adeles | 阿代尔与伊代尔 | g-nt-padic, g-nt-minkowski | 限制直积、强逼近、伊代尔类群
 g-nt-cft | 类域论 | g-nt-adeles, g-hom-groupcoh | Artin 互反律、存在定理、Kronecker–Weber 定理
 g-nt-dirichlet | Dirichlet L 函数与算术级数中的素数 | u-nt-arith, u-cx-continuation, u-alg-fgab | 特征、L(1,χ)≠0、Dirichlet 定理
 g-nt-zeta | Riemann ζ 函数与素数定理 | g-nt-dirichlet, u-cx-residue | 解析延拓与函数方程、无零区域、素数定理
-g-nt-dedekindzeta | Dedekind ζ 函数与类数公式 | g-nt-minkowski, g-nt-zeta | Euler 乘积、解析类数公式
+g-nt-dedekindzeta | Dedekind ζ 函数与类数公式 | g-nt-minkowski, g-nt-zeta, g-nt-ramification | Euler 乘积、解析类数公式
 g-nt-modular | 模形式 | g-nt-zeta, g-ag-elliptic, u-cx-conformal | 模群、Eisenstein 级数、Δ 与 j、维数公式
 g-nt-hecke | Hecke 算子与模形式的 L 函数 | g-nt-modular | Hecke 特征形式、Euler 乘积、函数方程
 g-nt-sieve | 筛法与圆法 | g-nt-zeta | Brun 筛与 Selberg 筛、Hardy–Littlewood 圆法、Goldbach 型问题

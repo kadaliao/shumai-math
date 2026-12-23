@@ -33,7 +33,7 @@ $$\left(\frac{L/K}{\cdot}\right):\ I_K^{\mathfrak m}\to G,\qquad\mathfrak a=\pro
 
 ## Artin 互反律
 
-**定理（Artin 互反律）** 设 $L/K$ 是有限阿贝尔扩张。存在模数 $\mathfrak m$（被所有分歧的素理想整除），使 Artin 映射 $I_K^{\mathfrak m}\to\operatorname{Gal}(L/K)$ 是满射，且核为 $P_{K,1}(\mathfrak m)\cdot N_{L/K}(I_L^{\mathfrak m})$。因此
+**定理（Artin 互反律）** 设 $L/K$ 是有限阿贝尔扩张。存在模数 $\mathfrak m$（被所有分歧的素理想整除，并含有所有在 $L$ 中变成复位的实位），使 Artin 映射 $I_K^{\mathfrak m}\to\operatorname{Gal}(L/K)$ 是满射，且核为 $P_{K,1}(\mathfrak m)\cdot N_{L/K}(I_L^{\mathfrak m})$。因此
 $$I_K^{\mathfrak m}\big/P_{K,1}(\mathfrak m)N_{L/K}(I_L^{\mathfrak m})\ \cong\ \operatorname{Gal}(L/K).$$
 
 满足条件的最小模数称为**导子** $\mathfrak f(L/K)$；一个素理想在 $L$ 中分歧当且仅当它整除导子。
@@ -42,7 +42,7 @@ $$I_K^{\mathfrak m}\big/P_{K,1}(\mathfrak m)N_{L/K}(I_L^{\mathfrak m})\ \cong\ \
 
 ## 存在定理
 
-**定理（存在定理）** 对任意模数 $\mathfrak m$ 和任意满足 $P_{K,1}(\mathfrak m)\subseteq H\subseteq I_K^{\mathfrak m}$ 的子群 $H$，存在唯一的有限阿贝尔扩张 $L/K$，使 $H=P_{K,1}(\mathfrak m)N_{L/K}(I_L^{\mathfrak m})$，从而 $\operatorname{Gal}(L/K)\cong I_K^{\mathfrak m}/H$。$L$ 只在整除 $\mathfrak m$ 的素理想处分歧。
+**定理（存在定理）** 对任意模数 $\mathfrak m$ 和任意满足 $P_{K,1}(\mathfrak m)\subseteq H\subseteq I_K^{\mathfrak m}$ 的子群 $H$，存在唯一的有限阿贝尔扩张 $L/K$，使 $H=P_{K,1}(\mathfrak m)N_{L/K}(I_L^{\mathfrak m})$，从而 $\operatorname{Gal}(L/K)\cong I_K^{\mathfrak m}/H$。$L$ 只可能在整除 $\mathfrak m$ 的素理想和 $\mathfrak m_\infty$ 中的实位处分歧。
 
 取 $H=P_{K,1}(\mathfrak m)$ 得到**射线类域** $K_{\mathfrak m}$，$\operatorname{Gal}(K_{\mathfrak m}/K)\cong\operatorname{Cl}_{\mathfrak m}(K)$。每个有限阿贝尔扩张都包含在某个射线类域里；对应关系是反序的：子群越小，扩张越大。
 
@@ -73,7 +73,7 @@ $$C_K/N_{L/K}(C_L)\cong\operatorname{Gal}(L/K).$$
 - **存在定理**：$L\mapsto N_{L/K}(C_L)$ 是 $K$ 的有限阿贝尔扩张与 $C_K$ 的有限指数开子群之间的反序一一对应。
 - **局部–整体相容**：在每个位 $v$ 上，$\psi_K$ 限制为局部互反映射 $K_v^\times\to\operatorname{Gal}(L_w/K_v)$；在不分歧的位上，它把素元送到 Frobenius 元。
 
-对 $K=\Q$：$C_\Q\cong\R_{>0}\times\widehat\Z^\times$，连通分支是 $\R_{>0}$，商 $\widehat\Z^\times=\varprojlim(\Z/m)^\times$ 正是 $\operatorname{Gal}(\Q(\zeta_\infty)/\Q)$，又一次得到 Kronecker–Weber 定理。
+对 $K=\Q$：$C_\Q\cong\R_{>0}\times\widehat\Z^\times$，连通分支是 $\R_{>0}$，商 $\widehat\Z^\times=\varprojlim(\Z/m)^\times$ 正是 $\operatorname{Gal}(\Q(\zeta_\infty)/\Q)$，又一次得到 Kronecker–Weber 定理。要留意符号：按上面“素元送到 Frobenius 元”的约定，$u\in\widehat\Z^\times$ 的作用是 $\zeta\mapsto\zeta^{u^{-1}}$，多出一个逆。原因是 $p$ 处分量为 $p$、其余分量为 $1$ 的伊代尔除以有理数 $p$ 之后，在 $q\ne p$ 处的分量是 $p^{-1}$；这与理想语言中的 $(p)\mapsto(\zeta\mapsto\zeta^p)$ 是相容的。
 
 证明的现代框架是群上同调：对 Galois 扩张 $L/K$（群 $G$，次数 $n$），关键事实是 $H^1(G,C_L)=0$ 与 $H^2(G,C_L)$ 是 $n$ 阶循环群。取后者的典范生成元（基本类）做杯积，Tate 定理给出同构 $\widehat H^{-2}(G,\Z)=G^{\mathrm{ab}}\cong\widehat H^0(G,C_L)=C_K/N_{L/K}C_L$，这就是互反同构。
 
