@@ -1,0 +1,156 @@
+# 课程骨架 · 研究生
+@stage g | 研究生 | 现代数学各分支的核心语言与基本定理
+
+@domain g-hom | 范畴论与同调代数 | alg | 现代数学的通用语言
+g-hom-categories | 范畴、函子与自然变换 | u-alg-hom, u-top-spaces | 定义与大量例子、等价、泛性质
+g-hom-limits | 极限、余极限与伴随函子 | g-hom-categories | 积与余积、拉回推出、Yoneda 引理、伴随
+g-hom-abelian | 阿贝尔范畴与正合序列 | g-hom-limits, u-alg-module | 核与余核、正合性、左右正合函子
+g-hom-complexes | 链复形与同调 | g-hom-abelian | 链同伦、蛇引理、长正合列
+g-hom-derived | 导出函子：Ext 与 Tor | g-hom-complexes | 投射与内射分解、Ext 与 Tor 的计算
+g-hom-dercat | 导出范畴与三角范畴 | g-hom-derived | 拟同构、局部化、三角结构、t-结构初步
+g-hom-sheaves | 层与层上同调 | g-hom-derived, u-top-spaces | 预层与层、茎、层化、Čech 上同调
+g-hom-groupcoh | 群的上同调 | g-hom-derived, u-alg-action | H^1 与 H^2 的意义、群扩张、Hilbert 定理 90
+
+@domain g-at | 代数拓扑 | geo | 用代数不变量区分空间
+g-at-fundgroup | 基本群与 van Kampen 定理 | u-top-homotopy | 同伦等价、自由积、常见空间基本群的计算
+g-at-covering | 覆叠空间 | g-at-fundgroup, u-alg-action | 提升性质、万有覆叠、覆叠与子群的 Galois 对应
+g-at-complexes | 单纯复形与 CW 复形 | u-top-surfaces, u-top-product | 胞腔结构、单纯同调的计算
+g-at-homology | 奇异同调 | g-at-complexes, g-hom-complexes | 定义、同伦不变性、长正合列、球面的同调
+g-at-mv | 切除定理与 Mayer–Vietoris 序列 | g-at-homology | 切除、MV 序列、胞腔同调、度
+g-at-cohomology | 上同调与杯积 | g-at-mv, g-hom-derived | 万有系数定理、上同调环、Künneth 公式
+g-at-duality | Poincaré 对偶 | g-at-cohomology, g-dm-manifolds | 定向、基本类、卡积、对偶的应用
+g-at-homotopy | 高阶同伦群与纤维化 | g-at-covering, g-at-homology | 长正合列、Hurewicz 定理、Whitehead 定理、Hopf 纤维化
+g-at-bundles | 纤维丛与示性类 | g-at-cohomology, g-dm-bundles | 分类空间、Stiefel–Whitney 类、Chern 类、Euler 类
+g-at-spectral | 谱序列 | g-at-homotopy, g-hom-derived | 滤过与页、Serre 谱序列及其计算
+g-at-ktheory | 拓扑 K 理论 | g-at-bundles | K 群、Bott 周期性、Hopf 不变量一问题
+
+@domain g-dm | 微分流形与黎曼几何 | geo | 弯曲空间上的微积分
+g-dm-manifolds | 光滑流形 | u-top-compact, u-mv-implicit | 图册、光滑映射、子流形、单位分解
+g-dm-tangent | 切空间与向量场 | g-dm-manifolds, u-ode-exist | 切向量、切映射、流、Lie 括号、Frobenius 定理
+g-dm-bundles | 向量丛与张量场 | g-dm-tangent, u-la-dual | 切丛余切丛、截面、张量场
+g-dm-forms | 流形上的微分形式与 Stokes 定理 | g-dm-bundles, u-dg-forms | 外微分、定向、积分、Lie 导数与 Cartan 公式
+g-dm-derham | de Rham 上同调 | g-dm-forms, g-hom-complexes | Poincaré 引理、Mayer–Vietoris、de Rham 定理
+g-dm-riemann | 黎曼度量与 Levi-Civita 联络 | g-dm-bundles, u-dg-egregium | 度量、协变导数、平行移动
+g-dm-curvature | 曲率张量 | g-dm-riemann | Riemann 曲率、截面曲率、Ricci 曲率与数量曲率、Bianchi 恒等式
+g-dm-geodesics | 测地线、指数映射与完备性 | g-dm-riemann, u-dg-geodesic | Gauss 引理、Hopf–Rinow 定理、Jacobi 场
+g-dm-comparison | 曲率与拓扑：比较定理 | g-dm-geodesics, g-dm-curvature | Bonnet–Myers、Cartan–Hadamard、体积比较
+g-dm-hodge | Hodge 理论 | g-dm-derham, g-dm-riemann, g-pde-elliptic | Hodge 星算子、Laplace 算子、调和形式、Hodge 分解
+g-dm-connections | 主丛、联络与 Chern–Weil 理论 | g-dm-curvature, g-lie-groups | 联络与曲率形式、示性类的曲率表示
+g-dm-symplectic | 辛几何初步 | g-dm-forms | 辛形式、Darboux 定理、哈密顿向量场、矩映射
+g-dm-complex | 复流形与 Kähler 几何 | g-dm-hodge, u-cx-holo | 殆复结构、Dolbeault 上同调、Kähler 度量、Hodge 分解
+
+@domain g-ca | 交换代数 | alg | 代数几何与数论的代数基础
+g-ca-ideals | 素理想、极大理想与素谱 | u-alg-domains, u-logic-choice | Spec、Zariski 拓扑、幂零根与 Jacobson 根
+g-ca-local | 局部化 | g-ca-ideals | 分式环、局部环、局部-整体原理、Nakayama 引理
+g-ca-noether | Noether 环与 Hilbert 基定理 | g-ca-ideals, u-alg-module | 升链条件、Noether 模、Artin 环
+g-ca-integral | 整扩张与 Noether 正规化 | g-ca-noether, u-alg-field | 整闭包、上升下降定理、正规化引理
+g-ca-nullstellensatz | Hilbert 零点定理 | g-ca-integral | 弱形式与强形式、理想与代数集的对应
+g-ca-primary | 准素分解 | g-ca-noether | 相伴素理想、分解的存在与唯一性
+g-ca-dimension | 维数理论 | g-ca-integral, g-ca-local | Krull 维数、主理想定理、正则局部环
+g-ca-dedekind | 离散赋值环与 Dedekind 整环 | g-ca-dimension | DVR 的等价刻画、理想的唯一分解、分式理想
+g-ca-tensor | 张量积、平坦性与完备化 | g-ca-local, u-la-dual | 张量积的泛性质、平坦模、I-进完备化、Hensel 引理
+
+@domain g-ag | 代数几何 | geo | 多项式方程组的几何
+g-ag-varieties | 仿射簇与射影簇 | g-ca-nullstellensatz | 坐标环、射影空间、齐次理想、不可约分支
+g-ag-morphisms | 态射、有理映射与双有理等价 | g-ag-varieties | 正则函数、函数域、胀开（blow-up）
+g-ag-smooth | 切空间、光滑性与奇点 | g-ag-morphisms, g-ca-dimension | Zariski 切空间、Jacobi 判别、奇点消解的陈述
+g-ag-curves | 代数曲线与 Riemann–Roch 定理 | g-ag-smooth, g-ca-dedekind | 除子、亏格、Riemann–Roch、Hurwitz 公式
+g-ag-schemes | 概形 | g-ag-varieties, g-hom-sheaves, g-ca-local | 仿射概形、结构层、纤维积、概形的基本性质
+g-ag-cohomology | 凝聚层与概形的上同调 | g-ag-schemes, g-ca-tensor | 拟凝聚层、射影空间的上同调、Serre 对偶
+g-ag-divisors | 除子、线丛与相交理论 | g-ag-cohomology, g-ag-curves | Weil 与 Cartier 除子、Picard 群、丰沛性、曲面上的相交数
+g-ag-elliptic | 椭圆曲线 | g-ag-curves, u-cx-continuation | Weierstrass 方程、群律、复环面与 ℘ 函数、Mordell–Weil 定理
+g-ag-moduli | 模空间初步 | g-ag-divisors | 分类问题、Grassmann 簇、Hilbert 概形、曲线模空间、叠的动机
+
+@domain g-rep | 群表示论 | alg | 把抽象的群变成矩阵
+g-rep-finite | 有限群表示与特征标 | u-alg-action, u-la-diag, u-la-inner | Maschke 定理、Schur 引理、特征标正交关系、特征标表
+g-rep-induced | 诱导表示与 Frobenius 互反律 | g-rep-finite, g-ca-tensor | 限制与诱导、Mackey 理论初步
+g-rep-symmetric | 对称群的表示与 Young 图 | g-rep-finite, u-disc-special | Specht 模、钩长公式、Schur–Weyl 对偶
+g-rep-quiver | 箭图表示与 Gabriel 定理 | g-lie-roots, g-hom-abelian | 箭图及其表示、有限表示型与 Dynkin 图
+
+@domain g-lie | 李群与李代数 | alg | 连续对称性的理论
+g-lie-groups | 李群与李代数 | g-dm-tangent, u-ode-systems | 矩阵李群、李代数、指数映射、伴随表示
+g-lie-algebras | 李代数的结构 | g-lie-groups, u-la-jordan | 可解与幂零、Engel 与 Lie 定理、Killing 型、半单性
+g-lie-roots | 根系与半单李代数的分类 | g-lie-algebras | Cartan 子代数、根空间分解、Weyl 群、Dynkin 图
+g-lie-weights | 最高权表示与 Weyl 特征标公式 | g-lie-roots, g-rep-finite | sl_2 表示、权格、最高权定理、特征标与维数公式
+g-lie-compact | 紧李群与 Peter–Weyl 定理 | g-lie-groups, g-rep-finite, u-fa-hilbert | Haar 测度、极大环面、Peter–Weyl
+g-lie-algebraic | 线性代数群 | g-lie-roots, g-ag-varieties | 约化群、Borel 子群、旗簇、Bruhat 分解
+
+@domain g-nt | 代数数论与解析数论 | nt | 数域的算术与素数的分布
+g-nt-fields | 代数数域与代数整数环 | u-alg-field, g-ca-dedekind, u-nt-quadres | 整基、判别式、范数与迹、二次域与分圆域
+g-nt-ideals | 理想的唯一分解与类群 | g-nt-fields | 唯一分解的失败与修复、理想类群
+g-nt-minkowski | 数的几何、类数有限性与单位定理 | g-nt-ideals | Minkowski 界、Dirichlet 单位定理
+g-nt-ramification | 素理想的分解与分歧 | g-nt-ideals, u-alg-galois | efg 公式、分解群与惯性群、Frobenius 元
+g-nt-padic | p 进数与局部域 | g-nt-ramification, u-top-complete | 赋值与完备化、Hensel 引理、Ostrowski 定理、局部-整体原理
+g-nt-adeles | 阿代尔与伊代尔 | g-nt-padic | 限制直积、强逼近、伊代尔类群
+g-nt-cft | 类域论 | g-nt-adeles, g-hom-groupcoh | Artin 互反律、存在定理、Kronecker–Weber 定理
+g-nt-dirichlet | Dirichlet L 函数与算术级数中的素数 | u-nt-arith, u-cx-continuation, u-alg-fgab | 特征、L(1,χ)≠0、Dirichlet 定理
+g-nt-zeta | Riemann ζ 函数与素数定理 | g-nt-dirichlet, u-cx-residue | 解析延拓与函数方程、无零区域、素数定理
+g-nt-dedekindzeta | Dedekind ζ 函数与类数公式 | g-nt-minkowski, g-nt-zeta | Euler 乘积、解析类数公式
+g-nt-modular | 模形式 | g-nt-zeta, g-ag-elliptic, u-cx-conformal | 模群、Eisenstein 级数、Δ 与 j、维数公式
+g-nt-hecke | Hecke 算子与模形式的 L 函数 | g-nt-modular | Hecke 特征形式、Euler 乘积、函数方程
+g-nt-sieve | 筛法与圆法 | g-nt-zeta | Brun 筛与 Selberg 筛、Hardy–Littlewood 圆法、Goldbach 型问题
+
+@domain g-prob | 高等概率与随机分析 | prob | 测度论基础上的现代概率
+g-prob-measure | 测度论概率基础 | u-real-fubini, u-prob-space | σ-代数、π-λ 定理、独立性、Kolmogorov 0-1 律与扩张定理
+g-prob-condexp | 条件期望与 Radon–Nikodym 定理 | g-prob-measure, u-prob-condexp | 一般条件期望、正则条件概率
+g-prob-martingale | 离散时间鞅 | g-prob-condexp | 停时、可选停止定理、Doob 不等式、鞅收敛定理
+g-prob-weak | 概率测度的弱收敛 | g-prob-measure, u-prob-clt, u-fa-weak | Portmanteau、胎紧性、Prokhorov 定理
+g-prob-brownian | 布朗运动 | g-prob-martingale, g-prob-weak | 构造、轨道性质、强 Markov 性、反射原理、Donsker 定理
+g-prob-ito | Itô 积分与 Itô 公式 | g-prob-brownian | 随机积分的构造、二次变差、Itô 公式
+g-prob-sde | 随机微分方程 | g-prob-ito, u-ode-exist | 强解的存在唯一性、Girsanov 定理、Feynman–Kac 公式
+g-prob-markov | 马尔可夫过程与半群 | g-prob-brownian, u-prob-markov, u-fa-operators | 转移半群、生成元、Kolmogorov 方程、扩散过程
+g-prob-ergodic | 遍历定理与混合时间 | g-prob-measure, u-prob-markov | Birkhoff 遍历定理、平稳过程、Markov 链的混合
+g-prob-ldp | 大偏差原理 | g-prob-weak, u-opt-convexset | Cramér 定理、速率函数、Sanov 定理
+g-prob-concentration | 测度集中与高维概率 | g-prob-martingale, u-la-svd | 次高斯变量、Hoeffding 与 Bernstein、McDiarmid、随机矩阵的范数
+g-prob-highstat | 渐近统计与极小极大理论 | u-stat-quality, g-prob-weak, g-prob-concentration | MLE 的渐近正态性、局部渐近正态、极小极大下界
+
+@domain g-pde | 调和分析与偏微分方程 | ana | 现代分析的硬工具
+g-pde-fourier | Fourier 变换与 Schwartz 空间 | u-fa-distributions, u-real-lp | 缓增分布、Plancherel、不确定性原理
+g-pde-interp | 插值定理与极大函数 | g-pde-fourier | Riesz–Thorin、Marcinkiewicz、Hardy–Littlewood 极大函数
+g-pde-singular | 奇异积分与 Calderón–Zygmund 理论 | g-pde-interp | Hilbert 变换、CZ 分解、L^p 有界性、BMO
+g-pde-lp | Littlewood–Paley 理论 | g-pde-singular | 二进分解、平方函数、乘子定理
+g-pde-sobolev | Sobolev 空间 | g-pde-fourier, u-pde-laplace | 弱导数、嵌入定理、紧嵌入、迹定理、Poincaré 不等式
+g-pde-elliptic | 椭圆方程：弱解与正则性 | g-pde-sobolev, u-fa-compact | Lax–Milgram、能量估计、内部与边界正则性
+g-pde-maximum | 极值原理与 Schauder 估计 | g-pde-elliptic | 弱与强极值原理、Hölder 估计、De Giorgi–Nash–Moser
+g-pde-parabolic | 抛物方程与半群方法 | g-pde-elliptic, u-pde-heat | Galerkin 方法、能量估计、极值原理
+g-pde-hyperbolic | 双曲方程与能量估计 | g-pde-sobolev, u-pde-wave | 有限传播速度、对称双曲组、局部适定性
+g-pde-nonlinear | 非线性偏微分方程的基本方法 | g-pde-elliptic, u-opt-variation | 不动点方法、变分法与直接方法、紧性与弱收敛
+g-pde-conservation | 守恒律与激波 | g-pde-hyperbolic | 特征线相交、弱解、熵条件、Riemann 问题
+g-pde-dispersive | 色散方程与 Strichartz 估计 | g-pde-lp, g-pde-hyperbolic | Schrödinger 与波方程的色散估计、适定性理论
+g-pde-fluid | 流体方程：Euler 与 Navier–Stokes | g-pde-parabolic, g-pde-nonlinear | 方程的推导、Leray 弱解、二维整体正则性、涡量
+
+@domain g-dyn | 动力系统与遍历论 | ana | 长时间行为的定性理论
+g-dyn-topological | 拓扑动力系统 | u-top-compact, u-ode-stability | 轨道、极限集、回复性、拓扑共轭、圆周旋转
+g-dyn-chaos | 混沌、符号动力系统与熵 | g-dyn-topological | 移位映射、马蹄、拓扑熵、Sharkovskii 定理
+g-dyn-ergodic | 遍历论 | g-prob-ergodic, g-dyn-topological | 不变测度、遍历性与混合性、测度熵
+g-dyn-hyperbolic | 双曲动力系统 | g-dyn-chaos, g-dm-tangent | 稳定与不稳定流形、Anosov 系统、结构稳定性
+g-dyn-hamiltonian | 哈密顿系统与 KAM 理论 | g-dm-symplectic, g-dyn-ergodic | 可积系统、作用-角变量、KAM 定理的内容
+g-dyn-complex | 复动力系统 | u-cx-riemann, g-dyn-chaos | Julia 集与 Fatou 集、Mandelbrot 集
+g-dyn-bifurcation | 分岔理论 | g-dyn-topological | 鞍结、叉形、Hopf 分岔，倍周期与 Feigenbaum 常数
+
+@domain g-fa | 算子代数与高等泛函分析 | ana | 算子的代数与量子理论的数学
+g-fa-banachalg | Banach 代数与 Gelfand 理论 | u-fa-spectral, u-cx-formula | 谱半径公式、Gelfand 变换
+g-fa-cstar | C*-代数 | g-fa-banachalg | Gelfand–Naimark 定理、连续函数演算、GNS 构造
+g-fa-vn | von Neumann 代数 | g-fa-cstar, u-fa-weak | 二次交换子定理、因子的分类、迹
+g-fa-unbounded | 无界算子与谱定理 | u-fa-spectral, g-prob-measure | 闭算子、自伴性、谱测度、Stone 定理
+g-fa-semigroup | 算子半群 | g-fa-unbounded, u-ode-systems | C0 半群、生成元、Hille–Yosida 定理
+g-fa-index | Fredholm 指标与 Atiyah–Singer 指标定理导引 | u-fa-compact, g-at-ktheory, g-dm-hodge | 指标的同伦不变性、Toeplitz 算子、指标定理的陈述与特例
+g-fa-quantum | 量子力学的数学基础 | g-fa-unbounded | 态与可观测量、不确定性关系、谐振子、Schrödinger 算子的谱
+
+@domain g-comb | 高等组合 | disc | 极值、随机与代数方法
+g-comb-extremal | 极值图论 | u-disc-coloring, u-disc-probmethod | Turán 定理、Erdős–Stone、Szemerédi 正则性引理
+g-comb-ramsey | Ramsey 理论 | u-disc-pigeon, u-disc-probmethod | Ramsey 数的上下界、van der Waerden、Hales–Jewett
+g-comb-probmethod | 概率方法进阶 | u-disc-probmethod, g-prob-concentration | 二阶矩方法、Lovász 局部引理、熵方法
+g-comb-randomgraph | 随机图 | g-comb-probmethod | G(n,p) 模型、阈值函数、巨连通分支的相变
+g-comb-algebraic | 代数组合与谱图论 | u-disc-graph, u-la-spectral | 邻接矩阵与 Laplace 矩阵的谱、Cheeger 不等式、扩展图
+g-comb-additive | 加性组合基础 | g-comb-extremal, g-pde-fourier | 和集估计、Freiman 定理、Roth 定理的 Fourier 证明
+g-comb-matroid | 拟阵与多面体组合 | u-disc-matching, u-opt-lp | 拟阵公理、贪心算法、全幺模性
+g-comb-info | 信息论 | u-prob-expect, u-opt-convexset | 熵、互信息、信源编码与信道编码定理
+g-comb-coding | 编码理论 | u-alg-finite, g-comb-info | 线性码、Hamming 码、Reed–Solomon 码、界
+
+@domain g-logic | 逻辑与计算理论 | disc | 证明、模型与计算的极限
+g-logic-model | 模型论 | u-logic-proof, u-logic-choice | 紧致性的应用、Löwenheim–Skolem、超积、量词消去
+g-logic-forcing | 力迫法与独立性 | u-logic-ordinal, g-logic-model | 可构造宇宙 L、力迫的思想、连续统假设的独立性
+g-logic-types | λ 演算、类型论与证明论 | u-logic-proof, u-logic-comput | λ 演算、Curry–Howard 对应、依赖类型、切消定理
+g-logic-complexity | 计算复杂性：P、NP 与 NP 完全 | u-logic-comput, u-disc-shortest | 时间与空间复杂性类、归约、Cook–Levin 定理
+g-logic-randomized | 随机化、交互与近似 | g-logic-complexity, g-comb-probmethod | BPP、交互式证明、PCP 的陈述、近似算法

@@ -1,0 +1,20 @@
+{
+  "name": "learn-math",
+  "version": "1.0.0",
+  "description": "数学宇宙：从小学到前沿的互动数学知识图谱",
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "katex": "^0.19.1",
+    "marked": "^18.4.4",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

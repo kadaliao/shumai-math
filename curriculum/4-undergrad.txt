@@ -1,0 +1,224 @@
+# 课程骨架 · 大学本科
+@stage u | 本科 | 严格化的分析、结构化的代数与现代数学的各门基础课
+
+@domain u-ana | 数学分析 | ana | 一元微积分的严格理论
+u-ana-reals | 实数的完备性 | h-set-sets, m-num-real | 确界原理、阿基米德性、有理数的稠密性、区间套
+u-ana-seqlim | 数列极限 | u-ana-reals, h-seq-concept | ε-N 定义、单调有界定理、Cauchy 准则、Bolzano–Weierstrass、上下极限
+u-ana-fnlim | 函数极限与无穷小 | u-ana-seqlim, h-fn-concept | ε-δ 定义、Heine 归结原理、两个重要极限、无穷小的阶
+u-ana-cont | 连续函数 | u-ana-fnlim | 间断点分类、介值定理、最值定理、一致连续
+u-ana-deriv | 导数与微分 | u-ana-cont, h-calc-rules | 可导与连续、求导法则、高阶导数、隐函数与参数方程求导
+u-ana-mvt | 微分中值定理与洛必达法则 | u-ana-deriv | Rolle、Lagrange、Cauchy 中值定理、洛必达法则
+u-ana-taylor | 泰勒公式 | u-ana-mvt | Peano 余项与 Lagrange 余项、常见展开、凸性与拐点
+u-ana-indef | 不定积分 | u-ana-deriv | 换元法、分部积分、有理函数积分
+u-ana-riemann | 定积分与黎曼可积性 | u-ana-indef, u-ana-cont, h-calc-integral | Darboux 和、可积条件、积分中值定理
+u-ana-ftc | 微积分基本定理与积分应用 | u-ana-riemann | 变上限积分、牛顿-莱布尼茨公式、面积弧长体积
+u-ana-improper | 反常积分 | u-ana-ftc | 无穷积分与瑕积分、比较判别法、绝对收敛与条件收敛
+u-ana-series | 数项级数 | u-ana-seqlim | 正项级数判别法、交错级数、绝对收敛与重排
+u-ana-uniform | 函数列与一致收敛 | u-ana-series, u-ana-cont | 一致收敛的判别、极限与积分求导换序
+u-ana-power | 幂级数 | u-ana-uniform, u-ana-taylor | 收敛半径、逐项求导积分、函数的幂级数展开
+u-ana-fourier | 傅里叶级数 | u-ana-uniform, h-trig-graphs | 正交性、系数公式、收敛定理、Parseval 等式
+
+@domain u-mv | 多元微积分 | ana | 多变量函数的微分与积分、场论公式
+u-mv-rn | 多元函数的极限与连续 | u-ana-cont, h-solid-vector | R^n 中的开集闭集、重极限与累次极限
+u-mv-partial | 偏导数与全微分 | u-mv-rn, u-ana-deriv | 可微性、偏导连续蕴含可微、高阶偏导与混合偏导
+u-mv-chain | 链式法则、方向导数与梯度 | u-mv-partial | 复合求导、梯度的几何意义、切平面
+u-mv-implicit | 隐函数定理与反函数定理 | u-mv-chain, u-la-det | Jacobi 行列式、条件与结论
+u-mv-extrema | 多元极值与拉格朗日乘数法 | u-mv-chain, u-ana-taylor | Hesse 矩阵判别、条件极值
+u-mv-double | 重积分 | u-ana-riemann, u-mv-rn | 二重三重积分、Fubini 定理、极坐标柱坐标球坐标换元
+u-mv-line | 曲线积分与格林公式 | u-mv-double, u-mv-chain | 两类曲线积分、路径无关与势函数
+u-mv-surface | 曲面积分、高斯公式与斯托克斯公式 | u-mv-line | 两类曲面积分、散度与旋度
+u-mv-param | 含参变量积分 | u-mv-double, u-ana-uniform, u-ana-improper | 积分号下求导、Γ 函数与 B 函数
+
+@domain u-la | 线性代数 | alg | 向量空间与线性映射的理论及矩阵计算
+u-la-systems | 线性方程组与高斯消元 | m-eq-system2 | 增广矩阵、行阶梯形、解的存在与唯一
+u-la-matrix | 矩阵及其运算 | u-la-systems | 加法数乘乘法、转置、分块矩阵
+u-la-det | 行列式 | u-la-matrix | 定义、性质、按行展开、Cramer 法则
+u-la-inverse | 逆矩阵与初等变换 | u-la-det | 可逆条件、初等矩阵、求逆
+u-la-vecspace | 向量空间与子空间 | u-la-matrix, h-vec-coord | 公理、子空间、和与直和
+u-la-basis | 线性相关、基与维数 | u-la-vecspace | 线性无关、基、坐标、维数公式
+u-la-rank | 矩阵的秩与线性方程组解的结构 | u-la-basis, u-la-inverse | 行秩等于列秩、基础解系
+u-la-linmap | 线性映射 | u-la-basis | 核与像、秩-零化度定理、矩阵表示与基变换
+u-la-eigen | 特征值与特征向量 | u-la-linmap, u-la-det | 特征多项式、代数重数与几何重数
+u-la-diag | 相似与对角化 | u-la-eigen | 可对角化条件、矩阵的幂、Cayley–Hamilton 定理
+u-la-inner | 内积空间与正交化 | u-la-basis, h-vec-dot | Gram–Schmidt、正交补、正交投影
+u-la-spectral | 对称矩阵与谱定理 | u-la-diag, u-la-inner | 实对称矩阵正交对角化、正规矩阵、酉矩阵
+u-la-quadform | 二次型与正定性 | u-la-spectral | 标准形、惯性定理、正定判别
+u-la-jordan | 若尔当标准形 | u-la-diag | 广义特征空间、最小多项式、Jordan 块
+u-la-svd | 奇异值分解与最小二乘 | u-la-spectral | SVD、伪逆、低秩逼近、最小二乘解
+u-la-dual | 对偶空间与张量初步 | u-la-linmap | 对偶基、双线性型、张量积、外积
+
+@domain u-ode | 常微分方程 | ana | 用导数描述演化规律
+u-ode-first | 一阶常微分方程 | u-ana-ftc | 可分离变量、线性方程、恰当方程与积分因子
+u-ode-exist | 存在唯一性定理 | u-ode-first, u-ana-uniform | Picard 迭代、Lipschitz 条件、解的延拓
+u-ode-linear | 高阶线性方程 | u-ode-first, u-la-basis | 解空间结构、常系数齐次与非齐次、常数变易法
+u-ode-systems | 线性方程组与矩阵指数 | u-ode-linear, u-la-diag | 基解矩阵、e^{At} 的计算
+u-ode-stability | 稳定性与相平面 | u-ode-systems | 平衡点分类、Lyapunov 函数、极限环
+u-ode-series | 级数解与特殊函数 | u-ode-linear, u-ana-power | 幂级数解法、Bessel 与 Legendre 方程
+u-ode-laplace | 拉普拉斯变换 | u-ode-linear, u-ana-improper | 性质、逆变换、解初值问题
+
+@domain u-pde | 偏微分方程初步 | ana | 三类经典方程与分离变量法
+u-pde-intro | 偏微分方程导引与分类 | u-mv-chain, u-ode-linear | 定解问题、适定性、椭圆抛物双曲分类、一阶方程特征线
+u-pde-wave | 波动方程 | u-pde-intro | d'Alembert 公式、依赖域、能量守恒
+u-pde-heat | 热方程 | u-pde-intro, u-ana-fourier | 热核、极值原理、光滑化效应
+u-pde-laplace | 拉普拉斯方程与调和函数 | u-pde-intro, u-mv-surface | 平均值性质、极值原理、Green 函数
+u-pde-sep | 分离变量法与 Sturm–Liouville 理论 | u-pde-heat, u-pde-wave | 特征值问题、特征函数展开
+
+@domain u-prob | 概率论 | prob | 随机现象的公理化理论
+u-prob-space | 概率空间与公理化 | h-prob-conditional, h-set-sets | 样本空间、事件域、Kolmogorov 公理、概率的连续性
+u-prob-rv | 随机变量与分布函数 | u-prob-space, u-ana-ftc | 分布函数、离散型与连续型、密度函数
+u-prob-common | 常见分布 | u-prob-rv, h-prob-binomdist, h-prob-normal | 二项、泊松、几何、均匀、指数、正态、Γ 分布及其关系
+u-prob-joint | 多维随机变量与独立性 | u-prob-rv, u-mv-double | 联合分布、边缘分布、条件分布、独立性
+u-prob-expect | 期望、方差与协方差 | u-prob-joint | 期望的线性性、协方差、相关系数、常用不等式
+u-prob-transform | 随机变量函数的分布 | u-prob-joint | 卷积公式、变量变换、次序统计量
+u-prob-charfn | 矩母函数与特征函数 | u-prob-expect, u-ana-fourier | 定义与性质、唯一性、连续性定理
+u-prob-conv | 收敛性与大数定律 | u-prob-expect, u-ana-seqlim | 依概率、几乎必然、依分布收敛；弱、强大数定律
+u-prob-clt | 中心极限定理 | u-prob-charfn, u-prob-conv | Lindeberg–Lévy、De Moivre–Laplace、正态近似
+u-prob-condexp | 条件期望 | u-prob-expect | 全期望公式、重期望、条件方差
+u-prob-markov | 马尔可夫链 | u-prob-condexp, u-la-eigen | 转移矩阵、状态分类、平稳分布、收敛定理
+u-prob-poisson | 泊松过程 | u-prob-common, u-prob-condexp | 定义的等价刻画、到达间隔、合并与稀疏
+
+@domain u-stat | 数理统计 | prob | 从数据到结论：估计、检验与模型
+u-stat-sample | 统计量与抽样分布 | u-prob-clt, h-prob-sampling | 样本均值与样本方差、χ²、t、F 分布
+u-stat-point | 点估计 | u-stat-sample | 矩估计、极大似然估计
+u-stat-quality | 估计量的评价 | u-stat-point | 无偏性、均方误差、相合性、Fisher 信息与 Cramér–Rao 下界、充分统计量
+u-stat-interval | 区间估计 | u-stat-sample | 枢轴量法、正态总体均值与方差的置信区间
+u-stat-test | 假设检验 | u-stat-interval, h-prob-chi2 | 两类错误、p 值、正态总体的 t 检验与 χ² 检验
+u-stat-np | Neyman–Pearson 引理与似然比检验 | u-stat-test | 最大功效检验、似然比统计量
+u-stat-regress | 线性回归模型 | u-stat-test, u-la-svd, h-prob-regression | 最小二乘估计、Gauss–Markov 定理、显著性检验
+u-stat-anova | 方差分析 | u-stat-regress | 单因素方差分析、平方和分解、F 检验
+u-stat-bayes | 贝叶斯统计 | u-stat-point, u-prob-condexp | 先验与后验、共轭先验、贝叶斯估计
+u-stat-nonpar | 非参数方法与自助法 | u-stat-test | 符号检验、秩和检验、经验分布函数、bootstrap
+
+@domain u-nt | 初等数论 | nt | 整数的算术：整除、同余与不定方程
+u-nt-division | 整除与欧几里得算法 | p-num-gcdlcm, h-set-induction | 带余除法、辗转相除、Bézout 等式
+u-nt-primes | 素数与算术基本定理 | u-nt-division, p-num-prime | 唯一分解、素数无穷多、素数分布初步
+u-nt-congruence | 同余 | u-nt-division | 同余的性质、剩余类、完全剩余系与简化剩余系
+u-nt-crt | 线性同余方程与中国剩余定理 | u-nt-congruence | 逆元、同余方程组的解
+u-nt-euler | 欧拉定理与费马小定理 | u-nt-congruence | 欧拉函数、Wilson 定理、阶
+u-nt-primitive | 原根与指标 | u-nt-euler | 原根存在条件、离散对数
+u-nt-quadres | 二次剩余与二次互反律 | u-nt-euler | Legendre 符号、Euler 判别法、Gauss 引理、互反律
+u-nt-arith | 数论函数与 Möbius 反演 | u-nt-primes | 积性函数、Dirichlet 卷积、反演公式
+u-nt-diophantine | 不定方程 | u-nt-crt, u-nt-quadres | 线性不定方程、勾股数、Pell 方程、无穷递降法、两平方和
+u-nt-contfrac | 连分数与丢番图逼近 | u-nt-division, u-ana-seqlim | 渐近分数、最佳逼近、Dirichlet 逼近定理
+u-nt-crypto | 数论与公钥密码 | u-nt-euler, u-nt-primitive | RSA、Diffie–Hellman、素性检验
+
+@domain u-alg | 抽象代数 | alg | 群、环、域：对称性与运算结构
+u-alg-group | 群的定义与例子 | u-la-matrix, u-nt-congruence | 公理、循环群、二面体群、矩阵群、元素的阶
+u-alg-subgroup | 子群、陪集与拉格朗日定理 | u-alg-group | 子群判别、陪集分解、指数
+u-alg-perm | 置换群 | u-alg-group, h-prob-perm | 轮换分解、奇偶置换、交错群、Cayley 定理
+u-alg-hom | 同态、正规子群与商群 | u-alg-subgroup | 核与像、三个同构定理
+u-alg-action | 群作用 | u-alg-hom, u-alg-perm | 轨道-稳定子定理、类方程、Burnside 引理
+u-alg-sylow | Sylow 定理 | u-alg-action | 三个定理及其在小阶群分类中的应用
+u-alg-fgab | 有限生成阿贝尔群的结构 | u-alg-hom | 直积、不变因子与初等因子
+u-alg-solvable | 可解群与合成列 | u-alg-sylow | 导群、Jordan–Hölder 定理、A_n 的单性
+u-alg-ring | 环与理想 | u-alg-group | 环、整环、域的定义，理想、素理想与极大理想
+u-alg-quotring | 商环与环同态 | u-alg-ring, u-alg-hom | 环同构定理、环论的中国剩余定理、分式域
+u-alg-domains | 欧氏环、主理想整环与唯一分解整环 | u-alg-quotring, u-nt-division | ED⊂PID⊂UFD、Gauss 整数
+u-alg-polyring | 多项式环 | u-alg-domains | 带余除法、不可约性判别、Gauss 引理、Eisenstein 判别法
+u-alg-field | 域扩张 | u-alg-polyring, u-la-basis | 代数扩张、次数公式、分裂域、尺规作图不可能问题
+u-alg-finite | 有限域 | u-alg-field | 存在唯一性、乘法群循环、Frobenius 自同构
+u-alg-galois | 伽罗瓦理论 | u-alg-field, u-alg-solvable | Galois 对应、根式可解性、五次方程不可解
+u-alg-module | 模与主理想整环上的有限生成模 | u-alg-domains, u-la-jordan, u-alg-fgab | 模的基本概念、结构定理及其对标准形的统一解释
+
+@domain u-disc | 组合数学与图论 | disc | 数数的艺术与关系的结构
+u-disc-counting | 计数基础与组合恒等式 | h-prob-binomial | 双射原理、多重集、组合恒等式的组合证明
+u-disc-pie | 容斥原理 | u-disc-counting, h-set-sets | 错排、欧拉函数公式、满射计数
+u-disc-pigeon | 鸽巢原理与 Ramsey 初步 | u-disc-counting, p-app-pigeon | 加强形式、Erdős–Szekeres、R(3,3)=6
+u-disc-recurrence | 递推关系 | u-disc-counting, h-seq-recur | 线性常系数递推、特征方程、Fibonacci 数
+u-disc-genfn | 生成函数 | u-disc-recurrence, u-ana-power | 普通型与指数型、用生成函数解递推
+u-disc-special | 卡特兰数、斯特林数与整数分拆 | u-disc-genfn | 经典计数序列及其组合意义
+u-disc-polya | Pólya 计数 | u-disc-counting, u-alg-action | Burnside 引理、循环指标、项链染色
+u-disc-graph | 图的基本概念 | u-disc-counting | 度、握手引理、路与圈、连通性、二部图、图同构
+u-disc-tree | 树与生成树 | u-disc-graph | 树的等价刻画、Cayley 公式、最小生成树
+u-disc-euler | 欧拉图与哈密顿图 | u-disc-graph | 七桥问题、欧拉回路判定、Dirac 定理、Ore 定理
+u-disc-matching | 匹配与网络流 | u-disc-graph | Hall 定理、König 定理、最大流最小割
+u-disc-planar | 平面图与欧拉公式 | u-disc-graph | V−E+F=2、K5 与 K3,3、Kuratowski 定理
+u-disc-coloring | 图着色 | u-disc-planar | 色数、Brooks 定理、五色定理、色多项式
+u-disc-shortest | 最短路与图算法 | u-disc-tree | BFS/DFS、Dijkstra、Floyd、拓扑排序
+u-disc-probmethod | 概率方法初步 | u-disc-pigeon, u-prob-expect | 期望的线性性、Ramsey 下界、改造法
+
+@domain u-logic | 数理逻辑与集合论 | disc | 数学的基础：证明、无穷与可计算
+u-logic-relations | 关系、等价类与序 | h-set-sets | 等价关系与划分、偏序、良序、格
+u-logic-prop | 命题逻辑 | h-set-logic | 联结词、真值表、范式、可满足性
+u-logic-pred | 一阶逻辑 | u-logic-prop | 语言、结构与解释、量词、前束范式
+u-logic-proof | 形式证明与完备性定理 | u-logic-pred | 自然演绎、可靠性、Gödel 完备性、紧致性定理
+u-logic-zfc | 公理集合论 ZFC | u-logic-pred, u-logic-relations | Russell 悖论、ZFC 公理、自然数的构造
+u-logic-cardinal | 基数与可数性 | u-logic-zfc | 可数集、Cantor 对角线法、Schröder–Bernstein 定理、连续统
+u-logic-ordinal | 序数与超限归纳 | u-logic-cardinal | 良序集、序数算术、超限递归
+u-logic-choice | 选择公理与 Zorn 引理 | u-logic-ordinal | 等价形式、良序定理、典型应用与“怪”推论
+u-logic-comput | 可计算性与图灵机 | u-logic-pred | 图灵机、可判定性、停机问题、Church–Turing 论题
+u-logic-godel | 哥德尔不完备定理 | u-logic-proof, u-logic-comput | 算术化、第一与第二不完备定理的内容与意义
+
+@domain u-top | 点集拓扑 | geo | “连续”的最一般语言
+u-top-metric | 度量空间 | u-ana-cont, u-mv-rn | 度量、开集闭集、收敛与连续、等价度量
+u-top-complete | 完备性与 Baire 纲定理 | u-top-metric, u-ana-seqlim | 完备化、压缩映射原理、Baire 纲定理
+u-top-spaces | 拓扑空间与连续映射 | u-top-metric | 拓扑、基、闭包与内部、同胚、子空间拓扑
+u-top-product | 积拓扑与商拓扑 | u-top-spaces, u-logic-relations | 乘积空间、粘合空间、环面与射影平面的构造
+u-top-connected | 连通性 | u-top-spaces | 连通与道路连通、连通分支
+u-top-compact | 紧致性 | u-top-spaces | 开覆盖、Heine–Borel、列紧、Tychonoff 定理
+u-top-separation | 分离公理与 Urysohn 引理 | u-top-compact | T0–T4、正规空间、Tietze 扩张、度量化
+u-top-homotopy | 同伦与基本群初步 | u-top-product, u-top-connected, u-alg-group | 道路同伦、基本群、圆周的基本群、Brouwer 不动点（二维）
+u-top-surfaces | 曲面分类与欧拉示性数 | u-top-homotopy, u-disc-planar | 多边形表示、可定向性、亏格、分类定理
+
+@domain u-dg | 微分几何 | geo | 曲线与曲面的弯曲
+u-dg-curves | 曲线论 | u-mv-chain, h-solid-vector | 弧长参数、曲率、挠率、Frenet 标架
+u-dg-surfaces | 曲面与第一基本形式 | u-dg-curves, u-mv-implicit | 正则曲面、切平面、长度角度面积的计算
+u-dg-second | 第二基本形式与曲率 | u-dg-surfaces, u-la-quadform | Gauss 映射、主曲率、Gauss 曲率与平均曲率
+u-dg-egregium | Gauss 绝妙定理 | u-dg-second | Christoffel 符号、内蕴几何、等距不变性
+u-dg-geodesic | 测地线 | u-dg-egregium, u-ode-exist | 测地曲率、测地线方程、局部最短性
+u-dg-gaussbonnet | Gauss–Bonnet 定理 | u-dg-geodesic, u-top-surfaces | 局部与整体形式、曲率与拓扑的联系
+u-dg-forms | 微分形式与广义 Stokes 定理 | u-mv-surface, u-la-dual | 外微分、拉回、统一 Green/Gauss/Stokes 公式
+
+@domain u-real | 实变函数 | ana | Lebesgue 测度与积分
+u-real-measure | Lebesgue 测度 | u-ana-riemann, u-logic-cardinal, u-top-metric | 外测度、可测集、不可测集、Cantor 集
+u-real-measurable | 可测函数 | u-real-measure | 简单函数逼近、Egorov 定理、Lusin 定理
+u-real-integral | Lebesgue 积分 | u-real-measurable | 定义、与 Riemann 积分的关系
+u-real-convergence | 积分收敛定理 | u-real-integral, u-ana-uniform | 单调收敛、Fatou 引理、控制收敛
+u-real-fubini | 乘积测度与 Fubini 定理 | u-real-convergence, u-mv-double | Tonelli 与 Fubini、反例
+u-real-diff | 微分与积分的关系 | u-real-convergence, u-ana-ftc | Lebesgue 微分定理、有界变差、绝对连续
+u-real-lp | L^p 空间 | u-real-convergence | Hölder 与 Minkowski 不等式、完备性、稠密子集
+
+@domain u-cx | 复变函数 | ana | 解析函数的刚性与优美
+u-cx-numbers | 复数与复平面 | h-vec-polar | 复数的几何、扩充复平面与 Riemann 球面、n 次单位根
+u-cx-holo | 解析函数与 Cauchy–Riemann 方程 | u-cx-numbers, u-mv-partial | 复可导、C-R 方程、调和函数
+u-cx-elementary | 初等解析函数与多值函数 | u-cx-holo | 指数、三角、对数、幂函数，支点与单值分支
+u-cx-integral | 复积分与 Cauchy 定理 | u-cx-holo, u-mv-line | 围道积分、Cauchy–Goursat 定理、原函数
+u-cx-formula | Cauchy 积分公式及其推论 | u-cx-integral | 高阶导数公式、Liouville 定理、代数基本定理、最大模原理
+u-cx-series | 泰勒级数与洛朗级数 | u-cx-formula, u-ana-power | 零点孤立性、唯一性定理、孤立奇点分类
+u-cx-residue | 留数定理及其应用 | u-cx-series, u-ana-improper | 留数计算、用留数算实积分
+u-cx-argument | 辐角原理与 Rouché 定理 | u-cx-residue | 零点计数、开映射定理
+u-cx-conformal | 共形映射与 Möbius 变换 | u-cx-holo | 保角性、分式线性变换、交比
+u-cx-riemann | Riemann 映射定理 | u-cx-conformal, u-cx-formula | Schwarz 引理、正规族、定理内容与意义
+u-cx-continuation | 解析延拓与 Γ、ζ 函数初步 | u-cx-series, u-mv-param | 延拓的唯一性、Γ 函数的亚纯延拓、ζ 函数与 Euler 乘积
+
+@domain u-fa | 泛函分析 | ana | 无穷维空间上的线性代数与分析
+u-fa-normed | 赋范空间与 Banach 空间 | u-top-complete, u-la-vecspace, u-real-lp | 范数、完备性、经典例子、有限维的特殊性
+u-fa-operators | 有界线性算子 | u-fa-normed | 算子范数、有界等价于连续、算子空间
+u-fa-hilbert | Hilbert 空间 | u-fa-normed, u-la-inner | 正交投影、Riesz 表示定理、标准正交基
+u-fa-hb | Hahn–Banach 定理与对偶空间 | u-fa-operators, u-logic-choice | 延拓形式与分离形式、自反空间
+u-fa-baire | 一致有界、开映射与闭图像定理 | u-fa-operators, u-top-complete | 三大定理及典型应用
+u-fa-weak | 弱收敛与弱*拓扑 | u-fa-hb | 弱收敛、Banach–Alaoglu 定理
+u-fa-compact | 紧算子与 Fredholm 理论 | u-fa-hilbert, u-fa-operators | 紧算子的性质、Fredholm 择一、积分方程
+u-fa-spectral | 谱理论与自伴算子 | u-fa-compact, u-la-spectral | 谱的分类、紧自伴算子的谱定理
+u-fa-distributions | 广义函数与 Fourier 变换 | u-fa-weak, u-ana-fourier, u-real-lp | 分布、δ 函数、弱导数、Plancherel 定理
+
+@domain u-num | 数值分析 | app | 让计算机可靠地做数学
+u-num-error | 误差与浮点运算 | u-ana-taylor | 舍入与截断误差、条件数、数值稳定性
+u-num-roots | 非线性方程求根 | u-num-error, h-fn-zeros | 二分法、不动点迭代、Newton 法、收敛阶
+u-num-interp | 插值与逼近 | u-num-error | Lagrange 与 Newton 插值、Runge 现象、样条、最佳逼近
+u-num-quad | 数值积分 | u-num-interp, u-ana-riemann | Newton–Cotes、复合公式、Gauss 求积
+u-num-linsys | 线性方程组的直接解法 | u-la-inverse, u-num-error | LU 分解、主元选取、矩阵条件数
+u-num-iter | 迭代法与共轭梯度法 | u-num-linsys, u-la-quadform | Jacobi、Gauss–Seidel、收敛条件、CG
+u-num-eigen | 特征值的数值计算 | u-num-iter, u-la-eigen | 幂法、反幂法、QR 算法
+u-num-ode | 常微分方程数值解 | u-ode-exist, u-num-quad | Euler 法、Runge–Kutta、稳定性与刚性
+u-num-fft | 离散傅里叶变换与 FFT | u-ana-fourier, u-cx-numbers | DFT、FFT 的分治思想、卷积与多项式乘法
+
+@domain u-opt | 最优化与变分 | app | 在约束下寻找最好的选择
+u-opt-convexset | 凸集与凸函数 | u-mv-extrema, u-la-quadform | 凸性判别、Jensen 不等式、分离超平面
+u-opt-lp | 线性规划与单纯形法 | u-la-rank, u-opt-convexset | 标准形、顶点与基可行解、单纯形迭代
+u-opt-duality | 对偶理论 | u-opt-lp | 弱对偶与强对偶、互补松弛
+u-opt-uncon | 无约束优化 | u-opt-convexset, u-num-roots | 梯度下降、Newton 法、收敛速度
+u-opt-kkt | 约束优化与 KKT 条件 | u-opt-duality, u-mv-extrema | Lagrange 函数、KKT、约束规范
+u-opt-convex | 凸优化 | u-opt-kkt | 凸规划的全局最优性、Slater 条件、典型问题类
+u-opt-game | 博弈论初步 | u-opt-duality, u-prob-expect | 零和博弈与极小极大定理、Nash 均衡
+u-opt-variation | 变分法 | u-mv-extrema, u-ode-linear | 泛函极值、Euler–Lagrange 方程、最速降线与等周问题

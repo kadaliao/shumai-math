@@ -1,0 +1,4 @@
+node_modules/
+web/data/
+web/vendor/
+.DS_Store

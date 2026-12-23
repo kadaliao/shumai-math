@@ -1,0 +1,65 @@
+# 课程骨架 · 初中
+@stage m | 初中 | 从算术走向代数，从直观走向证明
+
+@domain m-num | 数与式 | alg | 数系扩充到实数，学会用式子运算
+m-num-rational | 有理数与数轴 | p-num-negative, p-frac-muldiv | 正负数、数轴、相反数、绝对值、比较大小
+m-num-ratops | 有理数的运算 | m-num-rational, p-num-laws | 加减乘除、乘方、科学记数法、混合运算
+m-num-real | 平方根、立方根与实数 | m-num-ratops | 算术平方根、无理数、实数与数轴一一对应
+m-num-poly | 整式的加减 | p-app-letters, m-num-ratops | 单项式、多项式、同类项、去括号
+m-num-algebraic | 代数式求值与整体思想 | m-num-poly | 整体代入、找规律列式
+m-num-power | 幂的运算与整式乘法 | m-num-poly | 同底数幂、幂的乘方、积的乘方、零指数与负指数、多项式乘法
+m-num-formulas | 乘法公式 | m-num-power | 平方差公式、完全平方公式及其变形
+m-num-factoring | 因式分解 | m-num-formulas | 提公因式、公式法、十字相乘、分组分解
+m-num-fraction | 分式及其运算 | m-num-factoring, p-frac-muldiv | 有意义的条件、约分通分、四则运算、化简求值
+m-num-radical | 二次根式 | m-num-real, m-num-formulas | 性质、最简二次根式、加减乘除、分母有理化
+
+@domain m-eq | 方程与不等式 | alg | 用等式和不等式刻画数量关系
+m-eq-linear1 | 一元一次方程 | p-app-equation, m-num-poly | 等式性质、移项、去分母、解法步骤
+m-eq-linear1app | 一元一次方程的应用 | m-eq-linear1, p-app-travel | 行程、工程、销售利润、配套、数字问题
+m-eq-system2 | 二元一次方程组 | m-eq-linear1 | 代入消元、加减消元、三元一次方程组、应用
+m-eq-ineq | 不等式与一元一次不等式 | m-eq-linear1 | 不等式性质、解集在数轴上的表示
+m-eq-ineqsys | 一元一次不等式组 | m-eq-ineq | 公共解集、含参问题、方案设计
+m-eq-quad | 一元二次方程的解法 | m-num-factoring, m-num-radical | 直接开平方、配方法、公式法、因式分解法
+m-eq-discriminant | 根的判别式与韦达定理 | m-eq-quad | Δ 与根的个数、根与系数的关系
+m-eq-quadapp | 一元二次方程的应用 | m-eq-quad | 增长率、面积、利润、传播问题
+m-eq-fractional | 分式方程 | m-num-fraction, m-eq-linear1 | 去分母、检验增根、应用题
+
+@domain m-fn | 函数 | ana | 用变化的眼光看世界：变量之间的对应
+m-fn-coord | 平面直角坐标系 | m-num-rational, p-geo-position | 象限、点的坐标、对称点、平移
+m-fn-concept | 变量与函数 | m-fn-coord, p-frac-proportion | 常量与变量、函数的三种表示、自变量取值范围、读图
+m-fn-linear | 一次函数与正比例函数 | m-fn-concept, m-eq-linear1 | 图象与性质、k 与 b 的意义、待定系数法
+m-fn-linearapp | 一次函数与方程、不等式 | m-fn-linear, m-eq-system2, m-eq-ineq | 交点与方程组、方案选择
+m-fn-inverse | 反比例函数 | m-fn-concept, m-num-fraction | 双曲线、k 的几何意义、与一次函数综合
+m-fn-quadratic | 二次函数的图象与性质 | m-fn-linear, m-eq-quad | 开口、对称轴、顶点、三种解析式、平移
+m-fn-quadeq | 二次函数与一元二次方程 | m-fn-quadratic, m-eq-discriminant | 与 x 轴交点、图象法解不等式
+m-fn-quadapp | 二次函数的应用 | m-fn-quadratic | 最大利润、最大面积、抛物线型实际问题
+
+@domain m-geo | 图形与几何 | geo | 从度量到证明：三角形、四边形、圆
+m-geo-basics | 几何图形初步 | p-geo-lines | 线段的和差与中点、角的度量、余角补角、角平分线
+m-geo-parallel | 相交线与平行线 | m-geo-basics, p-geo-parallel | 对顶角、三线八角、平行线的判定与性质
+m-geo-triangle | 三角形的边与角 | m-geo-parallel, p-geo-triangle | 三边关系、内角和、外角定理、多边形内角和与外角和
+m-geo-congruent | 全等三角形 | m-geo-triangle | SSS、SAS、ASA、AAS、HL，角平分线的性质
+m-geo-proof | 命题、定理与证明 | m-geo-congruent | 命题与逆命题、证明的书写、反证法初步
+m-geo-symmetry | 轴对称与等腰三角形 | m-geo-congruent, p-geo-transform | 垂直平分线、等腰三角形三线合一、等边三角形、最短路径
+m-geo-pythagoras | 勾股定理 | m-geo-triangle, m-num-real | 定理及逆定理、勾股数、最短路径应用
+m-geo-parallelogram | 平行四边形 | m-geo-congruent, p-geo-quad | 性质与判定
+m-geo-special | 矩形、菱形与正方形 | m-geo-parallelogram | 特殊平行四边形的性质与判定、直角三角形斜边中线
+m-geo-midline | 中位线与梯形 | m-geo-parallelogram | 三角形中位线定理、等腰梯形
+m-geo-rotation | 平移、旋转与中心对称 | m-geo-symmetry, m-fn-coord | 旋转的性质、中心对称图形、坐标变换
+m-geo-similar | 相似三角形 | m-geo-congruent, p-frac-ratio | 平行线分线段成比例、相似的判定与性质
+m-geo-similarapp | 相似的应用与位似 | m-geo-similar | 测高测距、位似变换、面积比
+m-geo-trig | 锐角三角函数 | m-geo-similar, m-geo-pythagoras | 正弦、余弦、正切，30°45°60° 的值
+m-geo-solvetri | 解直角三角形 | m-geo-trig | 仰角俯角、坡度、方位角应用
+m-geo-circle | 圆的基本性质 | m-geo-symmetry | 垂径定理、圆心角、圆周角定理、圆内接四边形
+m-geo-tangent | 直线与圆的位置关系 | m-geo-circle, m-geo-pythagoras | 切线的判定与性质、切线长定理、内切圆
+m-geo-arc | 弧长、扇形面积与圆锥 | m-geo-circle, p-geo-circle | 弧长公式、扇形面积、圆锥侧面展开、正多边形与圆
+m-geo-construct | 尺规作图 | m-geo-congruent | 五种基本作图及其依据
+m-geo-views | 投影与三视图 | p-geo-solid | 平行投影、中心投影、由三视图还原几何体
+
+@domain m-stat | 统计与概率 | prob | 用数据说话，用概率刻画随机
+m-stat-collect | 数据的收集、整理与描述 | p-app-stats | 全面调查与抽样调查、频数分布直方图
+m-stat-central | 平均数、中位数与众数 | p-app-average, m-stat-collect | 加权平均数、三种集中量的选择
+m-stat-spread | 方差与数据的波动 | m-stat-central | 极差、方差、标准差、用样本估计总体
+m-stat-prob | 随机事件与概率 | p-app-chance | 必然、不可能、随机事件；等可能概率
+m-stat-enumerate | 用列举法求概率 | m-stat-prob | 列表法、树状图、放回与不放回
+m-stat-freq | 用频率估计概率 | m-stat-prob, m-stat-collect | 大量重复试验、频率的稳定性

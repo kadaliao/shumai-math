@@ -1,0 +1,63 @@
+# 课程骨架 · 小学
+# 行格式： id | 标题 | 前置知识点(逗号分隔，可空) | 范围提示
+# @domain 行格式： @domain id | 名称 | 大分支 | 描述
+@stage p | 小学 | 从数数开始，建立数感、图形直觉与解决问题的基本方法
+
+@domain p-num | 数与运算 | alg | 整数的认识、四则运算与数的整除性
+p-num-count | 数数与 20 以内的数 | | 数的顺序、比较大小、数的组成、0 的意义
+p-num-place | 数位与大数的认识 | p-num-count | 个十百千万亿、十进制计数法、读写、比较、四舍五入
+p-num-addsub | 加法与减法 | p-num-count | 意义、进位与退位、竖式、加减互逆与验算
+p-num-mul | 乘法与乘法口诀 | p-num-addsub | 乘法是相同加数的和、九九表、倍的认识
+p-num-div | 除法与有余数的除法 | p-num-mul | 平均分与包含除、余数小于除数、乘除互逆
+p-num-multi | 多位数乘除法 | p-num-mul, p-num-div, p-num-place | 竖式乘法、除数是两位数的除法、商不变规律
+p-num-mixed | 四则混合运算 | p-num-multi | 运算顺序、括号的作用
+p-num-laws | 运算定律与简便计算 | p-num-mixed | 交换律、结合律、分配律、凑整与拆分
+p-num-factor | 因数与倍数 | p-num-div | 找因数、找倍数、个数有限与无限
+p-num-parity | 奇偶性与整除特征 | p-num-factor | 2、3、5、9 的整除特征，奇偶运算规律
+p-num-prime | 质数、合数与分解质因数 | p-num-factor | 100 以内质数表、短除法
+p-num-gcdlcm | 最大公因数与最小公倍数 | p-num-prime | 列举法、短除法、互质
+p-num-negative | 负数的初步认识 | p-num-place | 相反意义的量、温度与海拔、数轴初步
+p-num-estimate | 估算 | p-num-place, p-num-mixed | 往大估往小估、估算在购物与测量中的应用
+
+@domain p-frac | 分数、小数与比例 | alg | 从“一个整体的几分之几”到比和比例
+p-frac-concept | 分数的意义 | p-num-div | 单位“1”、分数单位、真分数假分数带分数、分数与除法
+p-frac-property | 分数的基本性质、约分与通分 | p-frac-concept, p-num-gcdlcm | 最简分数、比较分数大小
+p-frac-addsub | 分数加减法 | p-frac-property | 同分母、异分母、带分数加减
+p-frac-muldiv | 分数乘除法 | p-frac-addsub, p-num-mul | 分数乘法的意义、倒数、除以一个数等于乘它的倒数
+p-frac-decimal | 小数的意义与性质 | p-num-place, p-frac-concept | 小数数位、小数点移动引起的大小变化、比较大小
+p-frac-decops | 小数四则运算 | p-frac-decimal, p-num-multi | 小数点对齐、积与商的小数位数、取近似值
+p-frac-convert | 分数、小数互化与循环小数 | p-frac-decops, p-frac-property | 有限小数的判定、循环节
+p-frac-percent | 百分数及其应用 | p-frac-convert | 折扣、成数、税率、利率、增长率
+p-frac-ratio | 比与比例 | p-frac-muldiv | 比的基本性质、化简比、比例的基本性质、解比例
+p-frac-proportion | 正比例与反比例 | p-frac-ratio | 判断两种量成什么比例、图像初步
+p-frac-scale | 比例尺与按比分配 | p-frac-ratio | 图上距离与实际距离、按比例分配问题
+
+@domain p-geo | 图形与几何 | geo | 认识图形、测量图形、图形的运动与位置
+p-geo-shapes | 认识平面图形与立体图形 | p-num-count | 长方形正方形三角形圆、长方体正方体圆柱球的辨认
+p-geo-lines | 线段、射线、直线与角 | p-geo-shapes | 角的度量、锐角直角钝角平角周角
+p-geo-parallel | 垂直与平行 | p-geo-lines | 点到直线的距离、画垂线与平行线
+p-geo-triangle | 三角形的认识 | p-geo-lines | 按角按边分类、内角和 180°、三边关系、高
+p-geo-quad | 四边形的认识 | p-geo-parallel | 长方形、正方形、平行四边形、梯形的特征
+p-geo-perimeter | 周长 | p-geo-quad, p-num-addsub | 长方形与正方形的周长、不规则图形的周长
+p-geo-area | 多边形的面积 | p-geo-perimeter, p-geo-triangle, p-num-mul | 面积单位、长方形平行四边形三角形梯形面积、割补法
+p-geo-circle | 圆的周长与面积 | p-geo-area, p-frac-decops | 圆心半径直径、π、扇形与圆环
+p-geo-solid | 长方体与正方体 | p-geo-area | 展开图、表面积、体积与容积
+p-geo-cylinder | 圆柱与圆锥 | p-geo-solid, p-geo-circle | 侧面展开、表面积、体积、等底等高的关系
+p-geo-transform | 轴对称、平移与旋转 | p-geo-shapes | 对称轴、方格纸上的平移与旋转
+p-geo-position | 位置与方向 | p-geo-lines | 数对表示位置、八个方向、路线图
+
+@domain p-app | 量、统计与应用问题 | app | 计量单位、数据初步和经典应用题模型
+p-app-measure | 常见的量与单位换算 | p-num-mul | 长度、质量、面积、体积、人民币单位及进率
+p-app-time | 时间：钟表与年月日 | p-num-addsub | 时分秒、24 时计时法、平年闰年、经过时间
+p-app-stats | 统计表与统计图 | p-num-addsub | 条形图、折线图、扇形图的读与画
+p-app-average | 平均数 | p-num-div, p-app-stats | 移多补少、总数÷份数、平均数的意义
+p-app-chance | 可能性 | p-frac-concept | 一定、可能、不可能；可能性的大小
+p-app-letters | 用字母表示数 | p-num-laws | 含字母的式子、代入求值、用字母表示公式
+p-app-equation | 简易方程 | p-app-letters | 等式的性质、解方程、列方程解应用题
+p-app-sumdiff | 和差、和倍与差倍问题 | p-num-mixed | 线段图、基本数量关系
+p-app-travel | 行程问题 | p-num-multi, p-app-measure | 路程=速度×时间、相遇与追及
+p-app-work | 工程问题 | p-frac-muldiv | 工作总量看作单位“1”、工作效率
+p-app-chicken | 鸡兔同笼与假设法 | p-num-mixed | 假设法、列表法
+p-app-tree | 植树问题与周期问题 | p-num-div | 两端都栽、封闭图形、周期与余数
+p-app-pigeon | 抽屉原理与逻辑推理 | p-num-div | 最不利原则、简单推理
+p-app-pattern | 找规律 | p-num-addsub, p-num-mul | 数列规律、图形规律、等差求和（高斯求和）
