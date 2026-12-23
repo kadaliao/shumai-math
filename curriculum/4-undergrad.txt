@@ -96,7 +96,7 @@ u-nt-congruence | 同余 | u-nt-division | 同余的性质、剩余类、完全�
 u-nt-crt | 线性同余方程与中国剩余定理 | u-nt-congruence | 逆元、同余方程组的解
 u-nt-euler | 欧拉定理与费马小定理 | u-nt-crt | 欧拉函数、Wilson 定理、阶
 u-nt-primitive | 原根与指标 | u-nt-euler | 原根存在条件、离散对数
-u-nt-quadres | 二次剩余与二次互反律 | u-nt-euler | Legendre 符号、Euler 判别法、Gauss 引理、互反律
+u-nt-quadres | 二次剩余与二次互反律 | u-nt-primitive | Legendre 符号、Euler 判别法、Gauss 引理、互反律
 u-nt-arith | 数论函数与 Möbius 反演 | u-nt-primes | 积性函数、Dirichlet 卷积、反演公式
 u-nt-diophantine | 不定方程 | u-nt-crt, u-nt-quadres | 线性不定方程、勾股数、Pell 方程、无穷递降法、两平方和
 u-nt-contfrac | 连分数与丢番图逼近 | u-nt-division, u-ana-seqlim | 渐近分数、最佳逼近、Dirichlet 逼近定理

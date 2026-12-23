@@ -104,12 +104,21 @@ function escapeHtml(s) {
 }
 
 /**
+ * 加粗自己处理：CommonMark 要求 ** 旁边是空格或标点才算边界，中文里
+ * “**平行（或重合）**时”这样的写法会原样露出星号。代码片段里的 ** 不动。
+ */
+export function strongCjk(text) {
+  return text.replace(/(`+)[\s\S]*?\1|\*\*(?=[^\s*])((?:(?!\*\*|\n[ \t]*\n)[\s\S])*?[^\s*]|[^\s*])\*\*/g, (m, ticks, body) => (ticks ? m : `<strong>${body}</strong>`));
+}
+
+/**
  * 渲染一段富文本。
  * @returns {{html: string, errors: string[]}}
  */
 export function renderRich(src, { katex, marked, inline = false } = {}) {
   const { text, items, errors } = extractMath(String(src ?? ''));
-  let html = inline ? marked.parseInline(text, { gfm: true }) : marked.parse(text, { gfm: true });
+  const md = strongCjk(text);
+  let html = inline ? marked.parseInline(md, { gfm: true }) : marked.parse(md, { gfm: true });
   html = html.replace(/\uE000(\d+)\uE001/g, (_, k) => {
     const it = items[+k];
     try {

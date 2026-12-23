@@ -39,7 +39,7 @@ $$y(t_{n+1})=y(t_n)+\int_{t_n}^{t_{n+1}}f(t,y(t))\,\dd t.$$
 
 $$\tau_{n+1}=y(t_{n+1})-\big[y(t_n)+hf(t_n,y(t_n))\big]=\frac{h^2}{2}y''(\xi_n)=O(h^2).$$
 
-**整体误差。** 设 $|y''|\le M$。记 $e_n=y(t_n)-y_n$，可以证明（见题库最后一题）
+**整体误差。** 设 $|y''|\le M$。记 $e_n=y(t_n)-y_n$，可以证明（见题库中关于 Euler 法误差界的证明题）
 
 $$|e_n|\le\frac{Mh}{2L}\left(e^{L(t_n-t_0)}-1\right)=O(h).$$
 
@@ -156,21 +156,23 @@ $$y_1\approx0.2857,\quad y_2\approx0.0816,\quad y_3\approx0.0233,\ \dots$$
 
 **步长限制。** 显式 Euler 法要求 $|1-100h|<1$，即 $0<h<0.02$。隐式 Euler 法的放大因子 $\dfrac{1}{1+100h}$ 对任何 $h>0$ 都小于 $1$，没有限制。
 
-## 例 3：从稳定函数读出阶
+## 例 3：从稳定函数看阶
 
-利用“$p$ 阶方法的稳定函数满足 $R(z)=e^z+O(z^{p+1})$”，验证隐式 Euler 法是一阶的、梯形法是二阶的。
+利用“$p$ 阶方法的稳定函数满足 $R(z)=e^z+O(z^{p+1})$”，说明隐式 Euler 法的阶不超过 $1$、梯形法的阶不超过 $2$。
 
 ### 解
 
 $e^z=1+z+\dfrac{z^2}{2}+\dfrac{z^3}{6}+\cdots$。
 
-**隐式 Euler 法：** $R(z)=\dfrac{1}{1-z}=1+z+z^2+\cdots$。与 $e^z$ 比较，常数项和一次项相同，二次项系数 $1\ne\dfrac12$，所以 $R(z)-e^z=\dfrac{z^2}{2}+\cdots=O(z^2)$，是一阶方法。
+**隐式 Euler 法：** $R(z)=\dfrac{1}{1-z}=1+z+z^2+\cdots$。与 $e^z$ 比较，常数项和一次项相同，二次项系数 $1\ne\dfrac12$，所以 $R(z)-e^z=\dfrac{z^2}{2}+\cdots$，只有 $O(z^2)$，阶不可能超过 $1$，与它是一阶方法相符。
 
 **梯形法：**
 
 $$R(z)=\left(1+\frac z2\right)\left(1+\frac z2+\frac{z^2}{4}+\frac{z^3}{8}+\cdots\right)=1+z+\frac{z^2}{2}+\frac{z^3}{4}+\cdots.$$
 
-前三项与 $e^z$ 相同，三次项系数 $\dfrac14\ne\dfrac16$，所以 $R(z)-e^z=\dfrac{z^3}{12}+\cdots=O(z^3)$，是二阶方法。
+前三项与 $e^z$ 相同，三次项系数 $\dfrac14\ne\dfrac16$，所以 $R(z)-e^z=\dfrac{z^3}{12}+\cdots$，只有 $O(z^3)$，阶不可能超过 $2$，与它是二阶方法相符。
+
+注意 $R(z)=e^z+O(z^{p+1})$ 只是 $p$ 阶的必要条件：它只涉及线性试验方程，单凭它可以否定、不能完全确定一个方法的阶。
 
 可见同一个函数 $R(z)$ 包含了两方面的信息：在 $z=0$ 附近与 $e^z$ 的吻合程度反映精度（阶），在左半平面上是否有 $|R(z)|<1$ 反映稳定性。
 
@@ -225,7 +227,7 @@ Euler 法给出 $y_{n+1}=(1-50h)y_n$，$y_n\to0$ 当且仅当 $|1-50h|<1$，即 
 = 对
 
 ### 解析
-此时 $k_1=f(t_n)$，$k_2=k_3=f\left(t_n+\dfrac h2\right)$，$k_4=f(t_n+h)$，所以 $y_{n+1}=y_n+\dfrac h6\left[f(t_n)+4f\left(t_n+\dfrac h2\right)+f(t_{n+1})\right]$，方括号连同 $\dfrac h6$ 正是 Simpson 公式。这也解释了它为什么是四阶的：Simpson 公式在长度为 $h$ 的区间上误差为 $O(h^5)$。
+此时 $k_1=f(t_n)$，$k_2=k_3=f\left(t_n+\dfrac h2\right)$，$k_4=f(t_n+h)$，所以 $y_{n+1}=y_n+\dfrac h6\left[f(t_n)+4f\left(t_n+\dfrac h2\right)+f(t_{n+1})\right]$，方括号连同 $\dfrac h6$ 正是 Simpson 公式。Simpson 公式在长度为 $h$ 的区间上误差为 $O(h^5)$，这与该方法是四阶的相符。
 
 ## [choice] 难度3
 用改进 Euler 法（Heun 方法：先用 Euler 法预测，再用梯形公式校正）解 $y'=-y$，$y(0)=1$，取 $h=0.5$，则 $y_1$ 等于

@@ -69,7 +69,7 @@ $$\left(\frac pq\right)\left(\frac qp\right)=(-1)^{\frac{p-1}{2}\cdot\frac{q-1}{
 
 ## Jacobi 符号与合数模
 
-对正奇数 $n=p_1p_2\cdots p_r$（素因数可重复），定义 Jacobi 符号 $\left(\frac an\right)=\prod\left(\frac a{p_i}\right)$。它满足与 Legendre 符号形式相同的互反律和补充律，因此计算时不必分解分子。但要注意：Jacobi 符号等于 $1$ **不能**说明 $a$ 是模 $n$ 的平方，例如 $\left(\frac2{15}\right)=\left(\frac23\right)\left(\frac25\right)=(-1)(-1)=1$，而 $2$ 不是模 $15$ 的平方（它连模 $3$ 的平方都不是）。
+对正奇数 $n=p_1p_2\cdots p_r$（素因数可重复），定义 Jacobi 符号 $\left(\frac an\right)=\prod\left(\frac a{p_i}\right)$。它满足与 Legendre 符号形式相同的互反律和补充律，因此计算时除了提出负号和因子 $2$，不必再分解分子。但要注意：Jacobi 符号等于 $1$ **不能**说明 $a$ 是模 $n$ 的平方，例如 $\left(\frac2{15}\right)=\left(\frac23\right)\left(\frac25\right)=(-1)(-1)=1$，而 $2$ 不是模 $15$ 的平方（它连模 $3$ 的平方都不是）。
 
 对合数模，由中国剩余定理：当 $p,q$ 是不同的奇素数且 $\gcd(a,pq)=1$ 时，$x^2\equiv a\pmod{pq}$ 有解 $\iff\left(\frac ap\right)=\left(\frac aq\right)=1$，有解时有 $4$ 个解。
 
@@ -187,7 +187,7 @@ $\left(\frac{-3}{p}\right)=\left(\frac{-1}{p}\right)\left(\frac3p\right)=(-1)^{\
 - (x) $a$ 与它模 $p$ 的逆元有相同的 Legendre 符号
 
 ### 解析
-第一项是完全积性（由 Euler 判别法）。第二项：$(-1)(-1)=1$。第三项错：Legendre 符号对加法没有规律，例如模 $7$ 时 $3,5$ 都是非剩余，而 $3+5\equiv1$ 是剩余。第四项：$a\cdot a^{-1}\equiv1$，所以两个符号之积为 $\left(\frac1p\right)=1$，二者相等。
+$\left(\frac{ab}{p}\right)=\left(\frac ap\right)\left(\frac bp\right)$ 是完全积性（由 Euler 判别法）。两个非剩余之积：$(-1)(-1)=1$，是剩余。关于 $a+b$ 的说法不对：Legendre 符号对加法没有规律，例如模 $7$ 时 $3,5$ 都是非剩余，而 $3+5\equiv1$ 是剩余。逆元：$a\cdot a^{-1}\equiv1$，所以两个符号之积为 $\left(\frac1p\right)=1$，二者相等。
 
 ## [fill] 难度4
 计算 Legendre 符号：$\left(\dfrac{713}{1009}\right)=$ ____（$1009$ 是素数，填 $1$ 或 $-1$）

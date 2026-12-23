@@ -87,7 +87,7 @@ $$\int_a^b\omega_n(x)\,q(x)\,\dd x=0,\qquad\text{对一切次数}\le n-1\text{ �
 
 $$\int_a^bf(x)\,\dd x=\frac{b-a}{2}\int_{-1}^{1}f\left(\frac{a+b}{2}+\frac{b-a}{2}t\right)\dd t.$$
 
-Gauss 公式的权全为正，因而数值稳定，并且对任何连续函数，$n\to\infty$ 时都收敛。它的代价是节点为无理数，而且点数增加时旧节点不能重复利用。
+Gauss 公式的权全为正，因而数值稳定，并且对任何连续函数，$n\to\infty$ 时都收敛。它的代价是节点一般为无理数，而且点数增加时旧节点不能重复利用。
 
 # 例题
 

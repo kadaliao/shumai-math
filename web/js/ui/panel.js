@@ -3,6 +3,18 @@ import { h, rich } from './widgets.js';
 import { checkFill, fillHint } from '../core/answer.js';
 import { STATUS_TEXT } from '../core/theme.js';
 
+/** 行内公式只能在关系符处换行；单独一段就比面板宽的，改成可以左右滑动。 */
+function fitMath(root) {
+  const wide = [];
+  for (const k of root.querySelectorAll('.katex')) {
+    if (k.parentElement.classList.contains('katex-display')) continue;
+    const box = k.closest('p, li, td, h2, h3, h4, .option, .stem') || root;
+    const max = box.clientWidth;
+    if (max && [...k.querySelectorAll('.base')].some((b) => b.offsetWidth > max)) wide.push(k);
+  }
+  for (const k of wide) k.classList.add('is-wide');
+}
+
 const TYPE_NAME = { choice: '单选题', multi: '多选题', tf: '判断题', fill: '填空题', open: '解答题' };
 
 function shuffled(n) {
@@ -63,7 +75,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
         h('dt', {}, '先学'),
         h('dd', {}, node.pre.length ? node.pre.map(chip) : h('span', { class: 'none' }, '没有前置，可以直接开始')),
         h('dt', {}, '通向'),
-        h('dd', {}, node.next.length ? node.next.map(chip) : h('span', { class: 'none' }, '这是目前图谱的最前端')),
+        h('dd', {}, node.next.length ? node.next.map(chip) : h('span', { class: 'none' }, node.stage.id === 'f' ? '已经到了图谱的最前沿' : '图谱里没有直接建立在它上面的知识点')),
       ),
     );
     if (headEl) headEl.replaceWith(head);
@@ -103,6 +115,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
     if (bodyEl) bodyEl.replaceWith(body);
     else root.append(body);
     bodyEl = body;
+    requestAnimationFrame(() => fitMath(body));
     if (tab === 'path') return renderPath(body);
     if (!node.ready) {
       body.append(h('p', { class: 'placeholder' }, '这个知识点的讲解和题库还在编写中。'), h('p', { class: 'rich' }, `它将会讲：${node.hint || node.title}。`));
@@ -145,7 +158,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
         },
         '看解答',
       );
-      body.append(h('article', { class: 'example' }, h('h3', {}, ex.title), rich(ex.q), h('div', { class: 'reveal' }, btn), sol));
+      body.append(h('article', { class: 'example' }, h('h3', {}, rich(ex.title, { inline: true, cls: 't' })), rich(ex.q), h('div', { class: 'reveal' }, btn), sol));
     });
     body.append(h('div', { class: 'q-actions', style: 'margin-top:20px' }, h('button', { type: 'button', class: 'btn', onclick: () => setTab('quiz') }, '开始训练')));
   }

@@ -176,7 +176,7 @@ $\tau$ 是积性函数，但不是完全积性的：$\tau(4)=3$，而 $\tau(2)\t
 - ( ) $\mathrm{id}*\mathbf1=\tau$
 
 ### 解析
-$\varphi*\mathbf1=\mathrm{id}$ 就是 Gauss 恒等式 $\sum_{d\mid n}\varphi(d)=n$。其余三个：$\mu*\mathbf1=\varepsilon$（单位元，不是 $\mathbf1$）；$\mathbf1*\mathbf1=\tau$（对因数求 $1$ 的和是个数）；$\mathrm{id}*\mathbf1=\sigma$（对因数本身求和）。后两个选项把 $\tau$ 与 $\sigma$ 对调了。
+$\varphi*\mathbf1=\mathrm{id}$ 就是 Gauss 恒等式 $\sum_{d\mid n}\varphi(d)=n$。其余三个：$\mu*\mathbf1=\varepsilon$（单位元，不是 $\mathbf1$）；$\mathbf1*\mathbf1=\tau$（对因数求 $1$ 的和是个数）；$\mathrm{id}*\mathbf1=\sigma$（对因数本身求和）。误以为 $\mathbf1*\mathbf1=\sigma$ 或 $\mathrm{id}*\mathbf1=\tau$，都是把 $\tau$ 与 $\sigma$ 对调了。
 
 ## [fill] 难度3
 计算：$\displaystyle\sum_{d\mid12}\mu(d)\,\tau\left(\frac{12}{d}\right)=$ ____

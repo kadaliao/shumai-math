@@ -259,6 +259,7 @@ button { cursor: pointer; }
 .rich code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; background: var(--raise); padding: 1px 5px; border-radius: 2px; }
 .rich .math-error { color: var(--bad); }
 .rich .katex { font-size: 1.08em; }
+.rich .katex.is-wide, .panel .katex.is-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .rich .katex-display { margin: 0.9em 0; overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
 .rich.intuition { font-family: var(--kai); font-size: 17px; color: #eef0ff; padding-bottom: 6px; }
 .section-title { font: 700 13px/1 var(--sans); color: var(--c); margin: 30px 0 14px; display: flex; align-items: center; gap: 10px; }

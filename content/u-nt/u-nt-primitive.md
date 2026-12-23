@@ -48,7 +48,7 @@ $$\sum_{d\mid p-1}\psi(d)=p-1=\sum_{d\mid p-1}\varphi(d),$$
 - $n=2^k$，$k\ge3$：对任意奇数 $a$ 有 $a^{2^{k-2}}\equiv1\pmod{2^k}$，阶至多是 $\varphi(2^k)=2^{k-1}$ 的一半。
 - $n=n_1n_2$，$\gcd(n_1,n_2)=1$，$n_1,n_2>2$：此时 $\varphi(n_1)$、$\varphi(n_2)$ 都是偶数，令 $L=\frac12\varphi(n_1)\varphi(n_2)$，它同时是 $\varphi(n_1)$ 和 $\varphi(n_2)$ 的倍数，所以 $a^L\equiv1$ 模 $n_1$ 和 $n_2$ 都成立，从而模 $n$ 成立；阶至多是 $\varphi(n)$ 的一半。例如模 $15$：任何与 $15$ 互素的 $a$ 都满足 $a^4\equiv1$，而 $\varphi(15)=8$。
 
-“$p^k$ 有原根”的证明思路是提升：若 $g$ 是模 $p$ 的原根，则 $g$ 与 $g+p$ 中至少有一个是模 $p^2$ 的原根；而模 $p^2$ 的原根自动是模一切 $p^k$ 的原根。
+“$p^k$ 有原根”的证明思路是提升：若 $g$ 是模 $p$ 的原根，则 $g$ 与 $g+p$ 中至少有一个是模 $p^2$ 的原根；而模 $p^2$ 的原根自动是模一切 $p^k$ 的原根。对 $2p^k$，取模 $p^k$ 的原根 $g$，则 $g$ 与 $g+p^k$ 中的奇数就是模 $2p^k$ 的原根（因为 $\varphi(2p^k)=\varphi(p^k)$）。$n=1,2,4$ 可直接验证。
 
 ## 原根的个数与判别
 
@@ -57,7 +57,7 @@ $$\sum_{d\mid p-1}\psi(d)=p-1=\sum_{d\mid p-1}\varphi(d),$$
 - $g^j$ 是原根 $\iff\gcd(j,\varphi(n))=1$；
 - 原根（模 $n$ 互不同余的）共有 $\varphi(\varphi(n))$ 个。
 
-**判别法.** $g$ 是模 $n$ 的原根 $\iff$ 对 $\varphi(n)$ 的每个素因数 $q$，都有 $g^{\varphi(n)/q}\not\equiv1\pmod n$。理由：若阶 $d$ 是 $\varphi(n)$ 的真因数，则 $d$ 整除某个 $\frac{\varphi(n)}{q}$。因此不必把所有幂都算出来。
+**判别法.** 设 $\gcd(g,n)=1$，则 $g$ 是模 $n$ 的原根 $\iff$ 对 $\varphi(n)$ 的每个素因数 $q$，都有 $g^{\varphi(n)/q}\not\equiv1\pmod n$。理由：若阶 $d$ 是 $\varphi(n)$ 的真因数，则 $d$ 整除某个 $\frac{\varphi(n)}{q}$。因此不必把所有幂都算出来。
 
 最小原根没有公式，只能试；好在它通常很小。
 
@@ -73,7 +73,7 @@ $$\operatorname{ind}_g(ab)\equiv\operatorname{ind}_ga+\operatorname{ind}_gb,\qqu
 - 有解时恰有 $d$ 个解；
 - 与 $n$ 互素的“$k$ 次剩余”共有 $\dfrac{\varphi(n)}{d}$ 个。
 
-已知 $g,k$ 求 $g^k$ 很容易；反过来已知 $g^k$ 求 $k$，在模很大时没有已知的快速算法。这个“离散对数问题”的困难性是 Diffie–Hellman 密钥交换等密码体制的基础。
+已知 $g,k$ 求 $g^k$ 很容易；反过来已知 $g^k$ 求 $k$，在模很大时，普通计算机上没有已知的快速算法。这个“离散对数问题”的困难性是 Diffie–Hellman 密钥交换等密码体制的基础。
 
 # 例题
 
@@ -129,7 +129,7 @@ $\varphi(15)=8$。设 $\gcd(a,15)=1$，则 $a$ 与 $3$、$5$ 都互素。由 Fer
 
 - **以为每个模都有原根。** 模 $8,12,15,16,20$ 都没有原根。有原根的模只有 $1,2,4,p^k,2p^k$。
 - **指标运算的模用错。** $\operatorname{ind}(ab)\equiv\operatorname{ind}a+\operatorname{ind}b$ 是模 $\varphi(n)$ 的同余，不是模 $n$。
-- **以为原根唯一或与最小原根有公式。** 原根有 $\varphi(\varphi(n))$ 个；指标的值依赖于所选的底。
+- **以为原根唯一，或以为最小原根有公式。** 原根有 $\varphi(\varphi(n))$ 个；指标的值依赖于所选的底。
 - **把模 $p$ 的原根直接当作模 $p^2$ 的原根。** $8$ 是模 $3$ 的原根（$8\equiv2$），但 $8\equiv-1\pmod9$，阶为 $2$，不是模 $9$ 的原根。
 - **检验原根时只验证 $g^{\varphi(n)}\equiv1$。** 这对所有与 $n$ 互素的 $g$ 都成立。要验证的是对 $\varphi(n)$ 的每个素因数 $q$，$g^{\varphi(n)/q}\not\equiv1$。
 
