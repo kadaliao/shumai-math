@@ -4,9 +4,9 @@
 
 从数数到黎曼猜想，570 个知识点由 1,001 条依赖关系连在一起。学会一个，点亮一个；相邻的两个都点亮，它们之间就长出突触，开始传导电信号。
 
-### [打开就能玩：shumai-math.vercel.app](https://shumai-math.vercel.app)
+### [打开就能玩：kadaliao.github.io/shumai-math](https://kadaliao.github.io/shumai-math/)
 
-[![从小学长到前沿，再变成大脑](docs/hero.webp)](https://shumai-math.vercel.app)
+[![从小学长到前沿，再变成大脑](docs/hero.webp)](https://kadaliao.github.io/shumai-math/)
 
 *Shumai is a living neural map of mathematics, from counting to the research frontier: 570 topics, 1,001 dependencies, 6,102 exercises. Master a topic and its neuron lights up; master its neighbour and a synapse grows between them. The content is in Chinese for now, and an English edition is on the [roadmap](#路线图).*
 
@@ -30,12 +30,12 @@
 
 | 学段 | 知识点 | 例题 | 题目 | 从这里看看 |
 | --- | ---: | ---: | ---: | --- |
-| 小学 | 51 | 157 | 553 | [分数的意义](https://shumai-math.vercel.app/#/p-frac-concept) |
-| 初中 | 53 | 168 | 606 | [勾股定理](https://shumai-math.vercel.app/#/m-geo-pythagoras) |
-| 高中 | 75 | 240 | 887 | [对数与对数函数](https://shumai-math.vercel.app/#/h-fn-log) |
-| 本科 | 186 | 551 | 2,028 | [Gauss–Bonnet 定理](https://shumai-math.vercel.app/#/u-dg-gaussbonnet) |
-| 研究生 | 126 | 370 | 1,219 | [椭圆曲线](https://shumai-math.vercel.app/#/g-ag-elliptic) |
-| 前沿 | 79 | 179 | 809 | [黎曼猜想](https://shumai-math.vercel.app/#/f-nt-rh) |
+| 小学 | 51 | 157 | 553 | [分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept) |
+| 初中 | 53 | 168 | 606 | [勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras) |
+| 高中 | 75 | 240 | 887 | [对数与对数函数](https://kadaliao.github.io/shumai-math/#/h-fn-log) |
+| 本科 | 186 | 551 | 2,028 | [Gauss–Bonnet 定理](https://kadaliao.github.io/shumai-math/#/u-dg-gaussbonnet) |
+| 研究生 | 126 | 370 | 1,219 | [椭圆曲线](https://kadaliao.github.io/shumai-math/#/g-ag-elliptic) |
+| 前沿 | 79 | 179 | 809 | [黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh) |
 
 ## 怎么用
 
@@ -90,3 +90,10 @@ web/            静态前端，three.js + KaTeX，没有框架
 node tools/validate.mjs h-trig   # 一个专题
 npm run validate                 # 全部
 ```
+
+改动合并到 `master` 后，GitHub Actions 会先校验全部内容，再自动发布网站。校验不通过就不会发布。
+
+## 许可证
+
+- **代码**（`tools/`、`web/`）：[MIT](LICENSE)。保留版权声明就可以自由使用，包括商用。
+- **内容**（`content/`、`curriculum/`、`docs/` 和说明文档）：[CC BY-NC 4.0](content/LICENSE)。可以转载、改编、拿去上课，请署名“数脉”并附上本仓库链接，注明是否做过改动；不能用于商业用途。

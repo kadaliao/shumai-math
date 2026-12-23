@@ -77,6 +77,7 @@ const copy = (from, to) => {
   fs.mkdirSync(path.dirname(path.join(vendor, to)), { recursive: true });
   fs.cpSync(path.join(nm, from), path.join(vendor, to), { recursive: true });
 };
+for (const lib of ['katex', 'marked', 'three']) copy(`${lib}/LICENSE`, `${lib}/LICENSE`);
 copy('katex/dist/katex.mjs', 'katex/katex.mjs');
 copy('katex/dist/katex.min.css', 'katex/katex.min.css');
 copy('katex/dist/fonts', 'katex/fonts');

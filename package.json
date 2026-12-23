@@ -14,9 +14,10 @@
     "three": "^0.188.0"
   },
   "private": true,
-  "homepage": "https://shumai-math.vercel.app",
+  "homepage": "https://kadaliao.github.io/shumai-math/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kadaliao/shumai-math.git"
-  }
+  },
+  "license": "MIT AND CC-BY-NC-4.0"
 }
