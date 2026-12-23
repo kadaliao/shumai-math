@@ -132,9 +132,9 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | 问题 | 时间（2026 年） | 声明与范围 | 主篇 |
 | --- | --- | --- | --- |
 | 黎曼猜想与 Dirichlet $L$ 函数 | 11 月 20 日 | Alpöge 与 Claude，Lean 证明；第三方已独立编译，陈述已核对，未经同行评议 | f-nt-rh |
-| Dedekind ζ、有限阶 Hecke 与 Artin $L$ 函数 | 12 月 | OpenAI 等，Lean；陈述仍在核对 | f-nt-rh |
-| abc 猜想（及有效 Mordell、Szpiro、Vojta 等） | 12 月 7 日起 | Alpöge 等借助 Claude（41 条陈述）与 OpenAI 各有一套 Lean 证明；第三方已独立编译。整数 abc 的陈述与公开的形式化猜想文本一致，其余陈述是否忠实仍待核对；未经同行评议 | f-nt-abc |
-| BSD 猜想的秩部分、椭圆曲线 $L$ 函数的黎曼猜想 | 12 月 | OpenAI；只限 $\Q$ 上，不含首项系数公式 | f-nt-bsd |
+| 数域上的 Dedekind ζ、Artin $L$ 函数（含全纯性）、有限阶 Hecke $L$ 函数 | 12 月 7 日、12 日 | 两套各自独立的 Lean 证明：Alpöge、匿名合作者与 Claude（12 月 7 日公布陈述，12 日交证明），OpenAI（12 月 12 日）。第三方已独立编译，陈述是否忠实仍在核对 | f-nt-rh |
+| abc 猜想（及有效 Mordell、Szpiro、Vojta 等） | 12 月 7 日、12 日 | 同上两家各有一套 Lean 证明，第三方已独立检验通过。整数 abc 的陈述与公开的形式化猜想文本一致；数域 abc、有效 Mordell、Vojta 等只确认部分已编译，陈述待核。未经同行评议，与望月新一的 IUT 无关 | f-nt-abc |
+| BSD 猜想的秩部分、椭圆曲线 $L$ 函数的黎曼猜想 | 12 月 19 日 | OpenAI；只限 $\Q$ 上，不含首项系数公式。椭圆曲线的黎曼猜想在 f-nt-rh 的总表里也有一行 | f-nt-bsd |
 | Yang–Mills 理论的存在性 | 10 月 | OpenAI；不含质量间隙 | f-mp-yangmills |
 | Navier–Stokes 与 Euler 方程的有限时间爆破 | 9 月起 | 分带外力、无外力、全空间、有边界等不同版本，必须写清是哪一种 | f-ana-ns |
 | 局部光滑化、Kakeya 与限制性猜想 | 10 月 | OpenAI | f-ana-kakeya |
@@ -143,6 +143,15 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | 否定指数时间假设 ETH；唯一博弈猜想 | 10 月 | 手稿与 Lean，未经同行评议 | f-cs-pnp、f-cs-pcp |
 | 特征 $p$ 的奇点消解 | 12 月 | Bhatt 与 Kollár 代为公布的匿名 Lean 证明，核对未完成 | g-ag-smooth |
 | 二维 Fontaine–Mazur 猜想 $p=2$ 的情形 | 10 月 6 日 | OpenAI 手稿，没有形式化 | f-nt-padichodge |
+| Beal 猜想 | 12 月 14 日 | OpenAI，Lean 证明已由第三方核查，与手稿走的是不同路线 | f-nt-flt |
+| 费马大定理的完整 Lean 形式化 | 9 月 4 日 | Anthropic 公布；定理本身早已被接受 | f-nt-flt |
+| 素数间隙上界低于 246 | 8 月底起 | 240、212、186、176 等一连串预印本，仍在变化；经同行评议的仍是 246 | f-nt-gaps |
+| Erdős 倒数和猜想 | 10 月 6 日 | OpenAI；Lean 不覆盖定量上界，未见第三方核查 | f-nt-greentao |
+| Serre 一致性问题 | 12 月 7 日、12 日 | 陈述待核 | f-nt-galoisrep |
+| Zilber–Pink 猜想 | 12 月 7 日、12 日 | 陈述待核 | f-nt-shimura |
+| CM 情形的 Hodge 猜想 | 10 月 6 日（Lean 10 月 26 日） | OpenAI | f-geo-hodge |
+| 曲面除子的 Tate 猜想 | 12 月 19 日 | OpenAI；已编译，陈述待核 | f-nt-weil |
+| Goldfeld 猜想；类群与数域计数的上界 | 10 月 6 日；12 月 7 日 | 前者 OpenAI 手稿，后者 Alpöge 等，陈述待核 | f-nt-arithstat |
 
 另外还有：Hamilton–Perelman 证明的 Lean 形式化；2026 年的 Fields 奖。
 

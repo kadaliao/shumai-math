@@ -15,7 +15,7 @@ summary: 从模形式到 GL_n 的自守表示：阿代尔语言、张量积分�
 
 ## 原型：$\operatorname{GL}_1$
 
-模 $N$ 的 Dirichlet 特征 $\chi$ 可以提升成伊代尔类群的特征 $\omega:\Q^\times\backslash\mathbb A^\times\to\C^\times$：利用分解 $\mathbb A^\times=\Q^\times\times\R_{>0}\times\widehat{\Z}^\times$，让 $\omega$ 在 $\widehat\Z^\times\to(\Z/N)^\times$ 上由 $\chi$ 给出，在另两个因子上平凡。$\omega$ 分解成局部特征的乘积 $\omega=\prod_v\omega_v$，在 $p\nmid N$ 处 $\omega_p$ 非分歧，由一个非零复数决定，$L$ 函数的局部因子就是 $(1-\chi(p)p^{-s})^{-1}$。
+模 $N$ 的 Dirichlet 特征 $\chi$ 可以提升成伊代尔类群的特征 $\omega:\Q^\times\backslash\mathbb A^\times\to\C^\times$：利用分解 $\mathbb A^\times=\Q^\times\times\R_{>0}\times\widehat{\Z}^\times$，让 $\omega$ 在 $\widehat\Z^\times\to(\Z/N)^\times$ 上由 $\chi^{-1}$ 给出，在另两个因子上平凡（取逆是为了让下面的 $\omega_p(p)$ 恰好等于 $\chi(p)$，例 2 会具体算一次）。$\omega$ 分解成局部特征的乘积 $\omega=\prod_v\omega_v$，在 $p\nmid N$ 处 $\omega_p$ 非分歧，由一个非零复数 $\omega_p(p)=\chi(p)$ 决定，$L$ 函数的局部因子就是 $(1-\chi(p)p^{-s})^{-1}$。
 
 Tate 在 1950 年的博士论文里用阿代尔上的调和分析（局部 ζ 积分加上 $\mathbb A$ 上的 Poisson 求和公式）重新证明了这类 $L$ 函数的解析延拓和函数方程。这是整个理论的模板：**整体的解析性质来自局部对象的乘积加上整体的对称性。**
 
@@ -31,7 +31,7 @@ $f$ 的模变换性质恰好保证 $\varphi_f$ 定义合理。它在左边被 $\
 | --- | --- |
 | 上半平面 | $\operatorname{GL}_2^+(\R)$ 模去中心和旋转群 $\operatorname{SO}(2)$ |
 | 级 $N$ | 紧开子群 $K_0(N)$ 下的不变性 |
-| 权 $k$ 与全纯性 | $\pi_\infty$ 是 $\operatorname{GL}_2(\R)$ 的权 $k$ 离散序列表示 |
+| 权 $k\ge2$ 与全纯性 | $\pi_\infty$ 是 $\operatorname{GL}_2(\R)$ 的权 $k$ 离散序列表示 |
 | Maass 形式（Laplace 特征函数） | $\pi_\infty$ 是主序列表示 |
 | Hecke 算子 $T_p$ | $\operatorname{GL}_2(\Q_p)$ 的球 Hecke 代数的作用 |
 | 尖点形式 | 沿幂幺子群的积分为零 |
@@ -83,7 +83,7 @@ $$\Lambda(s,\pi)=\varepsilon(s,\pi)\,\Lambda(1-s,\widetilde\pi),$$
 | --- | --- | --- |
 | 广义 Ramanujan 猜想 | $\operatorname{GL}_n$ 的尖点表示在非分歧素数处 $\lvert\alpha_{i,p}\rvert=1$ | 权不小于 $2$ 的全纯模形式：Deligne（1974）由 Weil 猜想推出；一大类“代数的”高维情形也已知。Maass 形式：未解决，最好的界是 Kim–Sarnak 的 $\lvert\alpha_p\rvert\le p^{7/64}$ |
 | Selberg 特征值猜想 | 同余子群的 Maass 形式的 Laplace 特征值 $\lambda\ge\frac14$ | 未解决；Selberg 证明 $\lambda\ge\frac{3}{16}$，Kim–Sarnak 证明 $\lambda\ge\frac{975}{4096}\approx0.238$ |
-| 自守 $L$ 函数的黎曼猜想 | $L(s,\pi)$ 的非平凡零点都在 $\operatorname{Re}s=\frac12$ 上 | 一般情形未解决；$\zeta$ 与 Dirichlet $L$ 函数情形在 2026 年末的进展见“黎曼猜想” |
+| 自守 $L$ 函数的黎曼猜想 | $L(s,\pi)$ 的非平凡零点都在 $\operatorname{Re}s=\frac12$ 上 | 一般情形未解决；2026 年末针对 $\zeta$、Dirichlet $L$ 函数、Dedekind ζ 函数、Artin $L$ 函数和 $\Q$ 上椭圆曲线 $L$ 函数的声明及其核对状态，见“黎曼猜想” |
 | 函子性 | 见“朗兰兹纲领” | 只知道部分情形 |
 
 Selberg 猜想其实就是无穷位处的 Ramanujan 猜想：两者统一地说成“每个 $\pi_v$ 都是缓增表示”。全纯情形之所以可证，是因为那些 $\pi$ 出现在代数簇的上同调里，可以动用代数几何；Maass 形式没有已知的几何来源，这是它们难以处理的根本原因。
@@ -115,7 +115,7 @@ $$L_2(\Delta,s)=\frac{1}{1-\tau(2)2^{-s}+2^{11-2s}}=\frac{1}{1+24\cdot2^{-s}+2^{
 
 ## 例 2：把 Dirichlet 特征看成伊代尔特征
 
-设 $\chi$ 是模 $4$ 的非平凡特征：$\chi(n)=1$（$n\equiv1\bmod4$），$\chi(n)=-1$（$n\equiv3\bmod4$）。它对应的伊代尔类特征 $\omega$ 在 $\widehat\Z^\times=\prod_p\Z_p^\times$ 上只通过 $2$ 进分量起作用：$\omega(u)=\chi(u_2\bmod4)$。设 $p$ 是奇素数，$x^{(p)}$ 是在 $p$ 位取 $p$、其余位都取 $1$ 的伊代尔。求 $\omega(x^{(p)})$。
+设 $\chi$ 是模 $4$ 的非平凡特征：$\chi(n)=1$（$n\equiv1\bmod4$），$\chi(n)=-1$（$n\equiv3\bmod4$）。它对应的伊代尔类特征 $\omega$ 在 $\widehat\Z^\times=\prod_p\Z_p^\times$ 上只通过 $2$ 进分量起作用：$\omega(u)=\chi(u_2\bmod4)$（$\chi$ 只取 $\pm1$，所以 $\chi^{-1}=\chi$，不必区分）。设 $p$ 是奇素数，$x^{(p)}$ 是在 $p$ 位取 $p$、其余位都取 $1$ 的伊代尔。求 $\omega(x^{(p)})$。
 
 ### 解
 
@@ -194,7 +194,7 @@ Godement–Jacquet 定理（1972）的内容是
 
 - ( ) $\operatorname{GL}_n$ 尖点自守表示的 Satake 参数绝对值都等于 $1$
 - ( ) $\operatorname{GL}_n$ 尖点自守表示的标准 $L$ 函数的零点都在 $\operatorname{Re}s=\frac12$ 上
-- (x) $\operatorname{GL}_n$ 尖点自守表示的标准 $L$ 函数可以延拓成整函数，并满足联系 $s$ 与 $1-s$ 的函数方程
+- (x) $\operatorname{GL}_n$（$n\ge2$）尖点自守表示的标准 $L$ 函数可以延拓成整函数，并满足联系 $s$ 与 $1-s$ 的函数方程
 - ( ) 每个 Artin $L$ 函数都等于某个自守 $L$ 函数
 
 ### 解析
