@@ -138,7 +138,7 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | Yang–Mills 理论的存在性 | 10 月 | OpenAI；不含质量间隙 | f-mp-yangmills |
 | Navier–Stokes 与 Euler 方程的有限时间爆破 | 9 月起 | 分带外力、无外力、全空间、有边界等不同版本，必须写清是哪一种 | f-ana-ns |
 | 局部光滑化、Kakeya 与限制性猜想 | 10 月 | OpenAI | f-ana-kakeya |
-| 光滑四维庞加莱猜想不成立 | 12 月 4 日 | OpenAI；Lean 只覆盖“存在怪四维球面”，手稿还没有外部数学家完整审读 | f-geo-4manifolds |
+| 光滑四维庞加莱猜想不成立 | 12 月 4 日 | OpenAI；12 月 7 日另有一份独立的 Lean 证明，第三方已核验两份。“存在怪四维球面”已形式化并核验；“有无穷多个”等更强的结论 12 月 12 日才补 Lean，未见核验；手稿还没有外部数学家完整审读 | f-geo-4manifolds |
 | $S^6$ 上存在复结构 | 8 月 | Alpöge 公布，由 Claude 得到 | g-dm-complex |
 | 否定指数时间假设 ETH；唯一博弈猜想 | 10 月 | 手稿与 Lean，未经同行评议 | f-cs-pnp、f-cs-pcp |
 | 特征 $p$ 的奇点消解 | 12 月 | Bhatt 与 Kollár 代为公布的匿名 Lean 证明，核对未完成 | g-ag-smooth |
@@ -149,8 +149,8 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | Erdős 倒数和猜想 | 10 月 6 日 | OpenAI；Lean 不覆盖定量上界，未见第三方核查 | f-nt-greentao |
 | Serre 一致性问题 | 12 月 7 日、12 日 | 陈述待核 | f-nt-galoisrep |
 | Zilber–Pink 猜想 | 12 月 7 日、12 日 | 陈述待核 | f-nt-shimura |
-| CM 情形的 Hodge 猜想 | 10 月 6 日（Lean 10 月 26 日） | OpenAI | f-geo-hodge |
-| 曲面除子的 Tate 猜想 | 12 月 19 日 | OpenAI；已编译，陈述待核 | f-nt-weil |
+| CM 阿贝尔簇的 Hodge 猜想 | 10 月 6 日（Lean 10 月 26 日） | OpenAI；van Hoften 与 Sempliner 有改写过的阐述（Hexagon 2610.00259）；未见第三方编译 | f-geo-hodge |
+| 正特征除子的 Tate 猜想 | 12 月 19 日 | OpenAI；Lean 只覆盖有限域上维数不超过 2 的情形，这部分已由第三方核验 | f-nt-weil |
 | Goldfeld 猜想；类群与数域计数的上界 | 10 月 6 日；12 月 7 日 | 前者 OpenAI 手稿，后者 Alpöge 等，陈述待核 | f-nt-arithstat |
 
 另外还有：Hamilton–Perelman 证明的 Lean 形式化；2026 年的 Fields 奖。

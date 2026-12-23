@@ -30,9 +30,9 @@ f-geo-hott | 同伦类型论与泛等基础 | g-logic-types, g-at-homotopy | 类
 f-geo-mirror | 镜像对称 | g-dm-complex, g-dm-symplectic, g-ag-moduli | Calabi–Yau 流形、Hodge 数的镜像、同调镜像对称、SYZ 猜想
 f-geo-hodge | Hodge 猜想 | g-dm-complex, g-ag-cohomology | 代数闭链与 Hodge 类、已知情形、整系数反例
 f-geo-mmp | 双有理几何与极小模型纲领 | g-ag-divisors | 典范除子、锥定理、flip、BCHM、Fano 簇的有界性
-f-geo-kahler | Kähler–Einstein 度量与 K-稳定性 | g-dm-complex, g-pde-nonlinear | Calabi 猜想与 Yau 定理、Yau–Tian–Donaldson 猜想及其证明
+f-geo-kahler | Kähler–Einstein 度量与 K-稳定性 | g-dm-complex, g-pde-nonlinear, g-ag-divisors | Calabi 猜想与 Yau 定理、Yau–Tian–Donaldson 猜想及其证明
 f-geo-minimal | 极小曲面与几何测度论 | g-dm-curvature, g-pde-nonlinear | Plateau 问题、min-max 理论、Willmore 猜想、Yau 的极小曲面无穷多猜想
-f-geo-enumerative | 枚举几何与 Gromov–Witten 不变量 | g-ag-moduli, g-dm-symplectic | 经典枚举问题、稳定映射、Kontsevich 公式、量子上同调
+f-geo-enumerative | 枚举几何与 Gromov–Witten 不变量 | g-ag-moduli, g-dm-symplectic, g-at-bundles | 经典枚举问题、稳定映射、Kontsevich 公式、量子上同调
 f-geo-motives | Motive 与 motivic 同伦论 | f-nt-weil, g-at-ktheory | 上同调的统一、Voevodsky 的 A^1 同伦论、Bloch–Kato 猜想的证明
 
 @domain f-ana | 分析、方程与概率前沿 | ana | 流体、几何分析、随机结构中的核心难题

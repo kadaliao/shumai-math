@@ -41,7 +41,7 @@ $$t^{-1}V(L_+)-tV(L_-)=\left(t^{1/2}-t^{-1/2}\right)V(L_0),\qquad V(\text{平凡
 
 Jones 多项式带来了一连串进展：Kauffman 用“括号多项式”给出了极初等的状态和定义；Kauffman、Murasugi、Thistlethwaite 用它证明了十九世纪的 Tait 猜想（既约交错图的交叉点数最少）；它被推广成双变量的 HOMFLY-PT 多项式；Witten 在 1989 年把它解释为三维 Chern–Simons 量子场论中的 Wilson 圈期望值，Reshetikhin–Turaev 用量子群把这一解释严格化（见“拓扑量子场论”“量子群与 Yang–Baxter 方程”）。Jones 获得 1990 年 Fields 奖。
 
-**一个至今未解决的基本问题**：Jones 多项式能否识别平凡结？即 $V_K=1$ 是否推出 $K$ 平凡？截至 2026 年不知道。（对多于一个分支的链环，答案是否定的：存在 Jones 多项式与平凡链环相同的非平凡链环。）
+**一个基本问题**：Jones 多项式能否识别平凡结？即 $V_K=1$ 是否推出 $K$ 平凡？截至 2026 年 12 月没有公认的答案；2026 年 6 月有一篇预印本（Carmi–Cohen）声称给出肯定的证明，没有查到独立确认。（对多于一个分支的链环，答案是否定的：存在 Jones 多项式与平凡链环相同的非平凡链环。）
 
 ## Khovanov 同调：Jones 多项式的范畴化
 
@@ -73,11 +73,11 @@ Alexander 多项式只能给出不等式的地方，它给出等式：
 
 ## 现状与未解决的问题
 
-- Jones 多项式是否识别平凡结：未解决。
+- Jones 多项式是否识别平凡结：没有公认的答案（见上文）。
 - **切片—带状猜想**（每个光滑切片结都是带状结）：未解决。
 - **L-空间猜想**：对不可约的有理同调球面，“Heegaard Floer 同调取最小可能的秩”“基本群不可左序”“没有共定向的紧致叶状结构”三个条件等价。部分方向与许多情形已知，一般情形未解决。
-- Khovanov 同调与 Floer 型理论的关系：已有若干谱序列把两者联系起来，但 Khovanov 同调的“几何起源”仍不如 Floer 同调清楚。近年有工作用 Khovanov 型的不变量（skein lasagna 模）区分带边的怪四维流形，不借助规范理论。
-- 体积猜想（染色 Jones 多项式的渐近行为给出双曲体积）：未解决。
+- Khovanov 同调与 Floer 型理论的关系：已有若干谱序列把两者联系起来，但 Khovanov 同调的“几何起源”仍不如 Floer 同调清楚。Ren 与 Willis 用 Khovanov 型的不变量（skein lasagna 模）区分了带边的怪四维流形，不借助规范理论；2026 年 12 月，这类不变量又被用在“存在怪四维球面”的声明里，其范围与核对情况见“四维流形与规范理论”。
+- 体积猜想（染色 Jones 多项式的渐近行为给出双曲体积）：只对少数扭结得到证明，一般情形未解决。
 
 # 例题
 
@@ -131,7 +131,7 @@ $$\left(q+q^{-1}\right)\left(q^2+q^6-q^8\right)=q^3+q^7-q^9+q+q^5-q^7=q+q^3+q^5-
 
 # 易错点
 
-- **以为不变量相同就是同一个扭结。** 不变量只能证明“不同”。Alexander 多项式为 $1$ 的非平凡结存在；Jones 多项式能否识别平凡结至今未知。
+- **以为不变量相同就是同一个扭结。** 不变量只能证明“不同”。Alexander 多项式为 $1$ 的非平凡结存在；Jones 多项式能否识别平凡结，至今没有公认的答案。
 - **拆接关系中 $L_+$、$L_-$ 弄反，或把系数 $t^{-1}$、$t$ 对调。** 这样算出来的是镜像的多项式（$t$ 换成 $t^{-1}$）。不同文献的记号约定不完全一致，查表时要先核对约定。
 - **以为两个分离圆圈的 Jones 多项式是 $1$ 或 $0$。** 它是 $-\left(t^{1/2}+t^{-1/2}\right)$。等于 $0$ 的是可分离链环的 **Alexander** 多项式。
 - **把范畴化理解成“把多项式换一种写法”。** 同调群有挠、有多项式里相互抵消的项，还有配边诱导的映射；$s$ 不变量这类信息从多项式里根本读不出来。
@@ -167,7 +167,7 @@ $$\left(q+q^{-1}\right)\left(q^2+q^6-q^8\right)=q^3+q^7-q^9+q+q^5-q^7=q+q^3+q^5-
 - ( ) $t^{2}-t+1-t^{-1}+t^{-2}$
 
 ### 解析
-把 $t$ 换成 $t^{-1}$ 即得 $t^{-1}+t^{-3}-t^{-4}$。第三个选项是三叶结的 Alexander 多项式，第四个是 8 字结的 Jones 多项式（它关于 $t\leftrightarrow t^{-1}$ 对称，与 8 字结等于自己的镜像相符）。
+把 $t$ 换成 $t^{-1}$ 即得 $t^{-1}+t^{-3}-t^{-4}$。$t-1+t^{-1}$ 是三叶结的 Alexander 多项式；$t^{2}-t+1-t^{-1}+t^{-2}$ 是 8 字结的 Jones 多项式（它关于 $t\leftrightarrow t^{-1}$ 对称，与 8 字结等于自己的镜像相符）。
 
 ## [tf] 难度2
 Alexander 多项式可以区分左手三叶结与右手三叶结。
@@ -194,12 +194,12 @@ Alexander 多项式关于 $t\leftrightarrow t^{-1}$ 对称，镜像扭结的 Ale
 同调分次为 $3$ 的项带符号 $(-1)^3=-1$，所以 Euler 示性数是 $q+q^3+q^5-q^9$，$q^9$ 的系数为 $-1$。这正是 $\left(q+q^{-1}\right)\left(q^2+q^6-q^8\right)$ 展开的结果。
 
 ## [tf] 难度3
-截至 2026 年，已经证明 Khovanov 同调能识别平凡结，而 Jones 多项式能否识别平凡结仍未解决。
+由 Kronheimer–Mrowka 的定理，Khovanov 同调能识别平凡结；但单凭“Khovanov 同调的 Euler 示性数是 Jones 多项式”，不能由此推出 Jones 多项式也能识别平凡结。
 
 = 对
 
 ### 解析
-Kronheimer 与 Mrowka 证明：Khovanov 同调与平凡结相同的扭结必为平凡结，证明借助了瞬子 Floer 同调。Khovanov 同调的 Euler 示性数是 Jones 多项式，但同调严格更强，所以这个结果推不出 Jones 多项式的相应结论；后者至今没有证明也没有反例。
+Kronheimer 与 Mrowka 证明：Khovanov 同调与平凡结相同的扭结必为平凡结，证明借助了瞬子 Floer 同调。Khovanov 同调的 Euler 示性数是 Jones 多项式，但同调严格更强：两个扭结的 Euler 示性数相同，同调仍可能不同，所以这个定理推不出 Jones 多项式的相应结论。后者是另一个问题，截至 2026 年 12 月还没有经同行评议并被普遍接受的答案。
 
 ## [choice] 难度3
 说 Khovanov 同调是 Jones 多项式的“范畴化”，准确的含义是
@@ -222,7 +222,7 @@ Kronheimer 与 Mrowka 证明：Khovanov 同调与平凡结相同的扭结必为�
 - ( ) 它只能通过数伪全纯圆盘来计算，至今没有组合的算法
 
 ### 解析
-前三条分别是 Ozsváth–Szabó、Rasmussen 以及 Ghiggini、Ni 等人的定理。第四条错：例如 Kinoshita–Terasaka 结的 Alexander 多项式为 $1$，与平凡结相同，但它的亏格不为零，$\widehat{HFK}$ 必然与平凡结不同（对交错结，$\widehat{HFK}$ 确实由 Alexander 多项式和符号差决定，但这不是一般现象）。第五条错：Manolescu–Ozsváth–Sarkar 用网格图给出了组合算法。
+Euler 示性数是 Alexander 多项式（Ozsváth–Szabó、Rasmussen）、确定 Seifert 亏格（Ozsváth–Szabó）、判定纤维化（Ghiggini、Ni）都是定理。“由 Alexander 多项式完全决定”是错的：例如 Kinoshita–Terasaka 结的 Alexander 多项式为 $1$，与平凡结相同，但它的亏格不为零，$\widehat{HFK}$ 必然与平凡结不同（对交错结，$\widehat{HFK}$ 确实由 Alexander 多项式和符号差决定，但这不是一般现象）。“没有组合算法”也是错的：Manolescu–Ozsváth–Sarkar 用网格图给出了组合算法。
 
 ## [open] 难度4
 用自己的话解释：把 Jones 多项式范畴化为 Khovanov 同调，除了“信息更多”之外，“函子性”带来了什么？请结合 Rasmussen 的 $s$ 不变量与 Milnor 猜想说明。
