@@ -70,7 +70,7 @@ u-prob-common | 常见分布 | u-prob-rv, h-prob-binomdist, h-prob-normal | 二�
 u-prob-joint | 多维随机变量与独立性 | u-prob-rv, u-mv-double | 联合分布、边缘分布、条件分布、独立性
 u-prob-expect | 期望、方差与协方差 | u-prob-joint | 期望的线性性、协方差、相关系数、常用不等式
 u-prob-transform | 随机变量函数的分布 | u-prob-joint | 卷积公式、变量变换、次序统计量
-u-prob-charfn | 矩母函数与特征函数 | u-prob-expect, u-ana-fourier | 定义与性质、唯一性、连续性定理
+u-prob-charfn | 矩母函数与特征函数 | u-prob-expect, u-ana-fourier, u-prob-conv | 定义与性质、唯一性、连续性定理
 u-prob-conv | 收敛性与大数定律 | u-prob-expect, u-ana-seqlim | 依概率、几乎必然、依分布收敛；弱、强大数定律
 u-prob-clt | 中心极限定理 | u-prob-charfn, u-prob-conv | Lindeberg–Lévy、De Moivre–Laplace、正态近似
 u-prob-condexp | 条件期望 | u-prob-expect | 全期望公式、重期望、条件方差
