@@ -6,7 +6,7 @@
 @domain p-num | 数与运算 | alg | 整数的认识、四则运算与数的整除性
 p-num-count | 数数与 20 以内的数 | | 数的顺序、比较大小、数的组成、0 的意义
 p-num-place | 数位与大数的认识 | p-num-count | 个十百千万亿、十进制计数法、读写、比较、四舍五入
-p-num-addsub | 加法与减法 | p-num-count | 意义、进位与退位、竖式、加减互逆与验算
+p-num-addsub | 加法与减法 | p-num-place | 意义、进位与退位、竖式、加减互逆与验算
 p-num-mul | 乘法与乘法口诀 | p-num-addsub | 乘法是相同加数的和、九九表、倍的认识
 p-num-div | 除法与有余数的除法 | p-num-mul | 平均分与包含除、余数小于除数、乘除互逆
 p-num-multi | 多位数乘除法 | p-num-mul, p-num-div, p-num-place | 竖式乘法、除数是两位数的除法、商不变规律
@@ -30,11 +30,11 @@ p-frac-convert | 分数、小数互化与循环小数 | p-frac-decops, p-frac-pr
 p-frac-percent | 百分数及其应用 | p-frac-convert | 折扣、成数、税率、利率、增长率
 p-frac-ratio | 比与比例 | p-frac-muldiv | 比的基本性质、化简比、比例的基本性质、解比例
 p-frac-proportion | 正比例与反比例 | p-frac-ratio | 判断两种量成什么比例、图像初步
-p-frac-scale | 比例尺与按比分配 | p-frac-ratio | 图上距离与实际距离、按比例分配问题
+p-frac-scale | 比例尺与按比分配 | p-frac-ratio, p-app-measure | 图上距离与实际距离、按比例分配问题
 
 @domain p-geo | 图形与几何 | geo | 认识图形、测量图形、图形的运动与位置
 p-geo-shapes | 认识平面图形与立体图形 | p-num-count | 长方形正方形三角形圆、长方体正方体圆柱球的辨认
-p-geo-lines | 线段、射线、直线与角 | p-geo-shapes | 角的度量、锐角直角钝角平角周角
+p-geo-lines | 线段、射线、直线与角 | p-geo-shapes, p-num-addsub | 角的度量、锐角直角钝角平角周角
 p-geo-parallel | 垂直与平行 | p-geo-lines | 点到直线的距离、画垂线与平行线
 p-geo-triangle | 三角形的认识 | p-geo-lines | 按角按边分类、内角和 180°、三边关系、高
 p-geo-quad | 四边形的认识 | p-geo-parallel | 长方形、正方形、平行四边形、梯形的特征
@@ -43,13 +43,13 @@ p-geo-area | 多边形的面积 | p-geo-perimeter, p-geo-triangle, p-num-mul | �
 p-geo-circle | 圆的周长与面积 | p-geo-area, p-frac-decops | 圆心半径直径、π、扇形与圆环
 p-geo-solid | 长方体与正方体 | p-geo-area | 展开图、表面积、体积与容积
 p-geo-cylinder | 圆柱与圆锥 | p-geo-solid, p-geo-circle | 侧面展开、表面积、体积、等底等高的关系
-p-geo-transform | 轴对称、平移与旋转 | p-geo-shapes | 对称轴、方格纸上的平移与旋转
+p-geo-transform | 轴对称、平移与旋转 | p-geo-lines | 对称轴、方格纸上的平移与旋转
 p-geo-position | 位置与方向 | p-geo-lines | 数对表示位置、八个方向、路线图
 
 @domain p-app | 量、统计与应用问题 | app | 计量单位、数据初步和经典应用题模型
-p-app-measure | 常见的量与单位换算 | p-num-mul | 长度、质量、面积、体积、人民币单位及进率
-p-app-time | 时间：钟表与年月日 | p-num-addsub | 时分秒、24 时计时法、平年闰年、经过时间
-p-app-stats | 统计表与统计图 | p-num-addsub | 条形图、折线图、扇形图的读与画
+p-app-measure | 常见的量与单位换算 | p-num-div | 长度、质量、面积、体积、人民币单位及进率
+p-app-time | 时间：钟表与年月日 | p-num-div | 时分秒、24 时计时法、平年闰年、经过时间
+p-app-stats | 统计表与统计图 | p-num-addsub, p-frac-concept | 条形图、折线图、扇形图的读与画
 p-app-average | 平均数 | p-num-div, p-app-stats | 移多补少、总数÷份数、平均数的意义
 p-app-chance | 可能性 | p-frac-concept | 一定、可能、不可能；可能性的大小
 p-app-letters | 用字母表示数 | p-num-laws | 含字母的式子、代入求值、用字母表示公式

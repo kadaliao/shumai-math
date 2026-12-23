@@ -1,6 +1,6 @@
 // 知识点面板：讲解、例题、训练（题库）、路径。
 import { h, rich } from './widgets.js';
-import { checkFill } from '../core/answer.js';
+import { checkFill, fillHint } from '../core/answer.js';
 import { STATUS_TEXT } from '../core/theme.js';
 
 const TYPE_NAME = { choice: '单选题', multi: '多选题', tf: '判断题', fill: '填空题', open: '解答题' };
@@ -239,6 +239,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
             'div',
             { class: `verdict ${sess.correct ? 'ok' : 'bad'}` },
             sess.correct ? '答对了' : '没答对',
+            !sess.correct && q.type === 'fill' && fillHint(sess.picked, q.answer) ? h('span', {}, fillHint(sess.picked, q.answer)) : null,
             !sess.correct && q.type === 'fill' ? h('span', {}, `正确答案：${q.answer[0]}`) : null,
             !sess.correct && q.type === 'tf' ? h('span', {}, `这个命题是${q.answer ? '对' : '错'}的`) : null,
           ),

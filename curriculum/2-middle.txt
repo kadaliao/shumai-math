@@ -42,15 +42,15 @@ m-geo-congruent | 全等三角形 | m-geo-triangle | SSS、SAS、ASA、AAS、HL�
 m-geo-proof | 命题、定理与证明 | m-geo-congruent | 命题与逆命题、证明的书写、反证法初步
 m-geo-symmetry | 轴对称与等腰三角形 | m-geo-congruent, p-geo-transform | 垂直平分线、等腰三角形三线合一、等边三角形、最短路径
 m-geo-pythagoras | 勾股定理 | m-geo-triangle, m-num-real | 定理及逆定理、勾股数、最短路径应用
-m-geo-parallelogram | 平行四边形 | m-geo-congruent, p-geo-quad | 性质与判定
-m-geo-special | 矩形、菱形与正方形 | m-geo-parallelogram | 特殊平行四边形的性质与判定、直角三角形斜边中线
+m-geo-parallelogram | 平行四边形 | m-geo-symmetry, p-geo-quad | 性质与判定
+m-geo-special | 矩形、菱形与正方形 | m-geo-parallelogram, m-geo-pythagoras | 特殊平行四边形的性质与判定、直角三角形斜边中线
 m-geo-midline | 中位线与梯形 | m-geo-parallelogram | 三角形中位线定理、等腰梯形
 m-geo-rotation | 平移、旋转与中心对称 | m-geo-symmetry, m-fn-coord | 旋转的性质、中心对称图形、坐标变换
 m-geo-similar | 相似三角形 | m-geo-congruent, p-frac-ratio | 平行线分线段成比例、相似的判定与性质
 m-geo-similarapp | 相似的应用与位似 | m-geo-similar | 测高测距、位似变换、面积比
 m-geo-trig | 锐角三角函数 | m-geo-similar, m-geo-pythagoras | 正弦、余弦、正切，30°45°60° 的值
 m-geo-solvetri | 解直角三角形 | m-geo-trig | 仰角俯角、坡度、方位角应用
-m-geo-circle | 圆的基本性质 | m-geo-symmetry | 垂径定理、圆心角、圆周角定理、圆内接四边形
+m-geo-circle | 圆的基本性质 | m-geo-symmetry, m-geo-pythagoras | 垂径定理、圆心角、圆周角定理、圆内接四边形
 m-geo-tangent | 直线与圆的位置关系 | m-geo-circle, m-geo-pythagoras | 切线的判定与性质、切线长定理、内切圆
 m-geo-arc | 弧长、扇形面积与圆锥 | m-geo-circle, p-geo-circle | 弧长公式、扇形面积、圆锥侧面展开、正多边形与圆
 m-geo-construct | 尺规作图 | m-geo-congruent | 五种基本作图及其依据

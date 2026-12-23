@@ -32,7 +32,7 @@ g-dm-forms | 流形上的微分形式与 Stokes 定理 | g-dm-bundles, u-dg-form
 g-dm-derham | de Rham 上同调 | g-dm-forms, g-hom-complexes | Poincaré 引理、Mayer–Vietoris、de Rham 定理
 g-dm-riemann | 黎曼度量与 Levi-Civita 联络 | g-dm-bundles, u-dg-egregium | 度量、协变导数、平行移动
 g-dm-curvature | 曲率张量 | g-dm-riemann | Riemann 曲率、截面曲率、Ricci 曲率与数量曲率、Bianchi 恒等式
-g-dm-geodesics | 测地线、指数映射与完备性 | g-dm-riemann, u-dg-geodesic | Gauss 引理、Hopf–Rinow 定理、Jacobi 场
+g-dm-geodesics | 测地线、指数映射与完备性 | g-dm-curvature, u-dg-geodesic | Gauss 引理、Hopf–Rinow 定理、Jacobi 场
 g-dm-comparison | 曲率与拓扑：比较定理 | g-dm-geodesics, g-dm-curvature | Bonnet–Myers、Cartan–Hadamard、体积比较
 g-dm-hodge | Hodge 理论 | g-dm-derham, g-dm-riemann, g-pde-elliptic | Hodge 星算子、Laplace 算子、调和形式、Hodge 分解
 g-dm-connections | 主丛、联络与 Chern–Weil 理论 | g-dm-curvature, g-lie-groups | 联络与曲率形式、示性类的曲率表示
@@ -140,11 +140,11 @@ g-fa-quantum | 量子力学的数学基础 | g-fa-unbounded | 态与可观测量
 @domain g-comb | 高等组合 | disc | 极值、随机与代数方法
 g-comb-extremal | 极值图论 | u-disc-coloring, u-disc-probmethod | Turán 定理、Erdős–Stone、Szemerédi 正则性引理
 g-comb-ramsey | Ramsey 理论 | u-disc-pigeon, u-disc-probmethod | Ramsey 数的上下界、van der Waerden、Hales–Jewett
-g-comb-probmethod | 概率方法进阶 | u-disc-probmethod, g-prob-concentration | 二阶矩方法、Lovász 局部引理、熵方法
+g-comb-probmethod | 概率方法进阶 | u-disc-probmethod, g-prob-concentration, g-comb-info | 二阶矩方法、Lovász 局部引理、熵方法
 g-comb-randomgraph | 随机图 | g-comb-probmethod | G(n,p) 模型、阈值函数、巨连通分支的相变
 g-comb-algebraic | 代数组合与谱图论 | u-disc-graph, u-la-spectral | 邻接矩阵与 Laplace 矩阵的谱、Cheeger 不等式、扩展图
 g-comb-additive | 加性组合基础 | g-comb-extremal, g-pde-fourier | 和集估计、Freiman 定理、Roth 定理的 Fourier 证明
-g-comb-matroid | 拟阵与多面体组合 | u-disc-matching, u-opt-lp | 拟阵公理、贪心算法、全幺模性
+g-comb-matroid | 拟阵与多面体组合 | u-disc-matching, u-opt-duality | 拟阵公理、贪心算法、全幺模性
 g-comb-info | 信息论 | u-prob-expect, u-opt-convexset | 熵、互信息、信源编码与信道编码定理
 g-comb-coding | 编码理论 | u-alg-finite, g-comb-info | 线性码、Hamming 码、Reed–Solomon 码、界
 
