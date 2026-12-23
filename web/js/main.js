@@ -16,6 +16,7 @@ async function start() {
 
   let selected = null;
   let branchFocus = null;
+  let domainOpen = null;
 
   const scene = createScene({
     canvas: document.getElementById('stage'),
@@ -24,6 +25,7 @@ async function start() {
     store,
     reducedMotion,
     onPick: (n) => (n ? select(n) : deselect()),
+    onPickDomain: (d) => openDomain(d),
   });
 
   const panel = createPanel({
@@ -31,7 +33,7 @@ async function start() {
     graph,
     store,
     loadContent: loadNodeContent,
-    actions: { navigate: (n) => select(n), close: () => deselect() },
+    actions: { navigate: (n) => select(n), close: () => deselect(), domain: (d) => openDomain(d) },
   });
 
   const hud = createHud({
@@ -78,6 +80,7 @@ async function start() {
       hud.setBranch(null);
     }
     selected = n;
+    domainOpen = null;
     scene.select(n);
     focusOn(n);
     panel.open(n, { tab });
@@ -86,9 +89,26 @@ async function start() {
     if (location.hash !== `#/${n.id}`) history.replaceState(null, '', `#/${n.id}`);
   }
 
-  function deselect() {
-    if (!selected && !branchFocus) return;
+  function openDomain(d) {
+    hud.closePop();
+    hud.hideCaption();
+    branchFocus = null;
+    hud.setBranch(null);
     selected = null;
+    domainOpen = d;
+    scene.select(null);
+    const set = new Set(d.nodes);
+    scene.focus(set, graph.edges.filter((e) => set.has(e.from) && set.has(e.to)));
+    panel.openDomain(d);
+    scene.setInset(window.innerWidth > 900 ? panel.width : 0);
+    scene.flyToDomain(d);
+    if (location.hash !== `#/${d.id}`) history.replaceState(null, '', `#/${d.id}`);
+  }
+
+  function deselect() {
+    if (!selected && !branchFocus && !domainOpen) return;
+    selected = null;
+    domainOpen = null;
     branchFocus = null;
     hud.setBranch(null);
     scene.select(null);
@@ -121,22 +141,30 @@ async function start() {
   });
 
   window.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && selected && !/input|textarea/i.test(document.activeElement.tagName)) deselect();
+    if (ev.key === 'Escape' && (selected || domainOpen) && !/input|textarea/i.test(document.activeElement.tagName)) deselect();
   });
-  window.addEventListener('resize', () => scene.setInset(selected && window.innerWidth > 900 ? panel.width : 0));
+  window.addEventListener('resize', () => scene.setInset((selected || domainOpen) && window.innerWidth > 900 ? panel.width : 0));
   window.addEventListener('hashchange', () => {
-    const n = graph.byId.get(location.hash.replace(/^#\//, ''));
+    const key = location.hash.replace(/^#\//, '');
+    const n = graph.byId.get(key);
+    const d = graph.domainById.get(key);
     if (n && n !== selected) select(n);
+    else if (d && d !== domainOpen) openDomain(d);
   });
 
   boot.classList.add('out');
   setTimeout(() => boot.remove(), 900);
 
-  const deep = graph.byId.get(location.hash.replace(/^#\//, ''));
+  const deepKey = location.hash.replace(/^#\//, '');
+  const deep = graph.byId.get(deepKey);
+  const deepDomain = graph.domainById.get(deepKey);
   const seen = localStorage.getItem('shumai.seenIntro');
   if (deep) {
     scene.setGrowth(1.2);
     select(deep);
+  } else if (deepDomain) {
+    scene.setGrowth(1.2);
+    openDomain(deepDomain);
   } else {
     scene.playGrowth(seen ? 4 : 11);
     try {

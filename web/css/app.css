@@ -62,6 +62,8 @@ button { cursor: pointer; }
   background: rgba(6, 8, 20, 0.82); border: 1px solid var(--line-strong); border-radius: 3px; text-shadow: none;
 }
 .node-label.is-domain { font: 600 14px/1 var(--serif); letter-spacing: 0.08em; opacity: 0.9; }
+.node-label.is-domain { pointer-events: auto; cursor: pointer; padding: 3px 2px; }
+.node-label.is-domain:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .node-label.b-alg { color: var(--alg); } .node-label.b-geo { color: var(--geo); } .node-label.b-ana { color: var(--ana); }
 .node-label.b-nt { color: var(--nt); } .node-label.b-prob { color: var(--prob); } .node-label.b-disc { color: var(--disc); }
 .node-label.b-app { color: var(--app); }
@@ -196,6 +198,8 @@ button { cursor: pointer; }
 .panel-close { position: absolute; right: 14px; top: 12px; width: 32px; height: 32px; border: 0; background: none; color: var(--ink-2); font-size: 22px; line-height: 1; border-radius: 3px; }
 .panel-close:hover { background: var(--raise); color: #fff; }
 .crumb { margin: 0 40px 6px 0; font-size: 12px; color: var(--c); }
+.crumb button { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; }
+.crumb button:hover { text-decoration-color: currentColor; }
 .panel h1 { margin: 0 40px 8px 0; font: 700 28px/1.25 var(--serif); letter-spacing: 0.02em; }
 .summary { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; }
 .meter { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -332,6 +336,22 @@ button { cursor: pointer; }
 .path-list button:hover { background: var(--raise); }
 .path-list .where { font-size: 12px; color: var(--ink-3); }
 .path-list .is-target { color: #fff; font-weight: 600; }
+
+/* 专题总览 */
+.syllabus { list-style: none; margin: 0; padding: 0; }
+.syllabus button {
+  width: 100%; display: grid; grid-template-columns: 14px 1fr; gap: 4px 12px; text-align: left;
+  background: none; border: 0; border-top: 1px solid var(--line); padding: 12px 4px;
+}
+.syllabus li:first-child button { border-top: 0; }
+.syllabus button:hover { background: var(--raise); }
+.syllabus .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--c); margin-top: 7px; }
+.syllabus .is-mastered .dot { background: var(--c); box-shadow: 0 0 8px var(--c); }
+.syllabus .is-learning .dot { background: linear-gradient(to top, var(--c) 50%, transparent 50%); }
+.syllabus .is-dormant .dot { opacity: 0.4; }
+.syllabus .t { font-size: 15px; color: var(--ink); }
+.syllabus .s { grid-column: 2; font-size: 13px; color: var(--ink-3); line-height: 1.55; }
+.syllabus .s .katex { font-size: 1em; }
 
 /* —— 提示 —— */
 .toasts { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }

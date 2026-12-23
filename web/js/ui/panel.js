@@ -23,6 +23,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   let tabsEl = null;
   let bodyEl = null;
   let loadToken = 0;
+  let domain = null;
 
   const chip = (n) =>
     h('button', { type: 'button', class: `chip is-${store.status(n.id)}`, style: `--c: var(--${n.branch})`, title: STATUS_TEXT[store.status(n.id)], onclick: () => actions.navigate(n) }, n.title);
@@ -37,7 +38,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
       'div',
       { class: 'panel-head' },
       h('button', { type: 'button', class: 'panel-close', 'aria-label': '关闭', onclick: () => actions.close() }, '×'),
-      h('p', { class: 'crumb' }, `${node.stage.name} / ${node.domain.name}`),
+      h('p', { class: 'crumb' }, `${node.stage.name} / `, h('button', { type: 'button', title: '查看这个专题的全部知识点', onclick: () => actions.domain(node.domain) }, node.domain.name)),
       h('h1', {}, node.title),
       node.summary ? rich(node.summary, { cls: 'summary' }) : h('p', { class: 'summary' }, node.hint),
       h(
@@ -380,6 +381,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   }
 
   async function open(n, { tab: wanted } = {}) {
+    domain = null;
     node = n;
     content = null;
     quiz = null;
@@ -410,14 +412,81 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
     renderBody();
   }
 
+  // ———— 专题总览：这个专题的全部知识点，按学习顺序 ————
+  function renderDomain() {
+    const d = domain;
+    const stage = graph.stageById.get(d.stage);
+    const nodes = [...d.nodes].sort((a, b) => a.depth - b.depth || a.i - b.i);
+    const done = nodes.filter((n) => store.isMastered(n.id)).length;
+    const start = nodes.find((n) => store.status(n.id) === 'learning') || nodes.find((n) => store.status(n.id) === 'ready') || nodes.find((n) => !store.isMastered(n.id));
+    const keep = bodyEl?.scrollTop || 0;
+    root.replaceChildren(
+      h(
+        'div',
+        { class: 'panel-head' },
+        h('button', { type: 'button', class: 'panel-close', 'aria-label': '关闭', onclick: () => actions.close() }, '×'),
+        h('p', { class: 'crumb' }, `${stage.name}专题`),
+        h('h1', {}, d.name),
+        h('p', { class: 'summary' }, d.desc),
+        h(
+          'div',
+          { class: 'meter' },
+          h('div', { class: 'meter-bar', role: 'progressbar', 'aria-valuenow': done, 'aria-valuemin': 0, 'aria-valuemax': nodes.length }, h('i', { style: `width:${(done / nodes.length) * 100}%` })),
+          h('span', { class: 'meter-text' }, `已点亮 ${done} / ${nodes.length}`),
+          start ? h('button', { type: 'button', class: 'btn-quiet', onclick: () => actions.navigate(start) }, done ? '接着学' : '从头开始') : null,
+        ),
+      ),
+      (bodyEl = h(
+        'div',
+        { class: 'panel-body' },
+        h(
+          'ol',
+          { class: 'syllabus' },
+          nodes.map((n) =>
+            h(
+              'li',
+              {},
+              h(
+                'button',
+                { type: 'button', class: `is-${store.status(n.id)}`, title: STATUS_TEXT[store.status(n.id)], onclick: () => actions.navigate(n) },
+                h('span', { class: 'dot' }),
+                h('span', { class: 't' }, n.title),
+                n.summary ? rich(n.summary, { inline: true, cls: 's' }) : h('span', { class: 's' }, n.hint),
+              ),
+            ),
+          ),
+        ),
+      )),
+    );
+    headEl = tabsEl = null;
+    bodyEl.scrollTop = keep;
+  }
+
+  function openDomain(d) {
+    node = null;
+    content = null;
+    quiz = null;
+    domain = d;
+    loadToken++;
+    root.hidden = false;
+    root.style.setProperty('--c', `var(--${d.branch})`);
+    bodyEl = null;
+    root.style.animation = 'none';
+    void root.offsetWidth;
+    root.style.animation = '';
+    renderDomain();
+  }
+
   function close() {
     node = null;
+    domain = null;
     root.hidden = true;
     root.replaceChildren();
     headEl = tabsEl = bodyEl = null;
   }
 
   store.on(() => {
+    if (domain) return renderDomain();
     if (!node) return;
     renderHead();
     renderTabs();
@@ -426,6 +495,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
 
   return {
     open,
+    openDomain,
     close,
     get node() {
       return node;

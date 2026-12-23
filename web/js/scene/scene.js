@@ -153,9 +153,10 @@ const SIGNAL_VERT = /* glsl */ `
     float e = t * t * (3.0 - 2.0 * t);
     vec3 p = bezier(mix(aA0, aA1, uMorph), mix(aB0, aB1, uMorph), aRand, e);
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_PointSize = aTime.z * uScale / max(-mv.z, 1.0) * (0.7 + 0.6 * sin(t * 3.14159));
+    float ps = aTime.z * uScale / max(-mv.z, 1.0) * (0.7 + 0.6 * sin(t * 3.14159));
+    gl_PointSize = min(ps, 60.0);
     gl_Position = projectionMatrix * mv;
-    vColor = aColor; vLife = sin(t * 3.14159);
+    vColor = aColor; vLife = sin(t * 3.14159) * clamp(24.0 / max(ps, 1.0), 0.3, 1.0);
   }
 `;
 
@@ -171,7 +172,7 @@ const SIGNAL_FRAG = /* glsl */ `
 
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, reducedMotion = false }) {
+export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDomain, onHover, reducedMotion = false }) {
   const N = graph.nodes.length;
   const layouts = computeLayouts(graph);
   const linear = Object.fromEntries(Object.entries(BRANCH_COLORS).map(([k, v]) => [k, new THREE.Color(v)]));
@@ -522,6 +523,15 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
     const d = camera.position.distanceTo(controls.target);
     flyTo(nodePos(n), Math.min(Math.max(d * 0.55, 34), 62));
   };
+  function flyToDomain(d) {
+    updatePositions();
+    const c = new THREE.Vector3();
+    for (const n of d.nodes) c.add(nodePos(n));
+    c.multiplyScalar(1 / d.nodes.length);
+    let r = 0;
+    for (const n of d.nodes) r = Math.max(r, nodePos(n).distanceTo(c));
+    flyTo(c, Math.max(46, r * 3.4));
+  }
   function flyToStage(stage) {
     if (uniforms.uMorph.value > 0.5) return resetView();
     const b = layouts.bands[stage.id];
@@ -570,13 +580,28 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
   function playGrowth(duration = 9, from = 0) {
     cancelGrowth?.();
     if (reducedMotion) return setGrowth(1.2);
+    // 完整生长时镜头从树根贴近处起步，随着生长前沿边上升边拉远、缓缓环绕
+    let cine = from === 0 && duration >= 6 && !selected;
+    const stopCine = () => (cine = false);
+    controls.addEventListener('start', stopCine);
+    cancelFly?.();
+    const cineDir = new THREE.Vector3();
+    const up = new THREE.Vector3(0, 1, 0);
     cancelGrowth = tween(
       duration,
       (t) => {
         uniforms.uGrowth.value = from + (1.06 - from) * t;
+        if (cine && !selected) {
+          const e = easeInOut(Math.min(1, t * 1.04));
+          controls.target.set(0, 9 + (HOME.target.y - 9) * e, 0);
+          cineDir.copy(HOME_DIR).multiplyScalar(homeScale * (0.3 + 0.7 * e)).applyAxisAngle(up, (1 - e) * -1.15);
+          cineDir.y *= 0.55 + 0.45 * e;
+          camera.position.copy(controls.target).add(cineDir);
+        }
         for (const fn of growthListeners) fn(uniforms.uGrowth.value, true);
       },
       () => {
+        controls.removeEventListener('start', stopCine);
         uniforms.uGrowth.value = 1.2;
         for (const fn of growthListeners) fn(1.2, false);
       },
@@ -653,7 +678,7 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
         c.multiplyScalar(1 / d.nodes.length);
         const p = project(c);
         if (!p.ok) continue;
-        cands.push({ x: p.x, y: p.y, text: d.name, pri: 20 - c.distanceTo(camera.position) * 0.02, cls: `is-domain b-${d.branch}`, key: d.id });
+        cands.push({ x: p.x, y: p.y, text: d.name, pri: 20 - c.distanceTo(camera.position) * 0.02, cls: `is-domain b-${d.branch}`, key: d.id, domain: d.id });
       }
     }
     cands.sort((a, b) => b.pri - a.pri);
@@ -671,6 +696,7 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
       if (L.text !== c.text) L.el.textContent = L.text = c.text;
       const cls = 'node-label ' + c.cls;
       if (L.cls !== cls) L.el.className = L.cls = cls;
+      if ((L.domain || '') !== (c.domain || '')) L.el.dataset.domain = L.domain = c.domain || '';
       L.el.style.transform = `translate(${c.x.toFixed(1)}px, ${(c.y - 16).toFixed(1)}px) translate(-50%, -100%)`;
       L.el.style.display = '';
       if (used > 90) break;
@@ -735,6 +761,11 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
     }
   });
   canvas.addEventListener('wheel', () => (lastInteraction = performance.now()), { passive: true });
+
+  labelRoot.addEventListener('click', (ev) => {
+    const id = ev.target.dataset?.domain;
+    if (id) onPickDomain?.(graph.domainById.get(id));
+  });
 
   // ———— 尺寸与主循环 ————
   function resize() {
@@ -826,6 +857,7 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onHover, 
     formSynapse,
     flyToNode,
     flyToStage,
+    flyToDomain,
     resetView,
     setInset,
     setMode,
