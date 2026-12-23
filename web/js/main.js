@@ -86,6 +86,8 @@ async function start() {
     panel.open(n, { tab });
     scene.setInset(window.innerWidth > 900 ? panel.width : 0);
     if (fly) scene.flyToNode(n);
+    // 点已点亮的神经元会让它放电，信号沿训练出来的突触向后传
+    if (store.isMastered(n.id)) scene.fire(n, { power: 0.6 });
     if (location.hash !== `#/${n.id}`) history.replaceState(null, '', `#/${n.id}`);
   }
 
@@ -172,6 +174,15 @@ async function start() {
     } catch {
       /* 无痕模式下忽略 */
     }
+  }
+
+  // 静息态活动：已点亮的神经元偶尔自发放电，信号沿突触扩散
+  if (!reducedMotion) {
+    setInterval(() => {
+      if (document.hidden || scene.growth < 1) return;
+      const lit = graph.nodes.filter((n) => store.isMastered(n.id) && n.outEdges.some((e) => store.edgeActive(e)));
+      if (lit.length) scene.fire(lit[Math.floor(Math.random() * lit.length)], { power: 0.2 });
+    }, 2600);
   }
 
   // 调试与自动化测试入口
