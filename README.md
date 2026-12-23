@@ -64,7 +64,7 @@
 
 ## 在本地运行
 
-需要 Node.js 20 或更新的版本。
+需要 Node.js（在 26 版上测试过）。
 
 ```bash
 npm install
