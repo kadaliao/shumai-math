@@ -27,7 +27,7 @@ $$P(S_n\ge na)\le e^{-n\theta a}E\,e^{\theta S_n}=\exp\big(-n(\theta a-\Lambda(\
 
 $$\Lambda^*(x)=\sup_{\theta\in\R}\big(\theta x-\Lambda(\theta)\big).$$
 
-当 $a\ge m$ 时上确界在 $\theta\ge0$ 处达到，于是对**每个** $n$ 都有 $P(S_n\ge na)\le e^{-n\Lambda^*(a)}$。这是非渐近的上界。
+当 $a\ge m$ 时，上确界只需对 $\theta\ge0$ 取（$\theta<0$ 时由 Jensen 不等式 $\theta a-\Lambda(\theta)\le\theta(a-m)\le0$），于是对**每个** $n$ 都有 $P(S_n\ge na)\le e^{-n\Lambda^*(a)}$。这是非渐近的上界。
 
 ## Cramér 定理
 
@@ -41,7 +41,7 @@ $$\lim_{n\to\infty}\frac1n\ln P\left(\frac{S_n}{n}\ge a\right)=-\Lambda^*(a),$$
 
 $$\mu_\theta(\dd x)=e^{\theta x-\Lambda(\theta)}\mu(\dd x),$$
 
-它的均值是 $\Lambda'(\theta)$，方差是 $\Lambda''(\theta)$。取 $\theta$ 使 $\Lambda'(\theta)=a$：在 $\mu_\theta$ 下，$\{S_n/n\approx a\}$ 是典型事件。用似然比换回原测度：对 $\delta>0$，
+它的均值是 $\Lambda'(\theta)$，方差是 $\Lambda''(\theta)$。取 $\theta>0$ 使 $\Lambda'(\theta)=a$（设这样的 $\theta$ 存在；不存在时要先截断 $X_i$ 再取极限）：在 $\mu_\theta$ 下，$\{S_n/n\approx a\}$ 是典型事件。用似然比换回原测度：对 $\delta>0$，
 
 $$P\left(\frac{S_n}{n}\in[a,a+\delta)\right)=E_\theta\left[e^{-\theta S_n+n\Lambda(\theta)}\mathbf 1_{\{S_n/n\in[a,a+\delta)\}}\right]\ge e^{-n(\theta(a+\delta)-\Lambda(\theta))}P_\theta\left(\frac{S_n}{n}\in[a,a+\delta)\right).$$
 
@@ -51,7 +51,7 @@ $$P\left(\frac{S_n}{n}\in[a,a+\delta)\right)=E_\theta\left[e^{-\theta S_n+n\Lamb
 
 ## $\Lambda$ 与 $\Lambda^*$ 的性质
 
-- $\Lambda$ 是凸函数（Hölder 不等式），$\Lambda(0)=0$，在有限处光滑，$\Lambda'(0)=m$，$\Lambda''(0)=\sigma^2$。
+- $\Lambda$ 是凸函数（Hölder 不等式），$\Lambda(0)=0$，在有限区间的内部光滑，$\Lambda'(0)=m$，$\Lambda''(0)=\sigma^2$。
 - $\Lambda^*$ 是凸、下半连续、非负的函数；$\Lambda^*(m)=0$（$\theta=0$ 给出 $\Lambda^*\ge0$，Jensen 不等式 $\Lambda(\theta)\ge\theta m$ 给出 $\Lambda^*(m)\le0$）；在有限矩母函数的假设下 $m$ 是唯一零点。
 - 若 $\Lambda'(\theta_x)=x$ 有解，则 $\Lambda^*(x)=\theta_xx-\Lambda(\theta_x)$，$(\Lambda^*)'(x)=\theta_x$，$(\Lambda^*)''(x)=1/\Lambda''(\theta_x)$。
 - 在均值附近 $\Lambda^*(x)\approx\dfrac{(x-m)^2}{2\sigma^2}$，与中心极限定理的尺度衔接；远离均值时二者不同。
@@ -84,7 +84,7 @@ $$\limsup_{n\to\infty}\frac1n\ln\mu_n(F)\le-\inf_{x\in F}I(x)\quad(F\text{ 闭})
 两个常用工具：
 
 - **压缩原理**：若 $f:S\to S'$ 连续，$(\mu_n)$ 满足以好的速率函数 $I$ 的 LDP，则 $(\mu_n\circ f^{-1})$ 满足 LDP，速率函数为 $I'(y)=\inf\{I(x):f(x)=y\}$。
-- **Varadhan 引理**：对有界连续的 $F$，$\lim\frac1n\ln\int e^{nF}\,\dd\mu_n=\sup_x\big(F(x)-I(x)\big)$。这是 Laplace 渐近方法的无穷维版本。
+- **Varadhan 引理**：若 $I$ 是好的速率函数，则对有界连续的 $F$，$\lim\frac1n\ln\int e^{nF}\,\dd\mu_n=\sup_x\big(F(x)-I(x)\big)$。这是 Laplace 渐近方法的无穷维版本。
 
 ## Sanov 定理
 
@@ -96,11 +96,11 @@ $$H(\nu\mid\mu)=\int\ln\frac{\dd\nu}{\dd\mu}\,\dd\nu\quad(\nu\ll\mu),\qquad\text
 
 有限字母表上的证明思路（型方法）：$L_n$ 的可能取值（“型”）至多 $(n+1)^{|S|}$ 个，是多项式多；对每个型 $\nu$，多项分布公式加 Stirling 公式给出 $P(L_n=\nu)=e^{-nH(\nu\mid\mu)+O(\ln n)}$。多项式多个指数项之和由最大的一项主导。
 
-$H(\nu\mid\mu)\ge0$，等号当且仅当 $\nu=\mu$。由压缩原理，对均值映射 $\nu\mapsto\int x\,\dd\nu$ 可从 Sanov 定理重新得到 Cramér 定理：
+$H(\nu\mid\mu)\ge0$，等号当且仅当 $\nu=\mu$。把压缩原理用于均值映射 $\nu\mapsto\int x\,\dd\nu$（$\mu$ 的支撑有界时它在弱拓扑下连续；一般情形还需要截断论证），可从 Sanov 定理重新得到 Cramér 定理：
 
 $$\Lambda^*(x)=\inf\left\{H(\nu\mid\mu):\int y\,\nu(\dd y)=x\right\},$$
 
-下确界在倾斜分布 $\mu_{\theta_x}$ 处达到。这也解释了“条件于罕见事件 $\{S_n/n\approx x\}$，单个 $X_i$ 的分布近似为 $\mu_{\theta_x}$”（Gibbs 条件原理）。
+当 $\Lambda'(\theta_x)=x$ 有解时，下确界在倾斜分布 $\mu_{\theta_x}$ 处达到。这也解释了“条件于罕见事件 $\{S_n/n\approx x\}$，单个 $X_i$ 的分布近似为 $\mu_{\theta_x}$”（Gibbs 条件原理）。
 
 # 例题
 

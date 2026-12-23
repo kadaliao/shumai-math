@@ -86,7 +86,7 @@ $$M^f_t=f(X_t)-f(X_0)-\int_0^t\mathcal Lf(X_s)\,\dd s$$
 
 证明：由 Markov 性，$E[M^f_t-M^f_s\mid\mathcal F_s]=P_{t-s}f(X_s)-f(X_s)-\int_0^{t-s}P_r\mathcal Lf(X_s)\,\dd r=0$，最后一步用了 $\frac{\dd}{\dd r}P_rf=P_r\mathcal Lf$。
 
-应用：设 $\tau$ 是离开区域 $D$ 的时刻。
+应用：设 $\tau$ 是离开有界区域 $D$ 的时刻，$E_x\tau<\infty$，且下面的 $u$ 足够光滑、使 Dynkin 公式可以用到 $\tau$ 为止。
 
 - 若 $\mathcal Lu=0$（$D$ 内），$u=g$（$\partial D$ 上），则 $u(x)=E_xg(X_\tau)$：调和函数是击中分布的平均。
 - 若 $\mathcal Lu=-1$（$D$ 内），$u=0$（$\partial D$ 上），则 $u(x)=E_x\tau$。
@@ -144,7 +144,7 @@ $$\frac{P_tf(x)-f(x)}{t}-\frac12f''(x)=\frac12E\Big[Z^2\big(f''(\xi)-f''(x)\big)
 
 设 $\omega(\delta)=\sup_{|u-v|\le\delta}|f''(u)-f''(v)|$ 是 $f''$ 的连续模，$|\xi-x|\le\sqrt t|Z|$，所以右边的绝对值不超过 $\frac12E\big[Z^2\omega(\sqrt t|Z|)\big]$，与 $x$ 无关。$\omega$ 有界且 $\omega(\delta)\to0$（$\delta\to0$），由控制收敛定理它趋于 $0$。
 
-所以这类 $f$ 属于生成元的定义域且 $\mathcal Lf=\frac12f''$。检验：$f(x)=x^2$ 时（虽然无界）$P_tf(x)=x^2+t$，$\frac{\dd}{\dd t}\big|_{t=0}=1=\frac12f''$。向后方程 $\partial_tu=\frac12\partial_{xx}u$ 就是热方程，$p_t(x,y)=\frac{1}{\sqrt{2\pi t}}e^{-(y-x)^2/(2t)}$ 是它的基本解。
+所以这类 $f$ 若还属于 $C_0(\R)$，就在生成元的定义域中，且 $\mathcal Lf=\frac12f''$。检验：$f(x)=x^2$ 时（虽然无界）$P_tf(x)=x^2+t$，$\frac{\dd}{\dd t}\big|_{t=0}=1=\frac12f''$。向后方程 $\partial_tu=\frac12\partial_{xx}u$ 就是热方程，$p_t(x,y)=\frac{1}{\sqrt{2\pi t}}e^{-(y-x)^2/(2t)}$ 是它的基本解。
 
 ## 例 3：用生成元求平均离出时间
 
@@ -227,7 +227,7 @@ $u(x)=E_x\tau$ 满足 $\frac12u''=-1$，$u(0)=u(3)=0$，解为 $u(x)=x(3-x)$，�
 - ( ) $P_t(fg)=(P_tf)(P_tg)$
 
 ### 解析
-半群性质来自 Chapman–Kolmogorov 方程；保正性和压缩性来自 $P_tf(x)$ 是 $f$ 关于概率测度 $p_t(x,\cdot)$ 的积分。乘积性质不成立：$P_t(fg)(x)=E_x[f(X_t)g(X_t)]$，一般不等于 $E_xf(X_t)\cdot E_xg(X_t)$。例如布朗运动取 $f=g=x$：$P_t(x^2)=x^2+t\ne x^2$。$P_t$ 保持乘积当且仅当运动是确定性的。
+半群性质来自 Chapman–Kolmogorov 方程；保正性和压缩性来自 $P_tf(x)$ 是 $f$ 关于概率测度 $p_t(x,\cdot)$ 的积分。乘积性质不成立：$P_t(fg)(x)=E_x[f(X_t)g(X_t)]$，一般不等于 $E_xf(X_t)\cdot E_xg(X_t)$。例如布朗运动取 $f=g=\mathbf 1_{(0,\infty)}$，$t>0$：$P_t(fg)(0)=P(B_t>0)=\frac12$，而 $P_tf(0)\cdot P_tg(0)=\frac14$。$P_t$ 保持乘积当且仅当运动是确定性的。
 
 ## [tf] 难度2
 有限状态连续时间 Markov 链的生成元矩阵 $Q$ 的每一行元素之和等于 $1$。

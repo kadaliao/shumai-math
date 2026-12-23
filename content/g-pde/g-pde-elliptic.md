@@ -71,7 +71,7 @@ $$v=-D_k^{-h}\big(\zeta^2D_k^hu\big).$$
 
 $$u=r^{\pi/\omega}\sin\Big(\frac{\pi\theta}{\omega}\Big)$$
 
-调和且在两条边上为零。$|D^2u|\approx r^{\pi/\omega-2}$，$\int_0^1r^{2\pi/\omega-4}\,r\dd r<\infty$ 当且仅当 $\omega<\pi$。所以对凹角（$\omega>\pi$），$u\in H^1$ 而 $u\notin H^2$；乘以截断函数后就得到右端光滑、解却不属于 $H^2$ 的 Dirichlet 问题。凸区域上 $H^2$ 正则性仍然成立，但更高阶的正则性一般也会在角点处失败。
+调和且在两条边上为零。$\omega\ne\pi$ 时 $|D^2u|\approx r^{\pi/\omega-2}$（$\omega=\pi$ 时 $u=r\sin\theta$ 是线性函数，没有奇性），$\int_0^1r^{2\pi/\omega-4}\,r\dd r<\infty$ 当且仅当 $\omega<\pi$。所以对凹角（$\omega>\pi$），$u\in H^1$ 而 $u\notin H^2$；乘以截断函数后就得到右端光滑、解却不属于 $H^2$ 的 Dirichlet 问题。凸区域上 $H^2$ 正则性仍然成立，但更高阶的正则性一般也会在角点处失败。
 
 # 例题
 
@@ -140,7 +140,7 @@ Lax–Milgram 定理要求双线性型 $B$ 是对称的，即 $B[u,v]=B[v,u]$。
 - (x) $B[u,v]=\int_0^1(u'v'-\pi^2uv)\dd x$
 
 ### 解析
-$(0,1)$ 上的最佳 Poincaré 不等式是 $\int u^2\le\frac{1}{\pi^2}\int u'^2$。第一个由 Poincaré 不等式强制。第二个：$\int_0^1u'u=\frac12[u^2]_0^1=0$，故 $B[u,u]=\int u'^2$。第三个：$B[u,u]\ge(1-\frac{5}{\pi^2})\int u'^2$，$5<\pi^2$，强制。第四个：取 $u=\sin\pi x$ 得 $B[u,u]=\frac{\pi^2}{2}-\frac{\pi^2}{2}=0$，不强制；$\pi^2$ 恰是第一特征值。
+$(0,1)$ 上的最佳 Poincaré 不等式是 $\int u^2\le\frac{1}{\pi^2}\int u'^2$。$\int u'v'$ 由 Poincaré 不等式强制。带 $u'v$ 的一个：$\int_0^1u'u=\frac12[u^2]_0^1=0$，故 $B[u,u]=\int u'^2$。带 $-5uv$ 的一个：$B[u,u]\ge(1-\frac{5}{\pi^2})\int u'^2$，$5<\pi^2$，强制。带 $-\pi^2uv$ 的一个：取 $u=\sin\pi x$ 得 $B[u,u]=\frac{\pi^2}{2}-\frac{\pi^2}{2}=0$，不强制；$\pi^2$ 恰是第一特征值。
 
 ## [fill] 难度3
 考虑 $(0,\pi)$ 上的问题 $-u''-\lambda u=f$，$u(0)=u(\pi)=0$。使“对每个 $f\in L^2$ 存在唯一弱解”这一结论失效的最小实数 $\lambda=$ ____
@@ -156,10 +156,10 @@ $(0,1)$ 上的最佳 Poincaré 不等式是 $\int u^2\le\frac{1}{\pi^2}\int u'^2
 - (x) 若 $a^{ij}\in C^1(\Omega)$、$f\in L^2(\Omega)$、$u\in H^1(\Omega)$，则 $u\in H^2_{\mathrm{loc}}(\Omega)$
 - ( ) 若 $a^{ij}\in C^1(\Omega)$、$f\in H^{-1}(\Omega)$、$u\in H^1(\Omega)$，则 $u\in H^2_{\mathrm{loc}}(\Omega)$
 - (x) 若 $\Omega$ 有界、$\partial\Omega\in C^2$、$a^{ij}\in C^1(\overline\Omega)$、$f\in L^2(\Omega)$、$u\in H_0^1(\Omega)$，则 $u\in H^2(\Omega)$
-- ( ) 上一条结论对任意有界 Lipschitz 区域 $\Omega$ 都成立
+- ( ) 若 $\Omega$ 是任意有界 Lipschitz 区域（不要求 $\partial\Omega\in C^2$）、$a^{ij}\in C^1(\overline\Omega)$、$f\in L^2(\Omega)$、$u\in H_0^1(\Omega)$，则 $u\in H^2(\Omega)$
 
 ### 解析
-第一、三项分别是内部与边界 $H^2$ 正则性定理。第二项错：正则性只提高两阶，$f\in H^{-1}$ 只给出 $u\in H^1$（一维的 $-u''=\delta_{1/2}$ 是反例）。第四项错：带凹角的多边形是 Lipschitz 区域，其上存在 $r^{\pi/\omega}\sin(\pi\theta/\omega)$ 型的解，不属于 $H^2$。
+$f\in L^2$ 时的 $H^2_{\mathrm{loc}}$ 结论与 $\partial\Omega\in C^2$ 时的 $H^2(\Omega)$ 结论，分别是内部与边界 $H^2$ 正则性定理。只假设 $f\in H^{-1}$ 的一条错：正则性只提高两阶，$f\in H^{-1}$ 只给出 $u\in H^1$（一维的 $-u''=\delta_{1/2}$ 是反例）。只假设边界 Lipschitz 的一条错：带凹角的多边形是 Lipschitz 区域，其上存在 $r^{\pi/\omega}\sin(\pi\theta/\omega)$ 型的解，不属于 $H^2$。
 
 ## [choice] 难度4
 在 L 形区域的凹角处（内角 $\omega=\frac{3\pi}{2}$，极坐标以角点为原点），函数 $u=r^{2/3}\sin\frac{2\theta}{3}$ 调和且在两条边上为零。它在角点附近

@@ -5,7 +5,7 @@ summary: 用 Calderón–Zygmund 分解证明 Hilbert 变换等奇异积分的 $
 
 # 直觉
 
-位势理论里处处出现这样的问题：已知 $\Delta u=f\in L^p$，能否断言 $u$ 的**每一个**二阶导数 $\partial_j\partial_ku$ 都属于 $L^p$？在频率一侧，$\widehat{\partial_j\partial_ku}=\frac{\xi_j\xi_k}{|\xi|^2}\widehat{\Delta u}$，乘子 $\frac{\xi_j\xi_k}{|\xi|^2}$ 有界，所以 $p=2$ 时由 Plancherel 定理答案是肯定的。可是 $p\ne2$ 时没有 Plancherel 定理可用。回到物理空间，这个乘子对应与核 $K(x)\sim\Omega(x/|x|)\,|x|^{-n}$ 的卷积，而 $|x|^{-n}$ 在原点**恰好不可积**（在无穷远也不可积）：Young 不等式毫无用处，$\int K(x-y)f(y)\dd y$ 甚至不绝对收敛。
+位势理论里处处出现这样的问题：已知 $\Delta u=f\in L^p$，能否断言 $u$ 的**每一个**二阶导数 $\partial_j\partial_ku$ 都属于 $L^p$？在频率一侧，$\widehat{\partial_j\partial_ku}=\frac{\xi_j\xi_k}{|\xi|^2}\widehat{\Delta u}$，乘子 $\frac{\xi_j\xi_k}{|\xi|^2}$ 有界，所以 $p=2$ 时由 Plancherel 定理答案是肯定的。可是 $p\ne2$ 时没有 Plancherel 定理可用。回到物理空间，这个乘子对应与核 $K(x)\sim\Omega(x/|x|)\,|x|^{-n}$ 的卷积（$j=k$ 时还要加上恒等算子的常数倍），而 $|x|^{-n}$ 在原点**恰好不可积**（在无穷远也不可积）：Young 不等式毫无用处，$\int K(x-y)f(y)\dd y$ 甚至不绝对收敛。
 
 这类算子之所以有意义，靠的是**抵消**：核在球面上的平均为零，正负部分相消，积分在主值意义下收敛。一维的原型是 Hilbert 变换，核为 $\frac{1}{\pi x}$。Calderón 与 Zygmund 的发现是，只需要两样东西——一个来自抵消的 $L^2$ 估计，加上核在对角线之外的一点光滑性——就能推出全部 $1<p<\infty$ 的 $L^p$ 有界性。
 
@@ -144,7 +144,7 @@ $p=1$ 与 $p=\infty$ 时结论不成立：存在 $u$ 使 $\Delta u$ 有界（甚
 - (x) $H$ 把 $L^1(\R)$ 有界地映入 $L^1(\R)$
 
 ### 解析
-乘子 $-i\operatorname{sgn}\xi$ 的模为 $1$、平方为 $-1$，所以前两项成立；Fourier 乘子算子都与平移交换。$H$ 在 $L^1$ 上无界：$H\mathbf 1_{[a,b]}(x)\approx\frac{b-a}{\pi x}$（$|x|\to\infty$）不可积。$L^1$ 端点只有弱型估计。
+乘子 $-i\operatorname{sgn}\xi$ 的模为 $1$、平方为 $-1$，所以 $H$ 在 $L^2$ 上等距且 $H^2=-I$；Fourier 乘子算子都与平移交换。$H$ 在 $L^1$ 上无界：$H\mathbf 1_{[a,b]}(x)\approx\frac{b-a}{\pi x}$（$|x|\to\infty$）不可积。$L^1$ 端点只有弱型估计。
 
 ## [tf] 难度2
 $L^\infty(\R^n)\subset BMO(\R^n)$，并且包含是严格的：$\ln|x|$ 属于 BMO 但无界。

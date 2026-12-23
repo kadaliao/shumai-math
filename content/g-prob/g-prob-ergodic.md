@@ -89,7 +89,7 @@ $$\|P^t(x,\cdot)-P^t(y,\cdot)\|_{TV}\le P_{x,y}(\tau>t),\qquad d(t)\le\max_{x,y}
 
 $$(t_{\mathrm{rel}}-1)\ln\frac{1}{2\varepsilon}\le t_{\mathrm{mix}}(\varepsilon)\le t_{\mathrm{rel}}\ln\frac{1}{\varepsilon\,\pi_{\min}}.$$
 
-典型结果：$n$ 维超立方体上的惰性随机游走 $t_{\mathrm{mix}}\sim\frac12n\ln n$；$n$ 张牌的随机对换洗牌约 $\frac12n\ln n$ 次；交叠式洗牌约 $\frac32\log_2n$ 次（$52$ 张牌约 $7$ 次）。这些例子还表现出**截断现象**：全变差距离在混合时间附近的一个相对很窄的窗口内从接近 $1$ 骤降到接近 $0$。
+典型结果：$n$ 维超立方体上的惰性随机游走 $t_{\mathrm{mix}}\sim\frac12n\ln n$；$n$ 张牌的随机对换洗牌约 $\frac12n\ln n$ 次；把牌分成两叠再交错并拢的鸽尾式洗牌（riffle shuffle）约 $\frac32\log_2n$ 次（$52$ 张牌洗 $7$ 次后，全变差距离约为 $0.33$，此后每多洗一次大约减半）。这些例子还表现出**截断现象**：全变差距离在混合时间附近的一个相对很窄的窗口内从接近 $1$ 骤降到接近 $0$。
 
 # 例题
 
@@ -145,7 +145,7 @@ $T$ 保持 Lebesgue 测度且遍历，由 Birkhoff 定理，右边对几乎所�
 - **平稳不等于遍历**。以概率 $\frac12$ 取全 $0$ 序列、$\frac12$ 取全 $1$ 序列的过程是平稳的，时间平均收敛，但极限是随机变量 $E[f\mid\mathcal I]$ 而不是常数。
 - **时间平均收敛不需要非周期，分布收敛需要**。周期链的 $d(t)$ 不趋于零，但 Birkhoff 平均照样收敛到 $\pi(f)$。
 - **全变差距离的归一化**：$\|\mu-\nu\|_{TV}=\frac12\sum|\mu(x)-\nu(x)|$，取值在 $[0,1]$。漏掉 $\frac12$ 会差一倍。
-- **混合时间看的是最坏起点**，且与松弛时间不同：$t_{\mathrm{rel}}$ 只反映渐近衰减速率，$t_{\mathrm{mix}}$ 还包含因子 $\ln(1/\pi_{\min})$ 量级的“启动”阶段。超立方体上 $t_{\mathrm{rel}}=n$，而 $t_{\mathrm{mix}}\sim\frac12n\ln n$。
+- **混合时间看的是最坏起点**，且与松弛时间不同：$t_{\mathrm{rel}}$ 只反映渐近衰减速率，$t_{\mathrm{mix}}$ 还包含“启动”阶段，可以比 $t_{\mathrm{rel}}$ 多出一个因子（由上面的谱界，至多是 $\ln(1/\pi_{\min})$ 的量级）。超立方体上 $t_{\mathrm{rel}}=n$，而 $t_{\mathrm{mix}}\sim\frac12n\ln n$。
 
 # 题库
 

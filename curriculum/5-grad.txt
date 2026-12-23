@@ -116,7 +116,7 @@ g-pde-parabolic | 抛物方程与半群方法 | g-pde-elliptic, u-pde-heat | Gal
 g-pde-hyperbolic | 双曲方程与能量估计 | g-pde-sobolev, u-pde-wave | 有限传播速度、对称双曲组、局部适定性
 g-pde-nonlinear | 非线性偏微分方程的基本方法 | g-pde-elliptic, u-opt-variation | 不动点方法、变分法与直接方法、紧性与弱收敛
 g-pde-conservation | 守恒律与激波 | g-pde-hyperbolic | 特征线相交、弱解、熵条件、Riemann 问题
-g-pde-dispersive | 色散方程与 Strichartz 估计 | g-pde-lp, g-pde-hyperbolic, g-pde-sobolev | Schrödinger 与波方程的色散估计、适定性理论
+g-pde-dispersive | 色散方程与 Strichartz 估计 | g-pde-lp, g-pde-hyperbolic, g-pde-sobolev, g-pde-nonlinear | Schrödinger 与波方程的色散估计、适定性理论
 g-pde-fluid | 流体方程：Euler 与 Navier–Stokes | g-pde-parabolic, g-pde-nonlinear, g-pde-singular | 方程的推导、Leray 弱解、二维整体正则性、涡量
 
 @domain g-dyn | 动力系统与遍历论 | ana | 长时间行为的定性理论

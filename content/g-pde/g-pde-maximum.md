@@ -145,7 +145,7 @@ $\Delta u=-2\sin x\sin y=-2u$，所以 $-\Delta u-2u=0$，即 $c=-2<0$。$u$ 在
 - ( ) 若 $-\Delta u-u\le0$，则 $\max_{\overline\Omega}u\le\max_{\partial\Omega}u^+$（对任意有界区域 $\Omega$）
 
 ### 解析
-第一、三项是弱极值原理（$c\equiv0$ 与 $c=1\ge0$）。第二项错：下调和函数不控制最小值，$u=|x|^2$ 在球上满足 $-\Delta u=-2n\le0$，最小值在球心。第四项错：在 $\Omega=(0,\sqrt2\pi)^2$ 上取 $u=\sin\frac{x}{\sqrt2}\sin\frac{y}{\sqrt2}$，则 $-\Delta u=u$，即 $-\Delta u-u=0$，而 $u$ 在边界为零、内部为正。
+关于 $-\Delta u\le0$ 的最大值结论与关于 $-\Delta u+u\le0$ 的结论是弱极值原理（$c\equiv0$ 与 $c=1\ge0$）。最小值的结论错：下调和函数不控制最小值，$u=|x|^2$ 在球上满足 $-\Delta u=-2n\le0$，最小值在球心。关于 $-\Delta u-u\le0$ 的结论错（$c=-1<0$）：在 $\Omega=(0,\sqrt2\pi)^2$ 上取 $u=\sin\frac{x}{\sqrt2}\sin\frac{y}{\sqrt2}$，则 $-\Delta u=u$，即 $-\Delta u-u=0$，而 $u$ 在边界为零、内部为正。
 
 ## [tf] 难度3
 若 $u$ 是 $\Delta u=f$ 在 $B_1$ 中的分布解，$f\in C^0(B_1)$，则必有 $u\in C^2(B_{1/2})$。
@@ -153,7 +153,11 @@ $\Delta u=-2\sin x\sin y=-2u$，所以 $-\Delta u-2u=0$，即 $c=-2<0$。$u$ 在
 = 错
 
 ### 解析
-这是 Schauder 估计在 $\alpha=0$ 处的失效。$u=(x_1^2-x_2^2)(-\ln|x|)^{1/2}$ 在原点附近给出反例：$\Delta u$ 可连续延拓到原点，但 $\partial_{11}u$ 像 $(-\ln|x|)^{1/2}$ 一样无界。正确的结论是：$f\in C^\alpha$（$0<\alpha<1$）则 $u\in C^{2,\alpha}$；$f$ 仅连续时 $u\in W^{2,p}_{\mathrm{loc}}$（一切 $p<\infty$），从而 $u\in C^{1,\beta}$（一切 $\beta<1$）。
+这是 Schauder 估计在 $\alpha=0$ 处的失效。$u=(x_1^2-x_2^2)(-\ln|x|)^{1/2}$ 在原点附近给出反例：直接计算得
+
+$$\Delta u=-\frac{x_1^2-x_2^2}{|x|^2}\Big(\frac{n+2}{2}(-\ln|x|)^{-1/2}+\frac14(-\ln|x|)^{-3/2}\Big).$$
+
+它在 $x\to0$ 时趋于 $0$，可连续延拓到原点，但 $\partial_{11}u$ 像 $(-\ln|x|)^{1/2}$ 一样无界。正确的结论是：$f\in C^\alpha$（$0<\alpha<1$）则 $u\in C^{2,\alpha}$；$f$ 仅连续时 $u\in W^{2,p}_{\mathrm{loc}}$（一切 $p<\infty$），从而 $u\in C^{1,\beta}$（一切 $\beta<1$）。
 
 ## [choice] 难度3
 De Giorgi–Nash–Moser 定理的结论是：

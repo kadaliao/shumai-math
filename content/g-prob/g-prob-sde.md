@@ -53,7 +53,7 @@ $$\Delta_n(t)\le C\int_0^t\Delta_{n-1}(s)\,\dd s,\qquad C=2K^2(T+4).$$
 | 不唯一（缺 Lipschitz） | $\dd X=3X^{1/3}\dd t+3X^{2/3}\dd B$，$X_0=0$：$X\equiv0$ 与 $X=B^3$ 都是解 |
 | 只有弱解（Tanaka） | $\dd X=\operatorname{sgn}(X)\,\dd B$：弱解存在且分布唯一（是布朗运动），但没有强解，轨道唯一性也不成立 |
 
-一维时条件可以放宽：$\sigma$ 只需 $\frac12$-Hölder 连续即有轨道唯一性（Yamada–Watanabe），这覆盖了 $\sigma(x)=\sqrt x$ 的平方根扩散。
+一维时条件可以放宽：$b$ 仍为 Lipschitz、$\sigma$ 只需 $\frac12$-Hölder 连续，就有轨道唯一性（Yamada–Watanabe），这覆盖了 $\sigma(x)=\sqrt x$ 的平方根扩散。
 
 ## 线性方程：两个基本模型
 
@@ -95,7 +95,7 @@ $$E\big[F\big((B_t+\mu t)_{t\le T}\big)\big]=E\Big[F\big((B_t)_{t\le T}\big)\exp
 
 ## Feynman–Kac 公式
 
-设 $X$ 解 $\dd X=b(X)\,\dd t+\sigma(X)\,\dd B$，其**生成元**为 $\mathcal L=b\,\partial_x+\frac12\sigma^2\partial_{xx}$。
+设 $b,\sigma$ 满足上面存在唯一性定理的条件，$X$ 解 $\dd X=b(X)\,\dd t+\sigma(X)\,\dd B$，其**生成元**为 $\mathcal L=b\,\partial_x+\frac12\sigma^2\partial_{xx}$。
 
 **定理** 设 $u\in C^{1,2}([0,T)\times\R)$ 在 $[0,T]\times\R$ 上连续且至多多项式增长，满足
 
@@ -107,7 +107,7 @@ $$u(t,x)=E\left[\exp\left(-\int_t^Tr(X_s)\,\dd s\right)g(X_T)\,\Big|\,X_t=x\righ
 
 证明：对 $Y_s=\exp\left(-\int_t^sr(X_v)\,\dd v\right)u(s,X_s)$ 用 Itô 公式，$\dd Y_s=e^{-\int r}\left[(\partial_tu+\mathcal Lu-ru)\,\dd s+\sigma\,\partial_xu\,\dd B_s\right]$，漂移项由方程为零，$Y$ 是（局部）鞅；增长条件保证是真鞅，于是 $u(t,x)=Y_t=E[Y_T]$。
 
-$r\equiv0$ 时就是 Kolmogorov 倒向方程的概率表示。取 $X$ 为几何布朗运动、$r$ 为常数利率、$g(x)=(x-K)^+$，就得到 Black–Scholes 方程及其期权定价公式。
+$r\equiv0$ 时就是 Kolmogorov 倒向方程的概率表示。取 $r$ 为常数利率、$X$ 为漂移率等于 $r$ 的几何布朗运动、$g(x)=(x-K)^+$，就得到 Black–Scholes 方程及其期权定价公式。
 
 # 例题
 

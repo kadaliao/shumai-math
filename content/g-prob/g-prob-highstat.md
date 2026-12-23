@@ -58,7 +58,7 @@ $$\ln\prod_{i=1}^n\frac{p_{\theta_0+h/\sqrt n}(X_i)}{p_{\theta_0}(X_i)}=h\Delta_
 
 $$\lim_{c\to\infty}\liminf_{n\to\infty}\sup_{|h|\le c}E_{\theta_0+h/\sqrt n}\,\ell\Big(\sqrt n\big(T_n-\theta_0-\tfrac{h}{\sqrt n}\big)\Big)\ge E\,\ell(Z),\qquad Z\sim N\left(0,I(\theta_0)^{-1}\right).$$
 
-MLE 达到这个下界；Hodges 估计量在 $\theta_0=0$ 处的左边是 $+\infty$。
+在适当的正则条件下 MLE 达到这个下界；而对平方损失，Hodges 估计量在 $\theta_0=0$ 处的左边是 $+\infty$。
 
 ## 极小极大风险与下界方法
 

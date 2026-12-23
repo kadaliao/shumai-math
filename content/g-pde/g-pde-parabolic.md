@@ -151,14 +151,14 @@ $$\|\mathbf u(t)\|_2^2=\frac\pi2\big(e^{-2t}+9e^{-8t}\big)\le\frac\pi2\cdot10\,e
 
 取 $h_k(x)=\frac1k\sin kx$。对应的解是 $u_k(x,t)=\frac1ke^{k^2(T-t)}\sin kx$（直接验证：$\partial_tu_k=-k^2u_k=\partial_{xx}u_k$）。
 
-- 终值：$\|h_k\|_\infty=\frac1k\to0$，$\|h_k\|_2\to0$；$h_k$ 的各阶导数的任何固定范数乘以适当的 $k$ 的幂次后也可以任意小（把 $\frac1k$ 换成 $e^{-k}$）。
+- 终值：$\|h_k\|_\infty=\frac1k\to0$，$\|h_k\|_2\to0$；若把系数 $\frac1k$ 换成 $e^{-k}$，则 $h_k$ 的任意固定阶导数的范数也都趋于 $0$，而下面的结论不变。
 - 初值：$\|u_k(\cdot,0)\|_2=\frac1k e^{k^2T}\sqrt{\pi/2}\to\infty$。
 
 任意小的终值扰动导致任意大的初值变化，Hadamard 意义下的适定性（存在、唯一、连续依赖）中第三条失败。存在性同样失败：$h$ 是某个解的终值，当且仅当其 Fourier 系数满足 $\sum_ke^{2k^2T}|h_k|^2<\infty$，这迫使 $h$ 解析。这就是“$S(t)$ 是半群而非群”的具体含义。
 
 # 易错点
 
-- 把顶面 $\Omega\times\{T\}$ 算进抛物边界。最大值完全可能在顶面取到（例如随时间增长的下解），极值原理只说它不超过底面与侧面上的最大值。
+- 把顶面 $\Omega\times\{T\}$ 算进抛物边界。顶面上的值由方程决定，不能预先指定；极值原理说的是，下解在顶面上的值也不超过底面与侧面上的最大值。有正的源项时（例如 $u_t-\Delta u=1$、零初边值）最大值确实在顶面取到，但那时 $u$ 不是下解，与定理不矛盾。
 - 把强极值原理说成“内部取到最大值则在整个 $\Omega_T$ 上为常数”。结论只对 $t\le t_0$ 成立。
 - 对仅属于 $L^2(0,T;H_0^1)$ 的函数谈初值。没有关于 $\mathbf u'$ 的信息，$\mathbf u$ 只是对 $t$ 几乎处处有定义，$\mathbf u(0)$ 没有意义。
 - 以为初值光滑解就光滑到 $t=0$。还需要角点处的相容性条件；例如 $g\equiv1$ 配零边值，解在 $\partial\Omega\times\{0\}$ 附近不连续。
@@ -208,12 +208,12 @@ Dirichlet 特征函数是 $\sin jx\sin ky$，特征值 $j^2+k^2$（$j,k\ge1$）�
 关于抛物方程弱解的函数空间框架，下列说法正确的有
 
 - (x) 若 $\mathbf u\in L^2(0,T;H_0^1)$ 且 $\mathbf u'\in L^2(0,T;H^{-1})$，则（修改零测集后）$\mathbf u\in C([0,T];L^2)$
-- (x) 在同样的条件下，$\frac{\dd}{\dd t}\|\mathbf u(t)\|_2^2=2\langle\mathbf u'(t),\mathbf u(t)\rangle$ 对几乎所有 $t$ 成立
+- (x) 若 $\mathbf u\in L^2(0,T;H_0^1)$ 且 $\mathbf u'\in L^2(0,T;H^{-1})$，则 $\frac{\dd}{\dd t}\|\mathbf u(t)\|_2^2=2\langle\mathbf u'(t),\mathbf u(t)\rangle$ 对几乎所有 $t$ 成立
 - ( ) 仅由 $\mathbf u\in L^2(0,T;H_0^1)$ 就能赋予初值 $\mathbf u(0)$ 以意义
 - ( ) 对任意 $g\in L^2(\Omega)$，热方程（$f=0$）的弱解满足 $\mathbf u'\in L^2(0,T;L^2(\Omega))$
 
 ### 解析
-前两项是时间连续性引理。第三项错：$L^2(0,T;X)$ 中的元素只对几乎所有 $t$ 有定义。第四项错：按特征函数展开，$\int_0^T\|\mathbf u'\|_2^2\dd t=\sum_k\lambda_k^2g_k^2\int_0^Te^{-2\lambda_kt}\dd t=\sum_k\frac{\lambda_k}{2}(1-e^{-2\lambda_kT})g_k^2$，有限当且仅当 $\sum\lambda_kg_k^2<\infty$，即 $g\in H_0^1$。
+在 $C([0,T];L^2)$ 中的连续性与 $\|\mathbf u(t)\|_2^2$ 的求导公式就是时间连续性引理。仅由 $\mathbf u\in L^2(0,T;H_0^1)$ 谈初值错：$L^2(0,T;X)$ 中的元素只对几乎所有 $t$ 有定义。$\mathbf u'\in L^2(0,T;L^2)$ 对任意 $g\in L^2$ 成立也是错的：按特征函数展开，$\int_0^T\|\mathbf u'\|_2^2\dd t=\sum_k\lambda_k^2g_k^2\int_0^Te^{-2\lambda_kt}\dd t=\sum_k\frac{\lambda_k}{2}(1-e^{-2\lambda_kT})g_k^2$，有限当且仅当 $\sum\lambda_kg_k^2<\infty$，即 $g\in H_0^1$。
 
 ## [tf] 难度3
 设 $\Omega$ 连通，$u$ 是 $u_t-\Delta u=0$ 在 $\Omega_T$ 上的古典解。若 $u$ 在某个内点 $(x_0,t_0)$（$x_0\in\Omega$，$0<t_0<T$）取到 $\overline{\Omega_T}$ 上的最大值，则 $u$ 在整个 $\overline{\Omega_T}$ 上为常数。

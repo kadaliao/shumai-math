@@ -78,7 +78,7 @@ $$E\big[(X-Z)^2\big]=E\big[(X-E[X\mid\mathcal G])^2\big]+E\big[(E[X\mid\mathcal 
 
 **定义** 映射 $\kappa:\Omega\times\mathcal F\to[0,1]$ 称为给定 $\mathcal G$ 的**正则条件概率**，如果对每个 $\omega$，$\kappa(\omega,\cdot)$ 是概率测度；对每个 $A$，$\kappa(\cdot,A)$ 是 $P(A\mid\mathcal G)$ 的一个版本。
 
-**定理** 若 $X$ 取值于 Polish 空间（完备可分度量空间）$S$，则 $X$ 关于 $\mathcal G$ 的正则条件分布 $\kappa(\omega,B)$（$B\in\mathcal B(S)$）存在，并且 $E[g(X)\mid\mathcal G](\omega)=\int_S g(x)\,\kappa(\omega,\dd x)$。
+**定理** 若 $X$ 取值于 Polish 空间（完备可分度量空间）$S$，则 $X$ 关于 $\mathcal G$ 的正则条件分布 $\kappa(\omega,B)$（$B\in\mathcal B(S)$）存在，并且当 $g(X)$ 可积时，$E[g(X)\mid\mathcal G](\omega)=\int_S g(x)\,\kappa(\omega,\dd x)$ a.s.。
 
 当 $(X,Y)$ 有联合密度 $f(x,y)$ 时，$\kappa(y,\dd x)=\dfrac{f(x,y)}{f_Y(y)}\dd x$ 就是本科的条件密度，于是 $E[g(X)\mid Y]=h(Y)$，其中 $h(y)=\int g(x)f(x,y)\,\dd x\big/f_Y(y)$。
 

@@ -127,16 +127,23 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 
 2026 年 9 月以后出现了一批借助 AI 得到、多数附带 Lean 形式化的证明声明，涉及好几个著名问题。它们很可能晚于你自己掌握的知识，所以每个前沿知识点都要联网查一遍：这个专题的核心问题在 2026 年下半年有没有新的声明。查证只用一手或可靠来源（发布方的公告与代码仓库、Lean 社区与相关机构的声明、arXiv、Quanta、Nature、Wikipedia 等），不用百度的任何服务。
 
-下面是已经知道的线索，写进文件前必须自己核实日期、范围和现状：
+下表是目前已知的声明，以及站内把它讲得最完整的一篇（“主篇”）。别的知识点提到同一件事时，一两句话带过并指向主篇，措辞和状态必须与主篇一致；写进文件前自己核实日期、范围和现状，发现有变化先改主篇。
 
-- 黎曼猜想（连同 Dirichlet $L$ 函数的情形）：2026 年 11 月，Alpöge 与 Claude 的 Lean 证明。
-- Yang–Mills 理论的存在性（不含质量间隙）：2026 年 10 月，OpenAI；Gross 牵头的小组 11 月发布评估。
-- Navier–Stokes 方程的有限时间爆破（带外力的版本等）：2026 年 9 月起。
-- BSD 猜想的“秩部分”：2026 年 12 月，OpenAI。
-- 局部光滑化猜想，以及由它推出的各维 Kakeya 与限制性猜想：2026 年 10 月，OpenAI。
-- 光滑四维庞加莱猜想不成立：2026 年 12 月，OpenAI。
-- 否定指数时间假设 ETH（3-SAT 的 $2^{o(n)}$ 算法）：2026 年 10 月。
-- Hamilton–Perelman 证明的 Lean 形式化；2026 年的 Fields 奖。
+| 问题 | 时间（2026 年） | 声明与范围 | 主篇 |
+| --- | --- | --- | --- |
+| 黎曼猜想与 Dirichlet $L$ 函数 | 11 月 20 日 | Alpöge 与 Claude，Lean 证明；第三方已独立编译，陈述已核对，未经同行评议 | f-nt-rh |
+| Dedekind ζ、有限阶 Hecke 与 Artin $L$ 函数 | 12 月 | OpenAI 等，Lean；陈述仍在核对 | f-nt-rh |
+| BSD 猜想的秩部分、椭圆曲线 $L$ 函数的黎曼猜想 | 12 月 | OpenAI；只限 $\Q$ 上，不含首项系数公式 | f-nt-bsd |
+| Yang–Mills 理论的存在性 | 10 月 | OpenAI；不含质量间隙 | f-mp-yangmills |
+| Navier–Stokes 与 Euler 方程的有限时间爆破 | 9 月起 | 分带外力、无外力、全空间、有边界等不同版本，必须写清是哪一种 | f-ana-ns |
+| 局部光滑化、Kakeya 与限制性猜想 | 10 月 | OpenAI | f-ana-kakeya |
+| 光滑四维庞加莱猜想不成立 | 12 月 4 日 | OpenAI；Lean 只覆盖“存在怪四维球面”，手稿还没有外部数学家完整审读 | f-geo-4manifolds |
+| $S^6$ 上存在复结构 | 8 月 | Alpöge 公布，由 Claude 得到 | g-dm-complex |
+| 否定指数时间假设 ETH；唯一博弈猜想 | 10 月 | 手稿与 Lean，未经同行评议 | f-cs-pnp、f-cs-pcp |
+| 特征 $p$ 的奇点消解 | 12 月 | Bhatt 与 Kollár 代为公布的匿名 Lean 证明，核对未完成 | g-ag-smooth |
+| 二维 Fontaine–Mazur 猜想 $p=2$ 的情形 | 10 月 6 日 | OpenAI 手稿，没有形式化 | f-nt-padichodge |
+
+另外还有：Hamilton–Perelman 证明的 Lean 形式化；2026 年的 Fields 奖。
 
 写法：
 

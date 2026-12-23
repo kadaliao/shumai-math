@@ -65,7 +65,7 @@ $$A^0(x,t)\,\partial_tu+\sum_{j=1}^nA^j(x,t)\,\partial_ju+B(x,t)u=f.$$
 
 $$A^0(u)\,\partial_tu+\sum_{j=1}^nA^j(u)\,\partial_ju=F(u),\qquad u(\cdot,0)=u_0,$$
 
-$A^\mu$、$F$ 光滑，$A^\mu(u)$ 对称，$A^0(u)$ 正定。
+$A^\mu$、$F$ 光滑，$F(0)=0$（这样 $u\in H^s(\R^n)$ 时 $F(u)\in H^s(\R^n)$），$A^\mu(u)$ 对称，$A^0(u)$ 正定。
 
 > **定理（Kato；Majda）** 设 $s>\frac n2+1$，$u_0\in H^s(\R^n)$。则存在 $T>0$（只依赖于 $\|u_0\|_{H^s}$ 的上界）与唯一的解
 > $$u\in C([0,T];H^s)\cap C^1([0,T];H^{s-1}).$$
@@ -174,7 +174,7 @@ $n=3$ 时 $\frac n2+1=\frac52$。这个门槛保证 $H^{s-1}\subset L^\infty$，
 - ( ) $\begin{pmatrix}1&1\\0&1\end{pmatrix}$
 
 ### 解析
-实对称矩阵总有实特征值且可对角化，第一、三个满足条件（第一个对应一维波方程）。第二个的特征值是 $\pm i$：方程组等价于 Cauchy–Riemann 方程组，是椭圆的，初值问题不适定。第四个特征值为 $1$（二重）但不可对角化，解 $u_1=g_1(x-t)-t\,g_2'(x-t)$ 的 $L^2$ 范数不能被初值的 $L^2$ 范数控制。
+实对称矩阵总有实特征值且可对角化，所以 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$（对应一维波方程）与 $\begin{pmatrix}1&2\\2&-3\end{pmatrix}$ 满足条件。$\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ 的特征值是 $\pm i$：方程组等价于 Cauchy–Riemann 方程组，是椭圆的，初值问题不适定。$\begin{pmatrix}1&1\\0&1\end{pmatrix}$ 的特征值为 $1$（二重）但不可对角化，解 $u_1=g_1(x-t)-t\,g_2'(x-t)$ 的 $L^2$ 范数不能被初值的 $L^2$ 范数控制。
 
 ## [tf] 难度3
 设 $u$ 是 $u_{tt}-\Delta u=0$ 在 $\R^n\times[0,\infty)$ 上的光滑解，初值有紧支集。则 $E(t)=\frac12\int_{\R^n}\big(u_t^2+|\nabla u|^2\big)\dd x$ 与 $t$ 无关。

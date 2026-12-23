@@ -44,11 +44,11 @@ $$E\left[\int_0^tH\,\dd B\cdot\int_0^tK\,\dd B\right]=E\int_0^tH_sK_s\,\dd s.$$
 
 ## 二次变差与 Itô 过程
 
-连续局部鞅 $M$ 的**二次变差** $\langle M\rangle_t$ 是沿分割的 $\sum(\Delta M)^2$ 的依概率极限，也是使 $M_t^2-\langle M\rangle_t$ 成为局部鞅的唯一连续增过程。有
+连续局部鞅 $M$ 的**二次变差** $\langle M\rangle_t$ 是沿分割的 $\sum(\Delta M)^2$ 的依概率极限，也是使 $M_t^2-\langle M\rangle_t$ 成为局部鞅的、从 $0$ 出发的唯一连续适应增过程。有
 
 $$\langle B\rangle_t=t,\qquad\left\langle\int_0^{\cdot}H\,\dd B\right\rangle_t=\int_0^tH_s^2\,\dd s.$$
 
-**Itô 过程**是形如 $X_t=X_0+\int_0^tb_s\,\dd s+\int_0^t\sigma_s\,\dd B_s$ 的过程，简记 $\dd X_t=b_t\,\dd t+\sigma_t\,\dd B_t$。有界变差部分对二次变差无贡献，$\dd\langle X\rangle_t=\sigma_t^2\,\dd t$。形式上的乘法表：
+**Itô 过程**是形如 $X_t=X_0+\int_0^tb_s\,\dd s+\int_0^t\sigma_s\,\dd B_s$ 的过程，其中 $b,\sigma$ 循序可测，且对每个 $t$ 有 $\int_0^t|b_s|\,\dd s<\infty$、$\int_0^t\sigma_s^2\,\dd s<\infty$ a.s.；简记 $\dd X_t=b_t\,\dd t+\sigma_t\,\dd B_t$。有界变差部分对二次变差无贡献，$\dd\langle X\rangle_t=\sigma_t^2\,\dd t$。形式上的乘法表：
 
 $$\dd B\cdot\dd B=\dd t,\qquad\dd B\cdot\dd t=0,\qquad\dd t\cdot\dd t=0.$$
 
@@ -60,7 +60,7 @@ $$\dd f(t,X_t)=\partial_tf\,\dd t+\partial_xf\,\dd X_t+\tfrac12\partial_{xx}f\,\
 
 即 $\dd f=\left(\partial_tf+b\,\partial_xf+\tfrac12\sigma^2\partial_{xx}f\right)\dd t+\sigma\,\partial_xf\,\dd B_t$。
 
-证明梗概（$f=f(x)$，$X=B$）：对分割作二阶 Taylor 展开，
+证明梗概（$f=f(x)$，$X=B$）：先用停时把 $B$ 局限在有界区间内，于是可设 $f',f''$ 有界且一致连续。对分割作二阶 Taylor 展开，
 
 $$f(B_t)-f(B_0)=\sum_if'(B_{t_i})\Delta_iB+\tfrac12\sum_if''(B_{t_i})(\Delta_iB)^2+\text{余项}.$$
 
@@ -77,7 +77,7 @@ $$\dd(X_tY_t)=X_t\,\dd Y_t+Y_t\,\dd X_t+\dd\langle X,Y\rangle_t,$$
 - **什么时候 $f(t,B_t)$ 是鞅**：由 Itô 公式，漂移项为 $\left(\partial_tf+\frac12\partial_{xx}f\right)\dd t$。所以 $f$ 满足倒向热方程 $\partial_tf+\frac12\partial_{xx}f=0$（并有适当可积性）时 $f(t,B_t)$ 是鞅。例：$x^2-t$，$x^3-3tx$，$e^{\theta x-\theta^2t/2}$。
 - **指数鞅**：$Z_t=\exp\left(\theta B_t-\frac12\theta^2t\right)$ 满足 $\dd Z_t=\theta Z_t\,\dd B_t$。
 - **Lévy 刻画**：连续局部鞅 $M$（$M_0=0$）若满足 $\langle M\rangle_t=t$，则 $M$ 是布朗运动。
-- **Stratonovich 积分** $\int X\circ\dd B=\int X\,\dd B+\frac12\langle X,B\rangle$ 对应中点取值，满足普通链式法则，但不是鞅。两种积分可以互相换算，建模时要说清用的是哪一种。
+- **Stratonovich 积分** $\int X\circ\dd B=\int X\,\dd B+\frac12\langle X,B\rangle$ 对应中点取值，满足普通链式法则，但一般不是鞅。两种积分可以互相换算，建模时要说清用的是哪一种。
 
 # 例题
 
@@ -140,9 +140,9 @@ y: 0, 8
 
 - **漏掉二阶项**。$\dd(B_t^2)=2B_t\,\dd B_t+\dd t$，不是 $2B_t\,\dd B_t$；$\int_0^tB\,\dd B\ne\frac12B_t^2$。
 - **被积过程必须适应**。$\int_0^1B_1\,\dd B_s$ 不是 Itô 积分（$B_1$ 偷看了未来），不能套用鞅性和等距；它“应该”等于 $B_1^2$，期望是 $1$ 而不是 $0$。
-- **随机积分不一定是真鞅**。只有 $E\int H^2\,\dd s<\infty$ 时才保证是鞅并可以“取期望得零”；一般情形只是局部鞅。做计算时这一步需要验证。
-- **Itô 积分一般不是正态的**。被积函数确定时才是；$\int_0^tB\,\dd B=\frac12(B_t^2-t)$ 有偏斜的分布。
-- **乘积法则有交叉项**：$\dd(XY)=X\,\dd Y+Y\,\dd X+\dd\langle X,Y\rangle$。只有当其中一个是有界变差过程（如 $t$ 的确定性函数）时才没有最后一项。
+- **随机积分不一定是真鞅**。$E\int H^2\,\dd s<\infty$ 时可以保证它是（平方可积）鞅，从而“取期望得零”；若只知道 $\int H^2\,\dd s<\infty$ a.s.，它只是局部鞅。做计算时这一步需要验证。
+- **Itô 积分一般不是正态的**。被积函数确定时一定是正态的，被积过程随机时就没有这个保证：$\int_0^tB\,\dd B=\frac12(B_t^2-t)$ 有偏斜的分布。
+- **乘积法则有交叉项**：$\dd(XY)=X\,\dd Y+Y\,\dd X+\dd\langle X,Y\rangle$。其中一个是连续有界变差过程（如 $t$ 的光滑函数），或者两者由相互独立的布朗运动驱动时，最后一项为零；其他情形一般不能省略。
 
 # 题库
 
@@ -201,7 +201,7 @@ $B_2=\int_0^21\,\dd B_s$。由 Itô 等距的极化形式，$E\left[\int_0^21\,\
 = 错
 
 ### 解析
-它等于 $\frac12(B_1^2-1)$，取值不小于 $-\frac12$，分布是平移缩放后的 $\chi^2_1$ 分布，不对称，不是正态。只有被积函数是**确定性**函数时，Itô 积分才必然是正态的（Wiener 积分）。
+它等于 $\frac12(B_1^2-1)$，取值不小于 $-\frac12$，分布是平移缩放后的 $\chi^2_1$ 分布，不对称，不是正态。被积函数是**确定性**函数时 Itô 积分必是正态的（Wiener 积分）；被积过程随机时没有这个保证，本题就是例子。
 
 ## [tf] 难度2
 设 $f$ 是 $[0,T]$ 上确定性的连续函数，则 $\displaystyle\int_0^Tf(s)\,\dd B_s$ 服从均值为 $0$、方差为 $\displaystyle\int_0^Tf(s)^2\,\dd s$ 的正态分布。

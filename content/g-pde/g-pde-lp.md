@@ -47,7 +47,7 @@ $$Sf(x)=\Big(\sum_{j\in\Z}|P_jf(x)|^2\Big)^{1/2}.$$
 
 > **定理（Littlewood–Paley）** 设 $1<p<\infty$。存在常数 $c_p,C_p>0$ 使对一切 $f\in L^p(\R^n)$
 > $$c_p\|f\|_p\le\|Sf\|_p\le C_p\|f\|_p.$$
-> $p=1$ 与 $p=\infty$ 时两个不等式都不成立。
+> $p=1$ 时右边的不等式不成立（左边的仍然成立，因为 $\|Sf\|_1\approx\|f\|_{H^1}\ge c\|f\|_1$，$H^1$ 是 Hardy 空间）；$p=\infty$ 时两个不等式都不成立。
 
 **证明梗概** 上界：对任意符号列 $\varepsilon=(\varepsilon_j)$，$\varepsilon_j=\pm1$，乘子 $m_\varepsilon(\xi)=\sum_j\varepsilon_j\psi(2^{-j}\xi)$ 关于 $\varepsilon$ 一致地满足 Mikhlin 条件（见下），故 $\|\sum_j\varepsilon_jP_jf\|_p\le C\|f\|_p$。把 $\varepsilon_j$ 取成独立的随机符号并取期望，Khintchine 不等式 $\mathbb E|\sum_j\varepsilon_ja_j|^p\approx(\sum_j|a_j|^2)^{p/2}$ 把左边变成 $\|Sf\|_p^p$。下界由对偶得到：$\int f\bar g=\sum_j\int P_jf\,\overline{\tilde P_jg}$，用 Cauchy–Schwarz 与 Hölder 不等式，再对 $g$ 用 $L^{p'}$ 的上界。
 
@@ -154,7 +154,7 @@ $\lfloor5/2\rfloor+1=2+1=3$。需要的导数阶数是“严格大于 $\frac n2$
 - (x) $\mathbf 1_{\{|\xi|\le1\}}$
 
 ### 解析
-前两个满足 Mikhlin 条件。半平面的特征函数等于 $\frac12(I+iH_1)$ 的乘子，其中 $H_1$ 是沿 $x_1$ 方向的 Hilbert 变换（乘子 $-i\operatorname{sgn}\xi_1$），在 $L^p$ 上有界。圆盘的特征函数是 Fefferman 球乘子定理的主角：在维数 $n\ge2$ 时它只在 $p=2$ 时有界，原因是圆周是弯的，可以用 Besicovitch 集构造反例。
+$\frac{\xi_1\xi_2}{|\xi|^2}$ 与 $|\xi|^i$ 满足 Mikhlin 条件。半平面的特征函数等于 $\frac12(I+iH_1)$ 的乘子，其中 $H_1$ 是沿 $x_1$ 方向的 Hilbert 变换（乘子 $-i\operatorname{sgn}\xi_1$），在 $L^p$ 上有界。圆盘的特征函数是 Fefferman 球乘子定理的主角：在维数 $n\ge2$ 时它只在 $p=2$ 时有界，原因是圆周是弯的，可以用 Besicovitch 集构造反例。
 
 ## [multi] 难度3
 下列函数中，在 $\R^n\setminus\{0\}$ 上满足 Mikhlin 条件 $|\partial^\alpha m(\xi)|\le A_\alpha|\xi|^{-|\alpha|}$（对一切 $\alpha$）的有
@@ -165,7 +165,7 @@ $\lfloor5/2\rfloor+1=2+1=3$。需要的导数阶数是“严格大于 $\frac n2$
 - (x) $\dfrac{|\xi|^2}{1+|\xi|^2}$
 
 ### 解析
-零次齐次且在原点外光滑的函数，其 $\alpha$ 阶导数是 $-|\alpha|$ 次齐次的，自动满足条件，第一项成立；$|\xi|^{2i}=e^{2i\ln|\xi|}$ 的模为 $1$，每求一次导数多出一个 $|\xi|^{-1}$，成立。$\frac{|\xi|^2}{1+|\xi|^2}=1-\frac{1}{1+|\xi|^2}$：$|\xi|\le1$ 时各阶导数有界而 $|\xi|^{-|\alpha|}\ge1$；$|\xi|\ge1$ 时 $\partial^\alpha(1+|\xi|^2)^{-1}=O(|\xi|^{-2-|\alpha|})$，成立。$e^{i|\xi|}$ 不满足：$\partial_1e^{i|\xi|}=i\frac{\xi_1}{|\xi|}e^{i|\xi|}$ 的模可以等于 $1$，$|\xi|\to\infty$ 时不被 $A|\xi|^{-1}$ 控制。
+零次齐次且在原点外光滑的函数，其 $\alpha$ 阶导数是 $-|\alpha|$ 次齐次的，自动满足条件，所以 $\frac{\xi_1}{|\xi|}$ 成立；$|\xi|^{2i}=e^{2i\ln|\xi|}$ 的模为 $1$，每求一次导数多出一个 $|\xi|^{-1}$，成立。$\frac{|\xi|^2}{1+|\xi|^2}=1-\frac{1}{1+|\xi|^2}$：$|\xi|\le1$ 时各阶导数有界而 $|\xi|^{-|\alpha|}\ge1$；$|\xi|\ge1$ 时 $\partial^\alpha(1+|\xi|^2)^{-1}=O(|\xi|^{-2-|\alpha|})$，成立。$e^{i|\xi|}$ 不满足：$\partial_1e^{i|\xi|}=i\frac{\xi_1}{|\xi|}e^{i|\xi|}$ 的模可以等于 $1$，$|\xi|\to\infty$ 时不被 $A|\xi|^{-1}$ 控制。
 
 ## [tf] 难度3
 设 $\psi\ge0$ 如讲解中构造，$\sum_j\psi(2^{-j}\xi)=1$（$\xi\ne0$）。则对一切 $f\in L^2(\R^n)$ 有 $\frac12\|f\|_2^2\le\sum_j\|P_jf\|_2^2\le\|f\|_2^2$。
