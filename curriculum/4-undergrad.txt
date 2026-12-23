@@ -48,7 +48,7 @@ u-la-svd | 奇异值分解与最小二乘 | u-la-spectral | SVD、伪逆、低�
 u-la-dual | 对偶空间与张量初步 | u-la-linmap | 对偶基、双线性型、张量积、外积
 
 @domain u-ode | 常微分方程 | ana | 用导数描述演化规律
-u-ode-first | 一阶常微分方程 | u-ana-ftc | 可分离变量、线性方程、恰当方程与积分因子
+u-ode-first | 一阶常微分方程 | u-ana-ftc, u-mv-partial | 可分离变量、线性方程、恰当方程与积分因子
 u-ode-exist | 存在唯一性定理 | u-ode-first, u-ana-uniform | Picard 迭代、Lipschitz 条件、解的延拓
 u-ode-linear | 高阶线性方程 | u-ode-first, u-la-basis | 解空间结构、常系数齐次与非齐次、常数变易法
 u-ode-systems | 线性方程组与矩阵指数 | u-ode-linear, u-la-diag | 基解矩阵、e^{At} 的计算
@@ -94,7 +94,7 @@ u-nt-division | 整除与欧几里得算法 | p-num-gcdlcm, h-set-induction | �
 u-nt-primes | 素数与算术基本定理 | u-nt-division, p-num-prime | 唯一分解、素数无穷多、素数分布初步
 u-nt-congruence | 同余 | u-nt-division | 同余的性质、剩余类、完全剩余系与简化剩余系
 u-nt-crt | 线性同余方程与中国剩余定理 | u-nt-congruence | 逆元、同余方程组的解
-u-nt-euler | 欧拉定理与费马小定理 | u-nt-congruence | 欧拉函数、Wilson 定理、阶
+u-nt-euler | 欧拉定理与费马小定理 | u-nt-crt | 欧拉函数、Wilson 定理、阶
 u-nt-primitive | 原根与指标 | u-nt-euler | 原根存在条件、离散对数
 u-nt-quadres | 二次剩余与二次互反律 | u-nt-euler | Legendre 符号、Euler 判别法、Gauss 引理、互反律
 u-nt-arith | 数论函数与 Möbius 反演 | u-nt-primes | 积性函数、Dirichlet 卷积、反演公式
@@ -105,11 +105,11 @@ u-nt-crypto | 数论与公钥密码 | u-nt-euler, u-nt-primitive | RSA、Diffie�
 @domain u-alg | 抽象代数 | alg | 群、环、域：对称性与运算结构
 u-alg-group | 群的定义与例子 | u-la-matrix, u-nt-congruence | 公理、循环群、二面体群、矩阵群、元素的阶
 u-alg-subgroup | 子群、陪集与拉格朗日定理 | u-alg-group | 子群判别、陪集分解、指数
-u-alg-perm | 置换群 | u-alg-group, h-prob-perm | 轮换分解、奇偶置换、交错群、Cayley 定理
+u-alg-perm | 置换群 | u-alg-subgroup, h-prob-perm | 轮换分解、奇偶置换、交错群、Cayley 定理
 u-alg-hom | 同态、正规子群与商群 | u-alg-subgroup | 核与像、三个同构定理
 u-alg-action | 群作用 | u-alg-hom, u-alg-perm | 轨道-稳定子定理、类方程、Burnside 引理
 u-alg-sylow | Sylow 定理 | u-alg-action | 三个定理及其在小阶群分类中的应用
-u-alg-fgab | 有限生成阿贝尔群的结构 | u-alg-hom | 直积、不变因子与初等因子
+u-alg-fgab | 有限生成阿贝尔群的结构 | u-alg-hom, u-nt-crt | 直积、不变因子与初等因子
 u-alg-solvable | 可解群与合成列 | u-alg-sylow | 导群、Jordan–Hölder 定理、A_n 的单性
 u-alg-ring | 环与理想 | u-alg-group | 环、整环、域的定义，理想、素理想与极大理想
 u-alg-quotring | 商环与环同态 | u-alg-ring, u-alg-hom | 环同构定理、环论的中国剩余定理、分式域
@@ -135,7 +135,7 @@ u-disc-matching | 匹配与网络流 | u-disc-graph | Hall 定理、König 定�
 u-disc-planar | 平面图与欧拉公式 | u-disc-graph | V−E+F=2、K5 与 K3,3、Kuratowski 定理
 u-disc-coloring | 图着色 | u-disc-planar | 色数、Brooks 定理、五色定理、色多项式
 u-disc-shortest | 最短路与图算法 | u-disc-tree | BFS/DFS、Dijkstra、Floyd、拓扑排序
-u-disc-probmethod | 概率方法初步 | u-disc-pigeon, u-prob-expect | 期望的线性性、Ramsey 下界、改造法
+u-disc-probmethod | 概率方法初步 | u-disc-pigeon, u-disc-graph, u-prob-expect | 期望的线性性、Ramsey 下界、改造法
 
 @domain u-logic | 数理逻辑与集合论 | disc | 数学的基础：证明、无穷与可计算
 u-logic-relations | 关系、等价类与序 | h-set-sets | 等价关系与划分、偏序、良序、格

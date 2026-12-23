@@ -30,7 +30,7 @@ h-trig-induction | 诱导公式 | h-trig-def | 奇变偶不变、符号看象限
 h-trig-graphs | 三角函数的图象与性质 | h-trig-induction, h-fn-parity | 正弦余弦正切的图象、周期、单调区间、对称性
 h-trig-sinusoid | 函数 y=Asin(ωx+φ) | h-trig-graphs, h-fn-transform | 振幅周期相位、图象变换、由图象求解析式
 h-trig-addition | 和差角公式 | h-trig-induction | 两角和与差的正弦余弦正切
-h-trig-double | 倍角公式与辅助角公式 | h-trig-addition | 二倍角、降幂、半角、辅助角公式与三角函数最值
+h-trig-double | 倍角公式与辅助角公式 | h-trig-addition, h-trig-graphs | 二倍角、降幂、半角、辅助角公式与三角函数最值
 h-trig-sinelaw | 正弦定理 | h-trig-def, m-geo-solvetri | 定理与外接圆、解的个数、面积公式
 h-trig-cosinelaw | 余弦定理 | h-trig-sinelaw, m-geo-pythagoras | 定理与推论、判断三角形形状
 h-trig-solve | 解三角形的综合应用 | h-trig-cosinelaw, h-trig-double | 边角互化、范围与最值、测量问题

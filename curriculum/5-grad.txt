@@ -99,7 +99,7 @@ g-prob-brownian | 布朗运动 | g-prob-martingale, g-prob-weak | 构造、轨�
 g-prob-ito | Itô 积分与 Itô 公式 | g-prob-brownian | 随机积分的构造、二次变差、Itô 公式
 g-prob-sde | 随机微分方程 | g-prob-ito, u-ode-exist | 强解的存在唯一性、Girsanov 定理、Feynman–Kac 公式
 g-prob-markov | 马尔可夫过程与半群 | g-prob-brownian, u-prob-markov, u-fa-operators | 转移半群、生成元、Kolmogorov 方程、扩散过程
-g-prob-ergodic | 遍历定理与混合时间 | g-prob-measure, u-prob-markov | Birkhoff 遍历定理、平稳过程、Markov 链的混合
+g-prob-ergodic | 遍历定理与混合时间 | g-prob-condexp, u-prob-markov | Birkhoff 遍历定理、平稳过程、Markov 链的混合
 g-prob-ldp | 大偏差原理 | g-prob-weak, u-opt-convexset | Cramér 定理、速率函数、Sanov 定理
 g-prob-concentration | 测度集中与高维概率 | g-prob-martingale, u-la-svd | 次高斯变量、Hoeffding 与 Bernstein、McDiarmid、随机矩阵的范数
 g-prob-highstat | 渐近统计与极小极大理论 | u-stat-quality, g-prob-weak, g-prob-concentration | MLE 的渐近正态性、局部渐近正态、极小极大下界

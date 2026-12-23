@@ -22,10 +22,10 @@ f-geo-ricci | Ricci 流与庞加莱猜想 | g-dm-comparison, g-pde-parabolic | H
 f-geo-3manifolds | 三维流形：几何化与虚拟 Haken 定理 | f-geo-ricci, g-at-covering | Thurston 八种几何、双曲三维流形、Agol–Wise 的工作
 f-geo-4manifolds | 四维流形与规范理论 | g-dm-connections, g-at-duality | Freedman 定理、Donaldson 不变量、Seiberg–Witten 理论、怪 R^4、光滑四维庞加莱猜想
 f-geo-knots | 扭结不变量与范畴化 | g-at-fundgroup, g-at-homology | Alexander 与 Jones 多项式、Khovanov 同调、Heegaard Floer 同调
-f-geo-exotic | 怪球与高维流形的分类 | g-at-bundles, g-at-spectral | Milnor 怪球、配边与手术理论、Kervaire 不变量问题
+f-geo-exotic | 怪球与高维流形的分类 | g-at-bundles, f-geo-stable | Milnor 怪球、配边与手术理论、Kervaire 不变量问题
 f-geo-stable | 稳定同伦论与色展同伦论 | g-at-spectral, g-at-ktheory | 谱、球面稳定同伦群、形式群与色展滤过、望远镜猜想的否定
 f-geo-infcat | ∞-范畴与高阶代数 | g-hom-dercat, g-at-homotopy | 拟范畴、稳定 ∞-范畴、E_∞ 环谱、Lurie 的基础工作
-f-geo-dag | 导出代数几何 | f-geo-infcat, g-ag-cohomology | 导出概形、余切复形、导出相交与虚拟基本类
+f-geo-dag | 导出代数几何 | f-geo-infcat, g-ag-moduli | 导出概形、余切复形、导出相交与虚拟基本类
 f-geo-hott | 同伦类型论与泛等基础 | g-logic-types, g-at-homotopy | 类型即空间、恒等类型、泛等公理、高阶归纳类型
 f-geo-mirror | 镜像对称 | g-dm-complex, g-dm-symplectic, g-ag-moduli | Calabi–Yau 流形、Hodge 数的镜像、同调镜像对称、SYZ 猜想
 f-geo-hodge | Hodge 猜想 | g-dm-complex, g-ag-cohomology | 代数闭链与 Hodge 类、已知情形、整系数反例
@@ -38,7 +38,7 @@ f-geo-motives | Motive 与 motivic 同伦论 | f-nt-weil, g-at-ktheory | 上同�
 @domain f-ana | 分析、方程与概率前沿 | ana | 流体、几何分析、随机结构中的核心难题
 f-ana-ns | Navier–Stokes 方程的正则性问题 | g-pde-fluid | 千禧年问题的陈述、超临界性、部分正则性、爆破的模型与数值/计算机辅助进展
 f-ana-convex | 凸积分与 Onsager 猜想 | g-pde-fluid | 弱解的非唯一性、h-原理、Onsager 猜想的解决
-f-ana-kakeya | Kakeya 猜想、限制性猜想与解耦 | g-pde-lp, g-comb-additive | Besicovitch 集、三维 Kakeya 猜想的证明、Bourgain–Demeter 解耦、Vinogradov 中值定理
+f-ana-kakeya | Kakeya 猜想、限制性猜想与解耦 | g-pde-lp, f-comb-polymethod | Besicovitch 集、三维 Kakeya 猜想的证明、Bourgain–Demeter 解耦、Vinogradov 中值定理
 f-ana-ot | 最优传输 | g-prob-measure, u-opt-duality, g-pde-nonlinear | Monge 与 Kantorovich 问题、Brenier 定理、Wasserstein 空间、Ricci 曲率下界的综合定义
 f-ana-gr | 广义相对论中的数学 | g-dm-curvature, g-pde-hyperbolic | Einstein 方程的初值问题、正质量定理、Minkowski 与 Kerr 稳定性、奇点与宇宙监督
 f-ana-dispersive | 临界色散方程与孤子分解 | g-pde-dispersive | 集中紧方法、能量临界方程的整体适定性、孤子分解猜想
@@ -69,7 +69,7 @@ f-cs-pnp | P vs NP 问题 | g-logic-complexity | 问题的含义、三大证明�
 f-cs-circuit | 电路复杂性与下界 | f-cs-pnp | 电路模型、AC0 下界、自然证明障碍、几何复杂性理论
 f-cs-pcp | PCP 定理与不可近似性 | g-logic-randomized, g-comb-coding | PCP 定理、近似难度、唯一游戏猜想
 f-cs-quantum | 量子计算与量子信息 | g-fa-quantum, g-logic-complexity | 量子比特与量子线路、Shor 与 Grover 算法、量子纠错、BQP
-f-cs-crypto | 现代密码学的数学 | u-nt-crypto, g-logic-complexity, g-ag-elliptic | 单向函数、椭圆曲线密码、零知识证明、同态加密
+f-cs-crypto | 现代密码学的数学 | u-nt-crypto, f-cs-pnp, g-ag-elliptic | 单向函数、椭圆曲线密码、零知识证明、同态加密
 f-cs-formal | 形式化数学与证明助手 | g-logic-types | Lean 与 mathlib、四色定理与 Kepler 猜想的形式化、Liquid Tensor Experiment
 f-cs-aimath | AI 与数学发现 | f-cs-formal | 机器学习辅助猜想、AlphaGeometry 与 AlphaProof、自动形式化、程序搜索类方法
 f-cs-dl | 深度学习的数学理论 | g-prob-concentration, u-opt-uncon | 万能逼近、过参数化与泛化、神经正切核、双下降
@@ -87,7 +87,7 @@ f-mp-cft | 共形场论与顶点算子代数 | g-lie-weights, u-cx-conformal | V
 f-mp-moonshine | 魔群月光 | f-mp-cft, g-nt-modular, g-rep-finite | 有限单群分类、j 函数系数与魔群表示、Borcherds 的证明、新月光现象
 f-mp-quantumgroups | 量子群与 Yang–Baxter 方程 | g-lie-weights, g-hom-categories | Hopf 代数、R 矩阵、晶体基、辫子范畴
 f-mp-tqft | 拓扑量子场论 | f-geo-knots, f-mp-quantumgroups | Atiyah 公理、Chern–Simons 理论与 Jones 多项式、配边假设
-f-mp-integrable | 可积系统 | g-dm-symplectic, g-dyn-hamiltonian | KdV 与孤子、Lax 对、逆散射、Riemann–Hilbert 方法
+f-mp-integrable | 可积系统 | g-dm-symplectic, g-dyn-hamiltonian, g-pde-dispersive | KdV 与孤子、Lax 对、逆散射、Riemann–Hilbert 方法
 f-mp-string | 弦论中的数学 | f-geo-mirror, f-mp-cft | Calabi–Yau 紧化、对偶性、物理对枚举几何的预言
 f-mp-geomlanglands | 几何朗兰兹纲领及其证明 | f-nt-langlands, f-geo-dag, g-ag-moduli | 从函数域到层、Hecke 特征层、与规范理论的联系、2024 年的证明
 f-mp-cluster | 丛代数与全正性 | g-rep-quiver, g-lie-roots | 变异、Laurent 现象、有限型分类、正 Grassmann 簇与散射振幅
