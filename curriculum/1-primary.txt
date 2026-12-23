@@ -38,12 +38,12 @@ p-geo-lines | 线段、射线、直线与角 | p-geo-shapes, p-num-addsub | 角�
 p-geo-parallel | 垂直与平行 | p-geo-lines | 点到直线的距离、画垂线与平行线
 p-geo-triangle | 三角形的认识 | p-geo-lines | 按角按边分类、内角和 180°、三边关系、高
 p-geo-quad | 四边形的认识 | p-geo-parallel | 长方形、正方形、平行四边形、梯形的特征
-p-geo-perimeter | 周长 | p-geo-quad, p-num-addsub | 长方形与正方形的周长、不规则图形的周长
+p-geo-perimeter | 周长 | p-geo-quad, p-num-mul | 长方形与正方形的周长、不规则图形的周长
 p-geo-area | 多边形的面积 | p-geo-perimeter, p-geo-triangle, p-num-mul | 面积单位、长方形平行四边形三角形梯形面积、割补法
 p-geo-circle | 圆的周长与面积 | p-geo-area, p-frac-decops | 圆心半径直径、π、扇形与圆环
 p-geo-solid | 长方体与正方体 | p-geo-area | 展开图、表面积、体积与容积
 p-geo-cylinder | 圆柱与圆锥 | p-geo-solid, p-geo-circle | 侧面展开、表面积、体积、等底等高的关系
-p-geo-transform | 轴对称、平移与旋转 | p-geo-lines | 对称轴、方格纸上的平移与旋转
+p-geo-transform | 轴对称、平移与旋转 | p-geo-quad | 对称轴、方格纸上的平移与旋转
 p-geo-position | 位置与方向 | p-geo-lines | 数对表示位置、八个方向、路线图
 
 @domain p-app | 量、统计与应用问题 | app | 计量单位、数据初步和经典应用题模型
@@ -60,4 +60,4 @@ p-app-work | 工程问题 | p-frac-muldiv | 工作总量看作单位“1”、�
 p-app-chicken | 鸡兔同笼与假设法 | p-num-mixed | 假设法、列表法
 p-app-tree | 植树问题与周期问题 | p-num-div | 两端都栽、封闭图形、周期与余数
 p-app-pigeon | 抽屉原理与逻辑推理 | p-num-div | 最不利原则、简单推理
-p-app-pattern | 找规律 | p-num-addsub, p-num-mul | 数列规律、图形规律、等差求和（高斯求和）
+p-app-pattern | 找规律 | p-num-div | 数列规律、图形规律、等差求和（高斯求和）

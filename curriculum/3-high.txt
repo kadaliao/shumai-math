@@ -6,7 +6,7 @@ h-set-sets | 集合及其运算 | m-eq-ineqsys | 元素与集合、子集、交�
 h-set-logic | 充分必要条件与量词 | h-set-sets, m-geo-proof | 充分条件必要条件、全称量词存在量词、命题的否定
 h-set-ineqprop | 不等式的性质 | m-eq-ineq | 作差比较法、不等式的基本性质
 h-set-quadineq | 一元二次不等式 | m-fn-quadeq, h-set-ineqprop | 三个“二次”的关系、含参讨论、恒成立问题
-h-set-amgm | 基本不等式 | h-set-ineqprop, m-num-radical | 均值不等式、一正二定三相等、“1”的代换
+h-set-amgm | 基本不等式 | h-set-quadineq, m-num-radical | 均值不等式、一正二定三相等、“1”的代换
 h-set-absineq | 绝对值不等式与柯西不等式 | h-set-amgm | 绝对值三角不等式、零点分段、柯西不等式
 h-set-proofs | 推理与证明 | h-set-logic | 合情推理与演绎推理、综合法、分析法、反证法
 h-set-induction | 数学归纳法 | h-set-proofs | 两步骤、第二数学归纳法、归纳-猜想-证明

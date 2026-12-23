@@ -43,19 +43,19 @@ g-dm-complex | 复流形与 Kähler 几何 | g-dm-hodge, u-cx-holo | 殆复结�
 g-ca-ideals | 素理想、极大理想与素谱 | u-alg-domains, u-logic-choice | Spec、Zariski 拓扑、幂零根与 Jacobson 根
 g-ca-local | 局部化 | g-ca-ideals | 分式环、局部环、局部-整体原理、Nakayama 引理
 g-ca-noether | Noether 环与 Hilbert 基定理 | g-ca-ideals, u-alg-module | 升链条件、Noether 模、Artin 环
-g-ca-integral | 整扩张与 Noether 正规化 | g-ca-noether, u-alg-field | 整闭包、上升下降定理、正规化引理
+g-ca-integral | 整扩张与 Noether 正规化 | g-ca-noether, g-ca-local, u-alg-field | 整闭包、上升下降定理、正规化引理
 g-ca-nullstellensatz | Hilbert 零点定理 | g-ca-integral | 弱形式与强形式、理想与代数集的对应
-g-ca-primary | 准素分解 | g-ca-noether | 相伴素理想、分解的存在与唯一性
+g-ca-primary | 准素分解 | g-ca-noether, g-ca-local | 相伴素理想、分解的存在与唯一性
 g-ca-dimension | 维数理论 | g-ca-integral, g-ca-local | Krull 维数、主理想定理、正则局部环
 g-ca-dedekind | 离散赋值环与 Dedekind 整环 | g-ca-dimension | DVR 的等价刻画、理想的唯一分解、分式理想
-g-ca-tensor | 张量积、平坦性与完备化 | g-ca-local, u-la-dual | 张量积的泛性质、平坦模、I-进完备化、Hensel 引理
+g-ca-tensor | 张量积、平坦性与完备化 | g-ca-local, g-ca-noether, u-la-dual | 张量积的泛性质、平坦模、I-进完备化、Hensel 引理
 
 @domain g-ag | 代数几何 | geo | 多项式方程组的几何
 g-ag-varieties | 仿射簇与射影簇 | g-ca-nullstellensatz | 坐标环、射影空间、齐次理想、不可约分支
 g-ag-morphisms | 态射、有理映射与双有理等价 | g-ag-varieties | 正则函数、函数域、胀开（blow-up）
 g-ag-smooth | 切空间、光滑性与奇点 | g-ag-morphisms, g-ca-dimension | Zariski 切空间、Jacobi 判别、奇点消解的陈述
 g-ag-curves | 代数曲线与 Riemann–Roch 定理 | g-ag-smooth, g-ca-dedekind | 除子、亏格、Riemann–Roch、Hurwitz 公式
-g-ag-schemes | 概形 | g-ag-varieties, g-hom-sheaves, g-ca-local | 仿射概形、结构层、纤维积、概形的基本性质
+g-ag-schemes | 概形 | g-ag-varieties, g-hom-sheaves, g-ca-tensor | 仿射概形、结构层、纤维积、概形的基本性质
 g-ag-cohomology | 凝聚层与概形的上同调 | g-ag-schemes, g-ca-tensor | 拟凝聚层、射影空间的上同调、Serre 对偶
 g-ag-divisors | 除子、线丛与相交理论 | g-ag-cohomology, g-ag-curves | Weil 与 Cartier 除子、Picard 群、丰沛性、曲面上的相交数
 g-ag-elliptic | 椭圆曲线 | g-ag-curves, u-cx-continuation | Weierstrass 方程、群律、复环面与 ℘ 函数、Mordell–Weil 定理
@@ -64,7 +64,7 @@ g-ag-moduli | 模空间初步 | g-ag-divisors | 分类问题、Grassmann 簇、H
 @domain g-rep | 群表示论 | alg | 把抽象的群变成矩阵
 g-rep-finite | 有限群表示与特征标 | u-alg-action, u-la-diag, u-la-inner | Maschke 定理、Schur 引理、特征标正交关系、特征标表
 g-rep-induced | 诱导表示与 Frobenius 互反律 | g-rep-finite, g-ca-tensor | 限制与诱导、Mackey 理论初步
-g-rep-symmetric | 对称群的表示与 Young 图 | g-rep-finite, u-disc-special | Specht 模、钩长公式、Schur–Weyl 对偶
+g-rep-symmetric | 对称群的表示与 Young 图 | g-rep-induced, u-disc-special | Specht 模、钩长公式、Schur–Weyl 对偶
 g-rep-quiver | 箭图表示与 Gabriel 定理 | g-lie-roots, g-hom-abelian | 箭图及其表示、有限表示型与 Dynkin 图
 
 @domain g-lie | 李群与李代数 | alg | 连续对称性的理论
@@ -116,8 +116,8 @@ g-pde-parabolic | 抛物方程与半群方法 | g-pde-elliptic, u-pde-heat | Gal
 g-pde-hyperbolic | 双曲方程与能量估计 | g-pde-sobolev, u-pde-wave | 有限传播速度、对称双曲组、局部适定性
 g-pde-nonlinear | 非线性偏微分方程的基本方法 | g-pde-elliptic, u-opt-variation | 不动点方法、变分法与直接方法、紧性与弱收敛
 g-pde-conservation | 守恒律与激波 | g-pde-hyperbolic | 特征线相交、弱解、熵条件、Riemann 问题
-g-pde-dispersive | 色散方程与 Strichartz 估计 | g-pde-lp, g-pde-hyperbolic | Schrödinger 与波方程的色散估计、适定性理论
-g-pde-fluid | 流体方程：Euler 与 Navier–Stokes | g-pde-parabolic, g-pde-nonlinear | 方程的推导、Leray 弱解、二维整体正则性、涡量
+g-pde-dispersive | 色散方程与 Strichartz 估计 | g-pde-lp, g-pde-hyperbolic, g-pde-sobolev | Schrödinger 与波方程的色散估计、适定性理论
+g-pde-fluid | 流体方程：Euler 与 Navier–Stokes | g-pde-parabolic, g-pde-nonlinear, g-pde-singular | 方程的推导、Leray 弱解、二维整体正则性、涡量
 
 @domain g-dyn | 动力系统与遍历论 | ana | 长时间行为的定性理论
 g-dyn-topological | 拓扑动力系统 | u-top-compact, u-ode-stability | 轨道、极限集、回复性、拓扑共轭、圆周旋转
