@@ -1,7 +1,7 @@
 {
   "name": "learn-math",
   "version": "1.0.0",
-  "description": "数学宇宙：从小学到前沿的互动数学知识图谱",
+  "description": "数脉：会生长的数学知识图谱，从小学到前沿",
   "scripts": {
     "validate": "node tools/validate.mjs",
     "build": "node tools/build.mjs",
