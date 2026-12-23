@@ -140,7 +140,15 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | 局部光滑化、Kakeya 与限制性猜想 | 10 月 | OpenAI | f-ana-kakeya |
 | 光滑四维庞加莱猜想不成立 | 12 月 4 日 | OpenAI；12 月 7 日另有一份独立的 Lean 证明，第三方已核验两份。“存在怪四维球面”已形式化并核验；“有无穷多个”等更强的结论 12 月 12 日才补 Lean，未见核验；手稿还没有外部数学家完整审读 | f-geo-4manifolds |
 | $S^6$ 上存在复结构 | 8 月 | Alpöge 公布，由 Claude 得到 | g-dm-complex |
-| 否定指数时间假设 ETH；唯一博弈猜想 | 10 月 | 手稿与 Lean，未经同行评议 | f-cs-pnp、f-cs-pcp |
+| 指数时间假设 ETH 不成立 | 10 月 26 日 | OpenAI 与 Anthropic 同日各自公布；Anthropic 的 Lean 直接证明 ETH 为假，OpenAI 的只覆盖计数算法的时间界；没有公开的人工陈述核对，归第 3 档 | f-cs-pnp |
+| 3SUM、APSP 假设不成立 | 10 月 5 日 | Alman 与 Vassilevska Williams，关键算法由 Anthropic 的模型发现；第 3 档 | f-cs-pnp |
+| 唯一游戏猜想（也译唯一博弈猜想）成立 | 9 月 23 日稿，10 月 6 日公布 | OpenAI；第 3 档 | f-cs-pcp |
+| VP≠VNP；矩阵乘法指数 $\omega=\frac94$ | 10 月 2 日至 11 月 24 日 | OpenAI、Anthropic；显式门数下界不在 Lean 内；第 3 档 | f-cs-circuit |
+| KLS 猜想 | 9 月起 | 多份预印本与形式化登记，登记的陈述与通常形式是否等价未核对；第 3 档 | f-cs-sampling |
+| 整数分解的严格 $L[\frac13]$ 算法；椭圆曲线离散对数的亚指数算法 | 11 月 25 日；12 月 3 日至 16 日 | 都没有独立核对，Lean 只覆盖较弱的版本或没有；第 3 档 | f-cs-crypto |
+| 球堆积上界指数 0.6044 | 8 月 1 日 | OpenAI“十项结果”之一，附 Lean；第 3 档 | f-comb-sphere |
+| 非 sofic 群 | 8 月 1 日；9 月 23 日 | OpenAI 两项不同的结果：前者是“十项结果”之一（有限表现的例子，附 Lean），后者是第 197 族，“非 sofic”这一推论不在它的 Lean 陈述内 | f-comb-graphlimits、f-ana-connes |
+| 向日葵猜想 | 11 月 24 日 | OpenAI；第 3 档 | f-comb-threshold |
 | 特征 $p$ 的奇点消解 | 12 月 | Bhatt 与 Kollár 代为公布的匿名 Lean 证明，核对未完成 | g-ag-smooth |
 | 二维 Fontaine–Mazur 猜想 $p=2$ 的情形 | 10 月 6 日 | OpenAI 手稿，没有形式化 | f-nt-padichodge |
 | Beal 猜想 | 12 月 14 日 | OpenAI，Lean 证明已由第三方核查，与手稿走的是不同路线 | f-nt-flt |

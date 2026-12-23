@@ -51,7 +51,7 @@ Valiant（1979）提出了代数版本：电路的门换成域上的加法和乘
 
 $$\operatorname{perm}(X)=\sum_{\sigma\in S_n}\prod_{i=1}^n x_{i\sigma(i)}$$
 
-在特征不为 $2$ 的域上是 $\mathsf{VNP}$ 完全的。$\mathsf{VP}$ vs $\mathsf{VNP}$ 基本等价于问：把 $n\times n$ 的积和式写成一个 $m\times m$ 矩阵（其元素是变量的仿射线性函数）的行列式，$m$ 至少要多大？长期以来最好的下界只有 $m\ge n^2/2$（Mignon–Ressayre，2004）。
+在特征不为 $2$ 的域上是 $\mathsf{VNP}$ 完全的。与 $\mathsf{VP}$ vs $\mathsf{VNP}$ 密切相关的是 Valiant 的行列式复杂度问题：把 $n\times n$ 的积和式写成一个 $m\times m$ 矩阵（其元素是变量的仿射线性函数）的行列式，$m$ 至少要多大？（“$m$ 必须超多项式”严格等价的是把 $\mathsf{VP}$ 换成代数分支程序类 $\mathsf{VBP}$ 后的分离 $\mathsf{VBP}\ne\mathsf{VNP}$。$\mathsf{VP}\ne\mathsf{VNP}$ 推出它，反过来则不知道。）长期以来最好的下界只有 $m\ge n^2/2$（Mignon–Ressayre，2004）。
 
 **几何复杂性理论（GCT）**由 Mulmuley 与 Sohoni（2001）提出：把问题表述成“积和式是否落在行列式的 $\mathrm{GL}$ 轨道闭包里”，再用表示论寻找“障碍”——出现在一个坐标环里而不出现在另一个里的不可约表示。这条路线有意利用行列式和积和式的特殊对称性，因而不是自然证明。它也遇到了挫折：Bürgisser、Ikenmeyer 与 Panova 证明最简单的一类障碍（出现性障碍）不可能给出超多项式下界。另一方面，Limaye、Srinivasan 与 Tavenas（2021）首次对常数深度的代数电路证明了超多项式下界。
 
@@ -59,18 +59,20 @@ $$\operatorname{perm}(X)=\sum_{\sigma\in S_n}\prod_{i=1}^n x_{i\sigma(i)}$$
 
 对一般布尔电路，$\mathsf{NP}\not\subseteq\mathsf{P/poly}$ 仍未解决，也没有任何证明声明。但在代数模型中，2026 年下半年出现了几项由 AI 模型得到的证明声明。下面沿用“P vs NP 问题”一篇中的四档状态（第 1 档：经同行评议并被接受的定理；第 2 档：形式化证明已被第三方独立编译、陈述也经核对，但尚无同行评议；第 3 档：已公布而核对未完成；第 4 档：未解决）。
 
+**积和式的代数下界（2026 年 8 月，第 3 档）。** OpenAI 8 月 1 日公布的十项结果中有一项声称：计算 $n\times n$ 积和式的无除法代数电路需要 $\Omega(n^2\log\log n)$ 个门，代数公式需要 $\Omega(n^4/\log n)$ 个叶子，附 Lean 形式化，未经同行评议。
+
 **$\mathsf{VP}\ne\mathsf{VNP}$（2026 年 11 月下旬，第 3 档）。**
 
 - Anthropic 公布了由其内部模型得到的证明，附 Lean 形式化。陈述是：对每个域，计算 $m\times m$ 的 Hamilton 圈多项式的代数电路——以及特征不为 $2$ 时计算积和式的代数电路——规模都超过 $m^{c(\log m)^{1/3}}=2^{c(\log m)^{4/3}}$（$m$ 充分大），对“逼近电路”同样成立。这个界超过任何多项式，但远小于指数。由此得到 $\mathsf{VP}\subsetneq\mathsf{VNP}$，并且 $\mathsf{VNP}$ 不含于 $\mathsf{VP}$ 的闭包。
-- OpenAI 在 11 月 23 日公布了题为“VP 与 VNP 不同”的稿件（称结果于 11 月 6 日得到），对一族显式的 $\mathsf{VNP}$ 多项式给出边界代数电路规模的下界 $\exp(\Omega((\log n)^{5/4}))$，并转移到 Hamilton 圈多项式和（特征不为 $2$ 时的）积和式；次日的后续稿件包含并加强了它。
+- OpenAI 在 11 月 23 日公布了题为“VP 与 VNP 不同”的稿件（称结果于 11 月 6 日得到），对一族显式的 $\mathsf{VNP}$ 多项式给出边界代数电路规模的下界 $\exp(\Omega((\log n)^{5/4}))$，并转移到 Hamilton 圈多项式和（特征不为 $2$ 时的）积和式；次日的后续稿件包含并加强了它：声称对每个域都有 $\mathsf{VF}\subsetneq\mathsf{VBP}\subsetneq\mathsf{VP}\subsetneq\mathsf{VNP}$，见证多项式在 $n\times n$ 网格上需要 $n^{\Omega((\log n)^{1/12})}$ 规模的电路。据发布方说明，Lean 形式化覆盖了这三个严格包含以及 Hamilton 圈多项式、积和式的超多项式下界，论文中更强的显式界没有形式化。
 - 据 Fortnow 的解读，Anthropic 的证明用 Strassen 渐近谱理论的一个变体把问题分成两种情形，一种用秩论证、一种用对角线法处理，基本不使用 GCT 的代数几何工具。
 - 核对情况：Anthropic 的说明自己写明“没有人类数学家检查过这个证明”，并提醒 Lean 陈述与论文陈述是否一致没有机器可以检查；截至 2026 年 12 月，两份证明都未经独立验证和同行评议。
 
 **矩阵乘法指数（2026 年 10 月至 11 月，第 3 档）。**
 
-- OpenAI 日期为 10 月 2 日的稿件（10 月 6 日公布）声称 $\omega\le\frac94$ 在每个域上成立；此前公认的上界约为 $2.3713$。11 月初，Doğan、Lysikov、Sakabe 与 Walter 发表了阐述性的预印本，用 Coppersmith–Winograd“张量值”的一个变体重新推导了这个上界。
-- OpenAI 在 11 月 24 日的稿件进一步声称 $\omega$ **恰好等于** $\frac94$：计算 $n\times n$ 矩阵乘积的代数电路至少需要 $\lceil n^{9/4}/2\rceil$ 个非标量的乘除法门（此前只有 $n^2$ 常数倍量级的下界）。按发布方的说明，Lean 形式化覆盖的是不含除法的电路。
-- 有人从同一组稿件中整理出一个一般**布尔**电路上关于“元素互异”问题的超线性下界；如果成立，它将打破上文“显式函数只有约 $3n$ 下界”的局面。这一条目前只有整理者的笔记，核对程度最低。
+- OpenAI 日期为 10 月 2 日的稿件（10 月 6 日公布）声称在复数域上 $\omega\le\frac94$，附 Lean 形式化；同一组稿件对任意域只声称 $\omega<2.371054886$，对特征 $0$ 的域声称 $\omega<2.258$。此前公认的上界约为 $2.3713$。10 月 8 日与 11 日，Navot 在形式化登记处登记了把 Lean 证明推广到任意域、再到任意环的形式化。11 月 6 日，Doğan、Lysikov、Sakabe 与 Walter 发表了阐述性的预印本，用 Coppersmith–Winograd“张量值”的一个变体重新推导了这个上界，对每个域都成立。
+- OpenAI 在 11 月 24 日的稿件进一步声称 $\omega$ **恰好等于** $\frac94$：计算 $n\times n$ 矩阵乘积的代数电路至少需要 $\lceil n^{9/4}/2\rceil$ 个非标量的乘除法门（此前只有 $n^2$ 常数倍量级的下界）。按发布方的说明，Lean 形式化证明了不含除法的模型中每个域上 $\omega=\frac94$，以及允许除法不改变这个指数；每个 $n$ 上显式的 $\lceil n^{9/4}/2\rceil$ 门数下界没有形式化。
+- 11 月 25 日，Zamir 指出同一组稿件里的一个中间定理蕴含一般**布尔**电路的超线性下界；Weis 随即公布了附 Lean 证明的笔记：扇入为 $2$ 的布尔电路计算 $N$ 个输入比特上的“元素互异”问题，需要 $\Omega(N(\log N)^\sigma)$ 个门（$\sigma>0$ 是某个常数）。如果成立，它将打破上文“显式函数只有约 $3n$ 下界”的局面。此后有预印本把它推广到排序、图的无圈性等问题。这些都没有经过同行评议，Lean 陈述是否与笔记一致也未见独立核对。
 
 **怎样理解这些声明。** 形式化验证保证的是推导无误，不保证 Lean 里的陈述就是人们说的那个定理，也不等于证明已被理解。即使 $\mathsf{VP}\ne\mathsf{VNP}$ 成立，它也是代数模型中的结论：代数电路只能做域运算，不能像布尔电路那样“看比特”，由它推不出布尔电路的下界，更推不出 $\mathsf P\ne\mathsf{NP}$——Anthropic 的说明里也明确写着“这不解决 P vs NP”。本文不把上述声明当作定论，下文的题目也不依赖它们是否成立。
 
@@ -163,7 +165,7 @@ Karp–Lipton 定理的结论是 $\mathsf{PH}=\Sigma_2^p$。它没有推出 $\ma
 - ( ) $\mathsf{P/poly}\subseteq\mathsf{NP}$
 
 ### 解析
-多项式时间的计算可以展开成多项式规模电路，所以 $\mathsf P\subseteq\mathsf{P/poly}$，由此第三项是它的直接推论（若 $\mathsf P=\mathsf{NP}$ 则 $\mathsf{NP}\subseteq\mathsf{P/poly}$）。任何一元语言（只含形如 $1^n$ 的串）都在 $\mathsf{P/poly}$ 中，因为每个长度只需记住一个比特的答案；取不可判定的一元语言即得第二项。既然含有不可判定语言，$\mathsf{P/poly}$ 就不可能包含于 $\mathsf{NP}$。
+多项式时间的计算可以展开成多项式规模电路，所以 $\mathsf P\subseteq\mathsf{P/poly}$，“若 $\mathsf{NP}\not\subseteq\mathsf{P/poly}$ 则 $\mathsf P\ne\mathsf{NP}$”是它的直接推论（若 $\mathsf P=\mathsf{NP}$ 则 $\mathsf{NP}\subseteq\mathsf{P/poly}$）。任何一元语言（只含形如 $1^n$ 的串）都在 $\mathsf{P/poly}$ 中，因为每个长度只需记住一个比特的答案；取不可判定的一元语言，就说明 $\mathsf{P/poly}$ 含有不可判定的语言。既然含有不可判定语言，$\mathsf{P/poly}$ 就不可能包含于 $\mathsf{NP}$。
 
 ## [tf] 难度3
 在 Valiant 的代数复杂性框架中，行列式属于 $\mathsf{VP}$，而积和式（在特征不为 $2$ 的域上）是 $\mathsf{VNP}$ 完全的。

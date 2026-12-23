@@ -34,7 +34,7 @@ summary: 不含三项等差数列的集合能有多大：Roth 定理、Kelley–
 | 2023 | Kelley–Meka | $N\exp\left(-c(\log N)^{1/12}\right)$ |
 | 2023 | Bloom–Sisask | $N\exp\left(-c(\log N)^{1/9}\right)$ |
 
-截至 2026 年，另有预印本声称把指数 $1/9$ 进一步提高到接近 $1/6$，这些更新的结果仍在同行评议中。
+截至 2026 年，另有预印本声称把指数 $1/9$ 进一步提高到接近 $1/6$（Raghavan 2026 年 3 月的预印本声称 $N\exp\left(-c(\log N)^{1/6}/\log\log N\right)$），这些更新的结果仍在同行评议中。
 
 表中有两个值得记住的节点。一是 $N/\log N$ 这道“对数障碍”：素数的个数就是这个量级，突破它意味着方法强到足以单凭密度处理素数那样稀疏的集合。Bloom–Sisask 2020 年的界 $N/(\log N)^{1+c}$ 直接推出 Erdős 倒数和猜想的 $k=3$ 情形：若 $\sum_{a\in A}1/a=\infty$，则 $A$ 含三项等差数列。二是 Kelley–Meka 的界不再是“$N$ 除以 $\log N$ 的某个幂”，而是除以一个比 $\log N$ 的任意幂都大的量。
 
@@ -190,7 +190,7 @@ Kelley–Meka 的界是 $N\exp(-c(\log N)^{1/12})$。$N/(\log N)^{1+c}$ 是 Bloo
 - (x) 在 $\F_3^n$ 中，不含三项等差数列的集合的大小至多为 $C^n$，其中 $C<3$ 是常数
 
 ### 解析
-第一条：Behrend 给出 $r_3(N)\ge N\exp(-C\sqrt{\log N})$，它大于任何 $N^{1-c}$。第二条：这正是 Bloom–Sisask 结果的意义，推导见本节最后一道解答题。第四条是 Ellenberg–Gijswijt 用多项式方法得到的 cap set 上界（$C\approx2.756$）。第三条错：由素数定理，素数的密度趋于 $0$，Roth 定理不适用；素数中有无穷多个三项等差数列是 van der Corput 在 1939 年用圆法证明的。
+关于 Behrend 构造：它给出 $r_3(N)\ge N\exp(-C\sqrt{\log N})$，大于任何 $N^{1-c}$。关于倒数和：这正是 Bloom–Sisask 结果的意义，推导见本节最后一道解答题。$\F_3^n$ 中的 $C^n$ 上界是 Ellenberg–Gijswijt 用多项式方法得到的 cap set 上界（$C\approx2.756$）。关于素数的说法是错的：由素数定理，素数的密度趋于 $0$，Roth 定理不适用；素数中有无穷多个三项等差数列是 van der Corput 在 1939 年用圆法证明的。
 
 ## [fill] 难度3
 在 $\{0,1,\dots,3^5-1\}$ 中，三进制表示只含数字 $0$ 和 $1$ 的数共有 ____ 个。
