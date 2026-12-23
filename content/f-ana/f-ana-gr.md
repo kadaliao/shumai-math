@@ -47,7 +47,7 @@ Schoen–Yau（1979 年起）用稳定极小曲面证明了它，Witten（1981�
 
 $$m\ge\sqrt{\frac{A}{16\pi}},$$
 
-等号当且仅当外部是 Schwarzschild 的空间截面。Huisken–Ilmanen 用逆平均曲率流、Bray 用共形流分别在 2001 年前后给出证明。不要求时间对称的一般（时空型）Penrose 不等式长期未能解决。
+等号当且仅当外部是 Schwarzschild 的空间截面。Huisken–Ilmanen 用逆平均曲率流、Bray 用共形流分别在 2001 年前后给出证明。不要求时间对称的一般（时空型）Penrose 不等式长期未能解决，截至 2026 年只有附加假设下的结果和未经同行评议的声明（见下）。
 
 ## 稳定性问题
 
@@ -63,7 +63,7 @@ $$m\ge\sqrt{\frac{A}{16\pi}},$$
 | Schwarzschild 在受限扰动类下的非线性稳定性 | Klainerman–Szeftel（2020）；Dafermos–Holzegel–Rodnianski–Taylor（2021 年公布） |
 | 慢旋转 Kerr（$\lvert a\rvert\ll M$）的非线性稳定性 | Klainerman–Szeftel，以及与 Giorgi、Shen 合作的系列长文（2021–2022 年公布，随后陆续发表） |
 | 整个亚极端范围的线性稳定性 | Häfner–Hintz–Vasy（2025 年预印本） |
-| 整个亚极端范围 $\lvert a\rvert<M$ 的非线性稳定性 | Hintz（2026 年 6 月预印本，三百余页，截至 2026 年底在同行评议中） |
+| 整个亚极端范围 $\lvert a\rvert<M$ 的非线性稳定性 | 两份方法不同的预印本：Hintz（2026 年 6 月，arXiv 2606.28253，三百余页，微局部方法）；Szeftel（2026 年 9 月，arXiv 2609.40068，把慢旋转情形的系列工作推广到 $\lvert a\rvert<M$，依赖与 Siyuan Ma 合作的两篇配套论文）。截至 2026 年底都还没有正式发表 |
 
 极端情形性质不同：Aretakis 发现极端视界上线性波的某些导数不衰减甚至增长。
 
@@ -76,14 +76,14 @@ $$m\ge\sqrt{\frac{A}{16\pi}},$$
 
 “一般”二字不可少。Christodoulou 对球对称的 Einstein–标量场系统给出了迄今最完整的图景：裸奇点的例子确实存在（1994），但它们在初值空间中不稳定、非一般（1999）。对无对称的真空方程，Rodnianski–Shlapentokh-Rothman（2023 年发表）构造了裸奇点型的解，说明“一般”这个限定同样必要。
 
-强监督的微妙之处在 Kerr 内部：精确的 Kerr 解可以越过 Cauchy 视界延拓，延拓不唯一。人们曾期望微小扰动会把 Cauchy 视界变成曲率奇点，使度量连连续延拓都做不到。Dafermos–Luk（2017 年公布）证明：只要外部稳定到 Kerr，扰动后的度量仍然可以**连续地**延拓过 Cauchy 视界，所以 $C^0$ 形式的强监督猜想是错的。现在的猜想改为在更高的正则性类（如 Christodoulou 提出的联络系数局部平方可积）中不可延拓。
+强监督的微妙之处在 Kerr 内部：精确的 Kerr 解可以越过 Cauchy 视界延拓，延拓不唯一。人们曾期望微小扰动会把 Cauchy 视界变成曲率奇点，使度量连连续延拓都做不到。Dafermos–Luk（2017 年公布，2025 年发表于 Annals of Mathematics）证明：只要外部稳定到 Kerr，扰动后的度量仍然可以**连续地**延拓过 Cauchy 视界，所以 $C^0$ 形式的强监督猜想是错的。现在的猜想改为在更高的正则性类（如 Christodoulou 提出的联络系数局部平方可积）中不可延拓。
 
 ## 仍未解决的问题（截至 2026 年）
 
 - 弱宇宙监督对无对称的一般真空初值；强宇宙监督的正确表述及其证明。
 - 一般的时空型 Penrose 不等式。
 - 极端 Kerr 附近的动力学；黑洞唯一性定理在去掉解析性假设后的情形；两个黑洞并合全过程的严格数学描述。
-- 需要留意：2026 年 10 月公开的一批 AI 生成手稿中，有条目声称处理了时空型 Penrose 不等式和 Kerr 附近的强宇宙监督问题；它们尚未经过同行评议，这里不计入已确立的结果。
+- 需要留意：2026 年 10 月 OpenAI 公开的一批模型生成手稿中，第 260 族声称对单端渐近平坦初值、在所有维数 $n\ge3$ 证明了时空型 Penrose 不等式（用包围面积的最小值陈述；所附 Lean 形式化只覆盖一些辅助结论，不覆盖一般的不等式），第 264 族声称在双端的亚极端旋转 Kerr 数据附近，对一个稠密 $G_\delta$ 集中的初值证明了联络局部平方可积意义下的强宇宙监督（没有形式化）。它们尚未经过同行评议，这里不计入已确立的结果。
 
 ## 与其他方向的联系
 
@@ -198,18 +198,18 @@ $A(\rho)=4\pi\big(\rho+m+\frac{m^2}{4\rho}\big)^2$，括号内函数的导数 $1
 - ( ) Kerr 族中 $\lvert a\rvert>M$ 的解仍然具有事件视界
 
 ### 解析
-前三项依次是 Choquet-Bruhat（及 Geroch）、Huisken–Ilmanen 与 Bray、Christodoulou 的定理。无对称情形的弱宇宙监督是公认的大难题。$\lvert a\rvert>M$ 的 Kerr 解没有视界，是裸奇点解，这也是亚极端条件的由来。
+局部存在唯一性是 Choquet-Bruhat（及 Geroch）的定理，Riemann 型 Penrose 不等式是 Huisken–Ilmanen 与 Bray 的定理，球对称标量场情形裸奇点的非一般性是 Christodoulou 的定理。无对称情形的弱宇宙监督是公认的大难题。$\lvert a\rvert>M$ 的 Kerr 解没有视界，是裸奇点解，这也是亚极端条件的由来。
 
 ## [choice] 难度4
 关于 Kerr 黑洞的非线性稳定性，下列哪项准确描述了截至 2026 年的状况？
 
 - ( ) 对包括极端情形在内的所有 $\lvert a\rvert\le M$，已于 1993 年证明
-- (x) 慢旋转情形（$\lvert a\rvert\ll M$）已有完整证明并陆续发表；整个亚极端范围的证明已以预印本公布，尚在同行评议中
+- (x) 慢旋转情形（$\lvert a\rvert\ll M$）已有完整证明并陆续发表；整个亚极端范围的证明在 2026 年以预印本公布，尚未正式发表
 - ( ) 连 Schwarzschild 解的线性稳定性都还没有证明
 - ( ) Kerr 解已被证明在一般扰动下非线性不稳定
 
 ### 解析
-1993 年证明的是 Minkowski 时空的稳定性。Schwarzschild 的线性稳定性由 Dafermos–Holzegel–Rodnianski 证明；慢旋转 Kerr 的非线性稳定性由 Klainerman–Szeftel 等人完成；Hintz 2026 年的预印本宣称覆盖整个亚极端范围，是否成立有待评议。极端情形有 Aretakis 型的线性不稳定现象，但那不是“Kerr 一般不稳定”。
+1993 年证明的是 Minkowski 时空的稳定性。Schwarzschild 的线性稳定性由 Dafermos–Holzegel–Rodnianski 证明；慢旋转 Kerr 的非线性稳定性由 Klainerman–Szeftel 等人完成；Hintz 与 Szeftel 在 2026 年先后公布的预印本各自宣称覆盖整个亚极端范围，截至 2026 年底都还没有正式发表。极端情形有 Aretakis 型的线性不稳定现象，但那不是“Kerr 一般不稳定”。
 
 ## [open] 难度4
 用自己的话解释：为什么说 Einstein 方程在一般坐标下“不是”双曲方程，而选取波坐标后就成了波动方程？这与解的唯一性有什么关系？

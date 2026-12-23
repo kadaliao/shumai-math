@@ -92,7 +92,7 @@ $$u\otimes u\ \to\ v\otimes u\ \to\ v\otimes v,\qquad u\otimes v\ \text{（孤�
 
 一条含 $3$ 个顶点的链加一个孤立点，正好读出 $V_1\otimes V_1\cong V_2\oplus V_0$。对一般的 $\mathfrak g$，张量积分解的重数、Littlewood–Richardson 规则等，都变成了在图上数连通分支。
 
-几乎同时，Lusztig 用箭图表示空间上的反常层构造了**典范基**，它与 Kashiwara 的整体晶体基一致，并具有显著的正性：结构常数是 $q$ 的非负整系数 Laurent 多项式。对这种正性的追问催生了丛代数（见“丛代数与全正性”）与范畴化。
+几乎同时，Lusztig 用箭图表示空间上的反常层构造了**典范基**，它与 Kashiwara 的整体晶体基一致，并在 Cartan 矩阵对称的情形（例如 ADE 型）具有显著的正性：结构常数是 $q$ 的非负整系数 Laurent 多项式。对这种正性的追问催生了丛代数（见“丛代数与全正性”）与范畴化。
 
 ## 已知与未知
 
@@ -215,7 +215,7 @@ $\Delta(E)=E\otimes K+1\otimes E$，交换两个因子得 $K\otimes E+E\otimes1\
 - ( ) 晶体基是表示在 $q\to1$ 时的极限
 
 ### 解析
-前三项都对：$q$ 非单位根时表示论与经典平行；辫子关系保证 $\sigma_i\mapsto\check R_{i,i+1}$ 是辫群表示；$q=1$ 时 $\check R=P$，$P^2=\mathrm{id}$，表示降到 $S_n$ 上。第四项错：由 Hecke 关系 $\check R^2=(q-q^{-1})\check R+1$，只有 $q^2=1$ 时才是恒等。第五项错：晶体基出现在 $q\to0$。
+$q$ 非单位根时表示论与经典平行，所以 Clebsch–Gordan 规则不变；辫子关系保证 $\sigma_i\mapsto\check R_{i,i+1}$ 是辫群表示；$q=1$ 时 $\check R=P$，$P^2=\mathrm{id}$，表示降到 $S_n$ 上。“$\check R^2=\mathrm{id}$ 总成立”是错的：由 Hecke 关系 $\check R^2=(q-q^{-1})\check R+1$，只有 $q^2=1$ 时才是恒等。把晶体基说成 $q\to1$ 的极限也错：晶体基出现在 $q\to0$。
 
 ## [open] 难度4
 设 $P$ 是 $V\otimes V$ 上的对换，$R(u)=u\cdot\mathrm{id}+P$。证明它满足带谱参数的 Yang–Baxter 方程

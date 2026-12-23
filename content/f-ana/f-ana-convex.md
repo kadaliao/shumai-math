@@ -70,8 +70,8 @@ $$\partial_t\bar u+\nabla\cdot(\bar u\otimes\bar u)+\nabla\bar p=-\nabla\cdot R,
 
 - **选择原则**：野弱解有无穷多个，物理上实现的是哪一个？粘性消失极限能否挑出唯一的解？这是完全开放的。
 - **反常耗散**：对无外力的 Navier–Stokes 方程，当 $\nu\to0$ 时耗散率是否保持为正（湍流“第零定律”），没有严格证明。
-- **Leray 解**：凸积分尚不能构造满足能量不等式的 Navier–Stokes 弱解；Leray 解不唯一的现有证据来自另一条路线（自相似解的不稳定性，见 f-ana-ns）。
-- **等距嵌入的临界指数**：曲面的 $C^{1,\alpha}$ 等距嵌入在 $\alpha>\frac23$ 时刚性（Borisov），在 $\alpha<\frac15$ 时柔性已被证明；真正的分界在哪里并不清楚。
+- **Leray 解**：凸积分尚不能构造满足能量不等式的 Navier–Stokes 弱解；Leray 解不唯一的例子来自另外的路线：带外力的情形已正式发表（自相似解的不稳定性），无外力的情形截至 2026 年 12 月有几份预印本（见 f-ana-ns）。
+- **等距嵌入的临界指数**：曲面到 $\R^3$ 的 $C^{1,\alpha}$ 等距浸入在 $\alpha>\frac23$ 时刚性（Borisov），在 $\alpha<\frac15$ 时柔性已被证明（De Lellis–Inauen–Székelyhidi，2018），Cao–Hirsch–Inauen（2026 年发表）又把它推进到 $\alpha<\frac13$；真正的分界在哪里并不清楚。
 
 ## 与其他方向的联系
 
@@ -185,7 +185,7 @@ Nash–Kuiper 定理意味着：单位球面可以 $C^1$ 等距嵌入到 $\R^3$ 
 - ( ) Buckmaster–Vicol（2019）证明了 Navier–Stokes 方程的 Leray–Hopf 弱解不唯一
 
 ### 解析
-前两项正确。第三项与 Constantin–E–Titi 定理直接矛盾。第四项错在解的类别：Buckmaster–Vicol 的不唯一弱解有有限能量，但正则性低于 Leray–Hopf 类。
+Isett 的定理和“用高频振荡的二次项抵消 Reynolds 应力”的描述都准确。说指数大于 $\frac13$ 的弱解也可以耗散能量，与 Constantin–E–Titi 定理直接矛盾。关于 Buckmaster–Vicol 的说法错在解的类别：他们的不唯一弱解有有限能量，但正则性低于 Leray–Hopf 类。
 
 ## [open] 难度4
 用自己的话解释：为什么“解的弱极限不一定是解”这件事，既是分析非线性方程的障碍，又是凸积分构造野解的出发点？可以借助一维锯齿的例子。

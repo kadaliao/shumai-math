@@ -135,7 +135,7 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | 数域上的 Dedekind ζ、Artin $L$ 函数（含全纯性）、有限阶 Hecke $L$ 函数 | 12 月 7 日、12 日 | 两套各自独立的 Lean 证明：Alpöge、匿名合作者与 Claude（12 月 7 日公布陈述，12 日交证明），OpenAI（12 月 12 日）。第三方已独立编译，陈述是否忠实仍在核对 | f-nt-rh |
 | abc 猜想（及有效 Mordell、Szpiro、Vojta 等） | 12 月 7 日、12 日 | 同上两家各有一套 Lean 证明，第三方已独立检验通过。整数 abc 的陈述与公开的形式化猜想文本一致；数域 abc、有效 Mordell、Vojta 等只确认部分已编译，陈述待核。未经同行评议，与望月新一的 IUT 无关 | f-nt-abc |
 | BSD 猜想的秩部分、椭圆曲线 $L$ 函数的黎曼猜想 | 12 月 19 日 | OpenAI；只限 $\Q$ 上，不含首项系数公式。椭圆曲线的黎曼猜想在 f-nt-rh 的总表里也有一行 | f-nt-bsd |
-| Yang–Mills 理论的存在性 | 10 月 | OpenAI；不含质量间隙 | f-mp-yangmills |
+| Yang–Mills 理论的存在性 | 10 月 26 日 | OpenAI；不含质量间隙；第三方小组已独立编译并核对陈述，未经同行评议 | f-mp-yangmills |
 | Navier–Stokes 与 Euler 方程的有限时间爆破 | 9 月起 | 分带外力、无外力、全空间、有边界等不同版本，必须写清是哪一种 | f-ana-ns |
 | 局部光滑化、Kakeya 与限制性猜想 | 10 月 | OpenAI | f-ana-kakeya |
 | 光滑四维庞加莱猜想不成立 | 12 月 4 日 | OpenAI；12 月 7 日另有一份独立的 Lean 证明，第三方已核验两份。“存在怪四维球面”已形式化并核验；“有无穷多个”等更强的结论 12 月 12 日才补 Lean，未见核验；手稿还没有外部数学家完整审读 | f-geo-4manifolds |
@@ -149,6 +149,13 @@ summary: 一句话说清这个知识点学什么（不超过 60 字，可含行�
 | 球堆积上界指数 0.6044 | 8 月 1 日 | OpenAI“十项结果”之一，附 Lean；第 3 档 | f-comb-sphere |
 | 非 sofic 群 | 8 月 1 日；9 月 23 日 | OpenAI 两项不同的结果：前者是“十项结果”之一（有限表现的例子，附 Lean），后者是第 197 族，“非 sofic”这一推论不在它的 Lean 陈述内 | f-comb-graphlimits、f-ana-connes |
 | 向日葵猜想 | 11 月 24 日 | OpenAI；第 3 档 | f-comb-threshold |
+| 非 hyperlinear 群 | 9 月 29 日 | Alekseev–Liu–Thom 预印本；第 3 档 | f-ana-connes |
+| 自由群因子同构问题 | 10 月 6 日 | OpenAI，附 Lean；Shlyakhtenko 另有预印本；第 3 档 | f-ana-free |
+| 三维以上临界渗流无无穷团 | 8 月 28 日；10 月 | Anthropic、OpenAI 各有 Lean 证明，数学家已写出几份解说；没有找到公开的第三方审计报告，不要写成已核对完毕 | f-ana-sle |
+| Kerr 黑洞亚极端稳定性 | 6 月、9 月 | Hintz、Szeftel 各自的人写预印本；第 3 档 | f-ana-gr |
+| Anderson 模型的谱 | 10 月 | OpenAI；Lean 只覆盖辅助结论；第 3 档 | f-ana-rmt |
+| 正特征受限几何朗兰兹；无理水平量子几何朗兰兹 | 10 月 6 日 | OpenAI，无 Lean；第 3 档 | f-mp-geomlanglands |
+| Virasoro 猜想；超 Kähler SYZ 猜想 | 10 月 6 日起 | OpenAI，无 Lean；另有 Liu–Wang、Engel–Mauri 预印本；第 3 档 | f-mp-string |
 | 特征 $p$ 的奇点消解 | 12 月 | Bhatt 与 Kollár 代为公布的匿名 Lean 证明，核对未完成 | g-ag-smooth |
 | 二维 Fontaine–Mazur 猜想 $p=2$ 的情形 | 10 月 6 日 | OpenAI 手稿，没有形式化 | f-nt-padichodge |
 | Beal 猜想 | 12 月 14 日 | OpenAI，Lean 证明已由第三方核查，与手稿走的是不同路线 | f-nt-flt |
