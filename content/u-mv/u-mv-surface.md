@@ -252,7 +252,7 @@ $$\iiint_{[0,1]^3}(2x+2y+2z)\,\dd V=2\left(\frac12+\frac12+\frac12\right)=3.$$
 - ( ) $\operatorname{rot}(\operatorname{rot}F)=0$
 
 ### 解析
-$\operatorname{rot}(\nabla u)$ 的第一个分量是 $u_{zy}-u_{yz}=0$，其余类似。$\operatorname{div}(\operatorname{rot}F)=(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z$，六项混合偏导两两抵消。第三项是 Laplace 算子的定义。第四项的反例：$F=(x^2,0,0)$，$\operatorname{div}F=2x$，梯度为 $(2,0,0)$。第五项的反例：$F=(0,0,x^2)$，$\operatorname{rot}F=(0,-2x,0)$，再求旋度得 $(0,0,-2)$。
+$\operatorname{rot}(\nabla u)$ 的 $x$ 分量是 $u_{zy}-u_{yz}=0$，其余类似。$\operatorname{div}(\operatorname{rot}F)=(R_y-Q_z)_x+(P_z-R_x)_y+(Q_x-P_y)_z$，六项混合偏导两两抵消。$\operatorname{div}(\nabla u)=u_{xx}+u_{yy}+u_{zz}$ 就是 Laplace 算子的定义。$\nabla(\operatorname{div}F)=0$ 的反例：$F=(x^2,0,0)$，$\operatorname{div}F=2x$，梯度为 $(2,0,0)$。$\operatorname{rot}(\operatorname{rot}F)=0$ 的反例：$F=(0,0,x^2)$，$\operatorname{rot}F=(0,-2x,0)$，再求旋度得 $(0,0,-2)$。
 
 ## [tf] 难度4
 向量场 $F=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}$ 在原点以外处处满足 $\operatorname{div}F=0$，因此它穿过任何不经过原点的封闭曲面（外侧）的通量都为零。

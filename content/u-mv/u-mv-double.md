@@ -47,7 +47,7 @@ $$\sum_{i=1}^nf(\xi_i,\eta_i)\Delta\sigma_i$$
 
 特别地，$f$ 连续时两种次序的累次积分都等于二重积分，可以**交换积分次序**。
 
-**一般区域。**
+**一般区域。** 设 $f$ 在 $D$ 上连续，下面的边界函数 $\varphi_1,\varphi_2,\psi_1,\psi_2$ 也都连续。
 
 - **$x$ 型区域** $D=\{a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$：$\displaystyle\iint_Df=\int_a^b\dd x\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y$。
 - **$y$ 型区域** $D=\{c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}$：$\displaystyle\iint_Df=\int_c^d\dd y\int_{\psi_1(y)}^{\psi_2(y)}f(x,y)\,\dd x$。
@@ -189,7 +189,7 @@ $$\iint_Dx\,\dd x\dd y=\int_0^1\dd x\int_{x^2}^xx\,\dd y=\int_0^1x(x-x^2)\,\dd x
 - ( ) $\displaystyle\int_{x^2}^x\dd y\int_0^1f(x,y)\,\dd x$
 
 ### 解析
-区域 $D=\{0\le x\le1,\ x^2\le y\le x\}$，夹在抛物线 $y=x^2$（下）与直线 $y=x$（上）之间。固定 $y\in[0,1]$，水平线与区域的交是 $x$ 从直线上的 $x=y$ 到抛物线上的 $x=\sqrt y$（$0<y<1$ 时 $y<\sqrt y$）。所以是 $\int_0^1\dd y\int_y^{\sqrt y}f\,\dd x$。第二项上下限颠倒，差一个负号；第四项的外层积分限含变量，没有意义。
+区域 $D=\{0\le x\le1,\ x^2\le y\le x\}$，夹在抛物线 $y=x^2$（下）与直线 $y=x$（上）之间。固定 $y\in[0,1]$，水平线与区域的交是 $x$ 从直线上的 $x=y$ 到抛物线上的 $x=\sqrt y$（$0<y<1$ 时 $y<\sqrt y$）。所以是 $\int_0^1\dd y\int_y^{\sqrt y}f\,\dd x$。$\int_0^1\dd y\int_{\sqrt y}^yf\,\dd x$ 的内层上下限颠倒，差一个负号；$\int_0^1\dd y\int_{y^2}^yf\,\dd x$ 对应的是另一个区域 $y^2\le x\le y$；$\int_{x^2}^x\dd y\int_0^1f\,\dd x$ 的外层积分限含变量，没有意义。
 
 ## [choice] 难度3
 设 $D=\{x^2+y^2\le1\}$，则 $\displaystyle\iint_D\sqrt{x^2+y^2}\,\dd x\dd y$ 等于

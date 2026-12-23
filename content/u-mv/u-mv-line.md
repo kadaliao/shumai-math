@@ -46,7 +46,7 @@ $$\int_Lf\,\dd s=\int_\alpha^\beta f\bigl(x(t),y(t)\bigr)\sqrt{x'(t)^2+y'(t)^2}\
 
 $$\int_LP\,\dd x+Q\,\dd y.$$
 
-**计算。** 设 $L$：$x=x(t)$，$y=y(t)$，$t=\alpha$ 对应起点，$t=\beta$ 对应终点，则
+**计算。** 设 $L$：$x=x(t)$，$y=y(t)$ 是光滑曲线，$P,Q$ 在 $L$ 上连续，$t=\alpha$ 对应起点，$t=\beta$ 对应终点，则
 
 $$\int_LP\,\dd x+Q\,\dd y=\int_\alpha^\beta\bigl[P(x(t),y(t))\,x'(t)+Q(x(t),y(t))\,y'(t)\bigr]\dd t.$$
 
@@ -248,7 +248,7 @@ $$\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1-(-1)=2,\qquad\oi
 - ( ) 在 $D$ 内处处有 $\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}=0$
 
 ### 解析
-前三项就是定理中的等价条件。后两项与路径无关没有逻辑关系：取 $P=x$，$Q=0$，$x\,\dd x=\dd\left(\dfrac{x^2}2\right)$ 与路径无关，但 $P_x=1\ne0=Q_y$，$P_x+Q_y=1\ne0$；反过来 $P=y$，$Q=-x$ 满足 $P_x=Q_y=0$ 和 $P_x+Q_y=0$，但 $P_y=1\ne-1=Q_x$，与路径有关。
+绕任意分段光滑闭曲线的积分为零、$P\,\dd x+Q\,\dd y$ 是全微分、$P_y=Q_x$，这三个是定理中的等价条件。$P_x=Q_y$ 和 $P_x+Q_y=0$ 则与路径无关没有逻辑关系：取 $P=x$，$Q=0$，$x\,\dd x=\dd\left(\dfrac{x^2}2\right)$ 与路径无关，但 $P_x=1\ne0=Q_y$，$P_x+Q_y=1\ne0$；反过来 $P=y$，$Q=-x$ 满足 $P_x=Q_y=0$ 和 $P_x+Q_y=0$，但 $P_y=1\ne-1=Q_x$，与路径有关。
 
 ## [fill] 难度3
 设 $L$ 是上半圆周 $y=\sqrt{2x-x^2}$ 上从 $(0,0)$ 到 $(1,1)$ 的一段弧，则 $\displaystyle\int_L(x^2-y)\,\dd x-(x+y^2)\,\dd y=$ ____

@@ -33,7 +33,7 @@ $$\frac{\dd y}{\dd x}=f(x,y),\qquad y(x_0)=y_0,$$
 $$|f(x,y_1)-f(x,y_2)|\le L\,|y_1-y_2|.$$
 
 - **常用的充分条件**：若 $\dfrac{\partial f}{\partial y}$ 在 $R$ 上存在且连续（从而有界），由微分中值定理可取 $L=\max\limits_R\left|\dfrac{\partial f}{\partial y}\right|$。
-- Lipschitz 条件比可导弱：$f=|y|$ 在 $y=0$ 处不可导，但 $\big||y_1|-|y_2|\big|\le|y_1-y_2|$，$L=1$。
+- Lipschitz 条件比“$\dfrac{\partial f}{\partial y}$ 连续”弱：$f=|y|$ 在 $y=0$ 处不可导，但 $\big||y_1|-|y_2|\big|\le|y_1-y_2|$，$L=1$。
 - $f=\sqrt{|y|}$、$f=\sqrt[3]{y}$ 在含 $y=0$ 的矩形上不满足：$\dfrac{|f(y)-f(0)|}{|y|}$ 在 $y\to0$ 时无界。
 
 ## Picard 存在唯一性定理
@@ -88,7 +88,7 @@ $$|\varphi(x)-\psi(x)|\le|y_1-y_2|\,e^{L|x-x_0|}.$$
 
 **延拓定理** 在上述条件下，过 $G$ 内任一点的解都可以延拓成**饱和解**，它的最大存在区间是开区间 $(\alpha,\beta)$；并且当 $x\to\beta^-$（或 $x\to\alpha^+$）时，点 $(x,\varphi(x))$ 趋于 $G$ 的边界，即最终离开 $G$ 的任何一个有界闭子集。
 
-当 $G$ 是全平面时，结论变成二择一：要么 $\beta=+\infty$，要么 $\beta<+\infty$ 且 $|\varphi(x)|\to\infty$（$x\to\beta^-$），称为解在有限时间**爆破**。右端光滑并不能阻止爆破（见例 3）。一个常用的不爆破的充分条件是线性增长：若 $|f(x,y)|\le A|y|+B$，则所有解在 $(-\infty,+\infty)$ 上存在；线性方程就属于这种情形。
+当 $G$ 是全平面时，结论变成二择一：要么 $\beta=+\infty$，要么 $\beta<+\infty$ 且 $|\varphi(x)|\to\infty$（$x\to\beta^-$），称为解在有限时间**爆破**。右端光滑并不能阻止爆破（见例 3）。一个常用的不爆破的充分条件是线性增长：若 $|f(x,y)|\le A|y|+B$，则所有解在 $(-\infty,+\infty)$ 上存在；线性方程 $y'=a(x)y+b(x)$ 在系数连续的每个有界闭区间上都满足这样的估计，所以解在系数连续的整个区间上存在。
 
 # 例题
 

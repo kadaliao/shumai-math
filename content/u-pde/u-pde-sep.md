@@ -61,7 +61,7 @@ $$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-k(n\pi/L)^2t}\sin\frac{n\pi x}{L}$$
 
 $$b_n=\frac2L\int_0^L\varphi(x)\sin\frac{n\pi x}{L}\,\dd x.$$
 
-当 $t>0$ 时，因子 $e^{-k(n\pi/L)^2t}$ 随 $n$ 极快地衰减，级数及其各阶导数都一致收敛，所以解在 $t>0$ 时无穷次可微，这就是热方程的光滑化效应。
+当 $t>0$ 时，因子 $e^{-k(n\pi/L)^2t}$ 随 $n$ 极快地衰减；对任意 $\delta>0$，级数及其各阶导数都在 $t\ge\delta$ 上一致收敛，所以解在 $t>0$ 时无穷次可微，这就是热方程的光滑化效应。
 
 ## 波动方程：驻波的叠加
 
@@ -114,7 +114,7 @@ $$\int_a^b\big(u\,\mathcal Av-v\,\mathcal Au\big)w\,\dd x=\Big[p\,(u'v-uv')\Big]
 
 这说明 $\mathcal A$ 关于内积 $\langle u,v\rangle=\displaystyle\int_a^buvw\,\dd x$ 是**对称算子**，地位相当于实对称矩阵。第 1 条的“实”和第 3 条的正交性由此直接推出，论证与线性代数中一字不差（见题库）。完备性的证明较深，需要泛函分析中紧算子的谱理论。
 
-**化成 S–L 形式。** 任何 $a(x)y''+b(x)y'+c(x)y+\lambda d(x)y=0$（$a>0$）乘上 $\mu=\dfrac1a\exp\left(\displaystyle\int\frac ba\,\dd x\right)$ 后都成为 S–L 形式，其中 $p=\exp\left(\displaystyle\int\frac ba\,\dd x\right)$，$q=-\mu c$，$w=\mu d$。权函数就是这样出现的。
+**化成 S–L 形式。** 任何 $a(x)y''+b(x)y'+c(x)y+\lambda d(x)y=0$（$a>0$，$d>0$）乘上 $\mu=\dfrac1a\exp\left(\displaystyle\int\frac ba\,\dd x\right)$ 后都成为 S–L 形式，其中 $p=\exp\left(\displaystyle\int\frac ba\,\dd x\right)$，$q=-\mu c$，$w=\mu d$。权函数就是这样出现的。
 
 ## 非齐次问题：特征函数展开法
 
@@ -126,7 +126,7 @@ $$u(x,t)=\sum_nT_n(t)X_n(x),\qquad f(x,t)=\sum_nf_n(t)X_n(x),$$
 
 边界条件非齐次时（如 $u(0,t)=A$，$u(L,t)=B$），先减去一个满足这些边界条件的已知函数（通常取稳态解），把问题化为齐次边界条件。
 
-在圆盘、圆柱、球等区域上分离变量，径向和角向的方程是变系数的（Bessel 方程、Legendre 方程），它们是端点处 $p=0$ 的**奇异** S–L 问题，正交性和展开定理依然成立，权函数不再是 $1$。
+在圆盘、圆柱、球等区域上分离变量，径向和角向的方程是变系数的（Bessel 方程、Legendre 方程），它们是端点处 $p=0$ 的**奇异** S–L 问题，正交性和展开定理依然成立，但权函数可能不是 $1$（例如圆盘上 Bessel 方程的权是 $r$；Legendre 方程以 $x=\cos\theta$ 为变量时，权仍是 $1$）。
 
 # 例题
 

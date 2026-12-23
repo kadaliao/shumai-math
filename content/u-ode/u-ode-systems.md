@@ -174,7 +174,7 @@ $A^2=0$，级数只剩两项：$e^{At}=I+tA=\begin{pmatrix}1&t\\0&1\end{pmatrix}
 - ( ) $x=C_1e^{-4t}\begin{pmatrix}2\\3\end{pmatrix}+C_2e^{t}\begin{pmatrix}1\\-1\end{pmatrix}$
 
 ### 解析
-特征多项式 $\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)$。$\lambda=4$：$(A-4I)v=\begin{pmatrix}-3&2\\3&-2\end{pmatrix}v=0$，$v=(2,3)^{\mathsf T}$。$\lambda=-1$：$(A+I)v=\begin{pmatrix}2&2\\3&3\end{pmatrix}v=0$，$v=(1,-1)^{\mathsf T}$。其余选项分别是把两个特征向量配错了特征值、把 $(2,3)$ 的分量写反、把特征值的符号弄反。检验的办法：$A\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}8\\12\end{pmatrix}=4\begin{pmatrix}2\\3\end{pmatrix}$。
+特征多项式 $\lambda^2-3\lambda-4=(\lambda-4)(\lambda+1)$。$\lambda=4$：$(A-4I)v=\begin{pmatrix}-3&2\\3&-2\end{pmatrix}v=0$，$v=(2,3)^{\mathsf T}$。$\lambda=-1$：$(A+I)v=\begin{pmatrix}2&2\\3&3\end{pmatrix}v=0$，$v=(1,-1)^{\mathsf T}$。其余选项的错误有：两个特征向量配错了特征值、$(2,3)$ 的分量写反、特征值的符号弄反。检验的办法：$A\begin{pmatrix}2\\3\end{pmatrix}=\begin{pmatrix}8\\12\end{pmatrix}=4\begin{pmatrix}2\\3\end{pmatrix}$。
 
 ## [multi] 难度3
 对任意实方阵 $A$，下列关于 $e^{At}$ 的结论中正确的有

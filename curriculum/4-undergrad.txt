@@ -23,8 +23,8 @@ u-mv-rn | 多元函数的极限与连续 | u-ana-cont, h-solid-vector | R^n 中�
 u-mv-partial | 偏导数与全微分 | u-mv-rn, u-ana-deriv | 可微性、偏导连续蕴含可微、高阶偏导与混合偏导
 u-mv-chain | 链式法则、方向导数与梯度 | u-mv-partial | 复合求导、梯度的几何意义、切平面
 u-mv-implicit | 隐函数定理与反函数定理 | u-mv-chain, u-la-det | Jacobi 行列式、条件与结论
-u-mv-extrema | 多元极值与拉格朗日乘数法 | u-mv-chain, u-ana-taylor | Hesse 矩阵判别、条件极值
-u-mv-double | 重积分 | u-ana-riemann, u-mv-rn | 二重三重积分、Fubini 定理、极坐标柱坐标球坐标换元
+u-mv-extrema | 多元极值与拉格朗日乘数法 | u-mv-chain, u-ana-taylor, u-mv-implicit | Hesse 矩阵判别、条件极值
+u-mv-double | 重积分 | u-ana-riemann, u-mv-rn, u-ana-improper | 二重三重积分、Fubini 定理、极坐标柱坐标球坐标换元
 u-mv-line | 曲线积分与格林公式 | u-mv-double, u-mv-chain | 两类曲线积分、路径无关与势函数
 u-mv-surface | 曲面积分、高斯公式与斯托克斯公式 | u-mv-line, u-la-det | 两类曲面积分、散度与旋度
 u-mv-param | 含参变量积分 | u-mv-double, u-ana-uniform, u-ana-improper | 积分号下求导、Γ 函数与 B 函数
@@ -52,14 +52,14 @@ u-ode-first | 一阶常微分方程 | u-ana-ftc, u-mv-partial | 可分离变量�
 u-ode-exist | 存在唯一性定理 | u-ode-first, u-ana-uniform | Picard 迭代、Lipschitz 条件、解的延拓
 u-ode-linear | 高阶线性方程 | u-ode-first, u-la-basis | 解空间结构、常系数齐次与非齐次、常数变易法
 u-ode-systems | 线性方程组与矩阵指数 | u-ode-linear, u-la-diag | 基解矩阵、e^{At} 的计算
-u-ode-stability | 稳定性与相平面 | u-ode-systems | 平衡点分类、Lyapunov 函数、极限环
+u-ode-stability | 稳定性与相平面 | u-ode-systems, u-mv-line | 平衡点分类、Lyapunov 函数、极限环
 u-ode-series | 级数解与特殊函数 | u-ode-linear, u-ana-power | 幂级数解法、Bessel 与 Legendre 方程
 u-ode-laplace | 拉普拉斯变换 | u-ode-linear, u-ana-improper | 性质、逆变换、解初值问题
 
 @domain u-pde | 偏微分方程初步 | ana | 三类经典方程与分离变量法
 u-pde-intro | 偏微分方程导引与分类 | u-mv-chain, u-ode-linear | 定解问题、适定性、椭圆抛物双曲分类、一阶方程特征线
 u-pde-wave | 波动方程 | u-pde-intro | d'Alembert 公式、依赖域、能量守恒
-u-pde-heat | 热方程 | u-pde-intro, u-ana-fourier | 热核、极值原理、光滑化效应
+u-pde-heat | 热方程 | u-pde-intro, u-ana-fourier, u-mv-param | 热核、极值原理、光滑化效应
 u-pde-laplace | 拉普拉斯方程与调和函数 | u-pde-intro, u-mv-surface | 平均值性质、极值原理、Green 函数
 u-pde-sep | 分离变量法与 Sturm–Liouville 理论 | u-pde-heat, u-pde-wave | 特征值问题、特征函数展开
 

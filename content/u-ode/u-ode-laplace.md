@@ -44,7 +44,7 @@ $$|F(s)|\le\int_0^{+\infty}Me^{-(s-c)t}\,\dd t=\frac{M}{s-c}\to0\quad(s\to+\inft
 设 $\mathcal L[f]=F$，$\mathcal L[g]=G$。
 
 1. **线性**：$\mathcal L[af+bg]=aF+bG$。
-2. **微分性质**：若 $f$ 连续、$f'$ 分段连续、$f$ 为指数阶，则
+2. **微分性质**：若 $f$ 连续且为指数阶、$f'$ 分段连续，则下面第一式成立；若 $f'$ 也连续且为指数阶、$f''$ 分段连续，则第二式也成立：
 $$\mathcal L[f']=sF(s)-f(0),\qquad\mathcal L[f'']=s^2F(s)-sf(0)-f'(0).$$
 3. **$s$ 域平移**：$\mathcal L[e^{at}f(t)]=F(s-a)$。
 4. **$t$ 域平移**：$\mathcal L[u(t-a)f(t-a)]=e^{-as}F(s)$（$a\ge0$）。
@@ -187,7 +187,7 @@ $$y(t)=\frac{\sin t-t\cos t}{2}.$$
 - ( ) $s^2Y-s+2$
 
 ### 解析
-$\mathcal L[y'']=s^2Y-sy(0)-y'(0)=s^2Y-2s-(-1)=s^2Y-2s+1$。$s^2Y-2s-1$ 是没有处理好 $y'(0)=-1$ 的负号；$s^2Y+2s-1$ 是把公式里的减号都记成了加号；$s^2Y-s+2$ 是把 $y(0)$ 和 $y'(0)$ 的位置放反了。
+$\mathcal L[y'']=s^2Y-sy(0)-y'(0)=s^2Y-2s-(-1)=s^2Y-2s+1$。$s^2Y-2s-1$ 是没有处理好 $y'(0)=-1$ 的负号；$s^2Y+2s-1$ 是把公式里的减号都记成了加号；$s^2Y-s+2$ 是把 $y(0)$ 和 $y'(0)$ 的位置放反，同时又把减号记成了加号。
 
 ## [choice] 难度3
 $\mathcal L^{-1}\left[\dfrac{s+3}{s^2+2s+5}\right]$ 等于

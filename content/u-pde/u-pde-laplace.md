@@ -31,7 +31,7 @@ $$\int_\Omega\big(v\,\Delta u+\nabla u\cdot\nabla v\big)\,\dd x=\int_{\partial\O
 
 $$\int_\Omega\big(u\,\Delta v-v\,\Delta u\big)\,\dd x=\int_{\partial\Omega}\left(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\right)\dd S.$$
 
-在第一公式中取 $v\equiv1$：$\displaystyle\int_\Omega\Delta u\,\dd x=\int_{\partial\Omega}\frac{\partial u}{\partial n}\,\dd S$。所以调和函数穿过任何闭曲面的总通量为零：流进多少就流出多少。
+在第一公式中取 $v\equiv1$：$\displaystyle\int_\Omega\Delta u\,\dd x=\int_{\partial\Omega}\frac{\partial u}{\partial n}\,\dd S$。所以只要 $u$ 在闭曲面所围的整个区域（连同边界）上调和，穿过这个闭曲面的总通量就为零：流进多少就流出多少。（区域内有奇点时不成立：$\dfrac1r$ 在三维空间中除原点外调和，但向外穿过以原点为心的球面的通量是 $-4\pi$。）
 
 ## 平均值性质
 
@@ -194,7 +194,7 @@ $$u(x,y)=\frac12+\frac1\pi\arctan\frac xy.$$
 - ( ) $u=e^{x+y}$
 
 ### 解析
-$u=x^2-y^2$：$u_{xx}=2$，$u_{yy}=-2$，和为零。$x^2+y^2$：$\Delta u=4$。$x^2y$：$\Delta u=2y$。$e^{x+y}$：$\Delta u=2e^{x+y}$。调和函数的图像在每一点处“一个方向向上弯、另一个方向向下弯”，两个方向的曲率正好抵消；$x^2+y^2$ 那样的碗形不可能是调和的。
+$u=x^2-y^2$：$u_{xx}=2$，$u_{yy}=-2$，和为零。$x^2+y^2$：$\Delta u=4$。$x^2y$：$\Delta u=2y$。$e^{x+y}$：$\Delta u=2e^{x+y}$。调和函数的图像在每一点处，沿两个坐标轴方向要么“一个向上弯、一个向下弯”，要么都不弯，两个二阶导数正好抵消；$x^2+y^2$ 那样的碗形不可能是调和的。
 
 ## [tf] 难度2
 设 $\Omega$ 是平面上的有界区域（连通开集），$u$ 在 $\Omega$ 内调和且不是常数。则 $u$ 可以在 $\Omega$ 内部的某一点取到它在 $\Omega$ 上的最大值。
@@ -221,7 +221,7 @@ $u=x^2-y^2$：$u_{xx}=2$，$u_{yy}=-2$，和为零。$x^2+y^2$：$\Delta u=4$。
 - ( ) $\dfrac12$
 
 ### 解析
-边值已经是 Fourier 级数的形式，$n=1$ 的项乘 $r$，$n=2$ 的项乘 $r^2$：$u(r,\theta)=r\sin\theta+r^2\cos2\theta$（直角坐标下即 $y+x^2-y^2$）。代入 $r=\dfrac12$，$\theta=\dfrac\pi2$：$\dfrac12\cdot1+\dfrac14\cdot(-1)=\dfrac14$。$0$ 是同一方向上边界点的值 $\sin\dfrac\pi2+\cos\pi$（也是把两项都只乘 $r$ 的结果）；$\dfrac34$ 是把 $\cos\pi$ 的符号弄错；$\dfrac12$ 是漏掉了第二项。
+边值已经是 Fourier 级数的形式，$n=1$ 的项乘 $r$，$n=2$ 的项乘 $r^2$：$u(r,\theta)=r\sin\theta+r^2\cos2\theta$（直角坐标下即 $y+x^2-y^2$）。代入 $r=\dfrac12$，$\theta=\dfrac\pi2$：$\dfrac12\cdot1+\dfrac14\cdot(-1)=\dfrac14$。$0$ 是同一方向上边界点的值 $\sin\dfrac\pi2+\cos\pi$（也是把两项都只乘 $r$ 的结果）；$\dfrac34$ 是把 $\cos\pi$ 的符号弄错；$\dfrac12$ 是漏掉了 $r^2\cos2\theta$ 这一项。
 
 ## [multi] 难度3
 设 $\Omega$ 是边界光滑的有界区域（连通）。下列关于 Laplace 方程边值问题的说法中，正确的有
@@ -232,7 +232,7 @@ $u=x^2-y^2$：$u_{xx}=2$，$u_{yy}=-2$，和为零。$x^2+y^2$：$\Delta u=4$。
 - (x) 在整个平面上调和且有界的函数一定是常数
 
 ### 解析
-Dirichlet 问题的唯一性来自弱极值原理。Neumann 问题有解的必要条件是 $\displaystyle\int_{\partial\Omega}g\,\dd S=\int_\Omega\Delta u\,\dd x=0$，所以并非任意 $g$ 都可以；物理上，稳态时流入区域的总热量必须为零。两个 Neumann 解之差 $w$ 满足 $\displaystyle\int_\Omega|\nabla w|^2\dd x=\int_{\partial\Omega}w\frac{\partial w}{\partial n}\dd S=0$，所以 $w$ 是常数。最后一条是 Liouville 定理。
+Dirichlet 问题的唯一性来自弱极值原理。Neumann 问题有解的必要条件是 $\displaystyle\int_{\partial\Omega}g\,\dd S=\int_\Omega\Delta u\,\dd x=0$，所以并非任意 $g$ 都可以；物理上，稳态时流入区域的总热量必须为零。两个 Neumann 解之差 $w$ 满足 $\displaystyle\int_\Omega|\nabla w|^2\dd x=\int_{\partial\Omega}w\frac{\partial w}{\partial n}\dd S=0$，所以 $w$ 是常数。在整个平面上调和且有界的函数必为常数，这是 Liouville 定理。
 
 ## [fill] 难度3
 设 $u$ 是平面环域 $1<r<e^2$ 内只依赖于 $r$ 的调和函数，在闭环域上连续，满足 $u|_{r=1}=0$，$u|_{r=e^2}=6$。则 $u$ 在圆周 $r=e$ 上的值为 ____

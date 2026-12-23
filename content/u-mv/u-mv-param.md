@@ -11,7 +11,7 @@ summary: 含参变量的正常积分与反常积分：连续性、积分号下�
 - $I(y)$ 可导吗？导数能否通过对被积函数求偏导得到？（积分号下求导）
 - 对 $I(y)$ 再积分时，两个积分号能否交换？
 
-这三个问题都是“两种极限运算能否交换次序”。在闭区间上、被积函数连续时，答案都是肯定的。但对反常积分，逐点收敛不够，需要**一致收敛**。这与函数项级数的理论完全平行：含参反常积分 $\int_a^{+\infty}f(x,y)\,\dd x$ 就是函数项级数 $\sum u_n(y)$ 的“连续版本”，求和指标 $n$ 换成了积分变量 $x$。
+这三个问题都是“两种极限运算能否交换次序”。在有界闭区间上、被积函数连续时（求导时还要求被积函数对参数的偏导数连续），答案都是肯定的。但对反常积分，逐点收敛不够，需要**一致收敛**。这与函数项级数的理论完全平行：含参反常积分 $\int_a^{+\infty}f(x,y)\,\dd x$ 就是函数项级数 $\sum u_n(y)$ 的“连续版本”，求和指标 $n$ 换成了积分变量 $x$。
 
 最著名的含参积分是 $\Gamma$ 函数 $\Gamma(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,\dd x$。下图是 $s=1,2,3$ 时的被积函数：
 
@@ -40,7 +40,7 @@ y: 0, 1.1
 
 **证明思路** 第 1 条：$f$ 在有界闭矩形上一致连续，$|y-y_0|<\delta$ 时 $|f(x,y)-f(x,y_0)|<\varepsilon$ 对所有 $x$ 同时成立，于是 $|I(y)-I(y_0)|\le\varepsilon(b-a)$。第 2 条是 Fubini 定理。第 3 条：令 $g(y)=\int_a^bf_y\,\dd x$，由第 2 条 $\int_c^yg(t)\,\dd t=\int_a^b[f(x,y)-f(x,c)]\,\dd x=I(y)-I(c)$，两边求导。
 
-**积分限也含参数**时：设 $a(y)$、$b(y)$ 可导，$F(y)=\displaystyle\int_{a(y)}^{b(y)}f(x,y)\,\dd x$，则
+**积分限也含参数**时：设 $f$、$f_y$ 在矩形上连续，$a(y)$、$b(y)$ 可导且取值在 $[a,b]$ 内，$F(y)=\displaystyle\int_{a(y)}^{b(y)}f(x,y)\,\dd x$，则
 
 $$F'(y)=\int_{a(y)}^{b(y)}f_y(x,y)\,\dd x+f\bigl(b(y),y\bigr)b'(y)-f\bigl(a(y),y\bigr)a'(y).$$
 
@@ -250,7 +250,7 @@ $$F'(y)=1-\frac{\ln(1+y^2)}{y^2}+\ln(1+y^2),\qquad F'(1)=1-\ln2+\ln2=1.$$
 - ( ) $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^y}$，$y\in(1,+\infty)$
 
 ### 解析
-第一项：$\left|\dfrac{\cos xy}{x^2}\right|\le\dfrac1{x^2}$，M 判别法。第二、四项：余项为 $e^{-Ay}$；在 $[1,+\infty)$ 上不超过 $e^{-A}\to0$，一致收敛；在 $(0,1]$ 上上确界为 $1$，不一致收敛。第三、五项：$y\ge2$ 时 $x^{-y}\le x^{-2}$，M 判别法；在 $(1,+\infty)$ 上余项 $\displaystyle\int_A^{+\infty}x^{-y}\,\dd x=\frac{A^{1-y}}{y-1}$，当 $y\to1^+$ 时趋于 $+\infty$，上确界不趋于零。一致收敛与否取决于参数范围：坏点（这里是 $y=0$ 和 $y=1$）被隔开就一致，能任意逼近就不一致。
+$\displaystyle\int_1^{+\infty}\frac{\cos xy}{x^2}\,\dd x$：$\left|\dfrac{\cos xy}{x^2}\right|\le\dfrac1{x^2}$，由 M 判别法一致收敛。$\displaystyle\int_0^{+\infty}ye^{-xy}\,\dd x$：余项为 $e^{-Ay}$；在 $[1,+\infty)$ 上不超过 $e^{-A}\to0$，一致收敛；在 $(0,1]$ 上上确界为 $1$，不一致收敛。$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^y}$：$y\ge2$ 时 $x^{-y}\le x^{-2}$，由 M 判别法一致收敛；在 $(1,+\infty)$ 上余项 $\displaystyle\int_A^{+\infty}x^{-y}\,\dd x=\frac{A^{1-y}}{y-1}$，当 $y\to1^+$ 时趋于 $+\infty$，上确界不趋于零。一致收敛与否取决于参数范围：坏点（这里是 $y=0$ 和 $y=1$）被隔开就一致，能任意逼近就不一致。
 
 ## [choice] 难度4
 设 $0<a<b$，则 $\displaystyle\int_0^{+\infty}\frac{e^{-ax}-e^{-bx}}x\,\dd x$ 等于
