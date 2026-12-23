@@ -1,5 +1,5 @@
 {
-  "name": "learn-math",
+  "name": "shumai-math",
   "version": "1.0.0",
   "description": "数脉：会生长的数学知识图谱，从小学到前沿",
   "scripts": {
@@ -7,14 +7,19 @@
     "build": "node tools/build.mjs",
     "start": "node tools/build.mjs && node tools/serve.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
   "dependencies": {
     "katex": "^0.19.1",
     "marked": "^18.4.4",
     "three": "^0.188.0"
   },
-  "private": true
+  "private": true,
+  "homepage": "https://shumai-math.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kadaliao/shumai-math.git"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

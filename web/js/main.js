@@ -137,10 +137,13 @@ async function start() {
     if (a?.correct) scene.fire(graph.byId.get(a.id));
     const bulk = change.ids.length > 3;
     if (!bulk) {
-      change.newSynapses.forEach((e, k) => {
+      const made = change.newSynapses;
+      made.forEach((e, k) => {
         setTimeout(() => {
           scene.formSynapse(e);
-          hud.toast(`新突触形成：<b>${e.from.title}</b> 接通 <b>${e.to.title}</b>`, { color: BRANCH_COLORS[e.to.branch] });
+          if (made.length <= 2) hud.toast(`新突触形成：<b>${e.from.title}</b> 接通 <b>${e.to.title}</b>`, { color: BRANCH_COLORS[e.to.branch] });
+          // 一次长出好几条时只说一句，免得提示挡住图谱
+          else if (k === 0) hud.toast(`一次长出 <b>${made.length}</b> 条新突触`, { color: BRANCH_COLORS[e.to.branch] });
         }, 700 + k * 450);
       });
       for (const id of change.newlyMastered) {
