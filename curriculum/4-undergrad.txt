@@ -14,7 +14,7 @@ u-ana-riemann | 定积分与黎曼可积性 | u-ana-indef, u-ana-cont, h-calc-in
 u-ana-ftc | 微积分基本定理与积分应用 | u-ana-riemann | 变上限积分、牛顿-莱布尼茨公式、面积弧长体积
 u-ana-improper | 反常积分 | u-ana-ftc | 无穷积分与瑕积分、比较判别法、绝对收敛与条件收敛
 u-ana-series | 数项级数 | u-ana-seqlim | 正项级数判别法、交错级数、绝对收敛与重排
-u-ana-uniform | 函数列与一致收敛 | u-ana-series, u-ana-cont | 一致收敛的判别、极限与积分求导换序
+u-ana-uniform | 函数列与一致收敛 | u-ana-series, u-ana-ftc | 一致收敛的判别、极限与积分求导换序
 u-ana-power | 幂级数 | u-ana-uniform, u-ana-taylor | 收敛半径、逐项求导积分、函数的幂级数展开
 u-ana-fourier | 傅里叶级数 | u-ana-uniform, h-trig-graphs | 正交性、系数公式、收敛定理、Parseval 等式
 
@@ -26,7 +26,7 @@ u-mv-implicit | 隐函数定理与反函数定理 | u-mv-chain, u-la-det | Jacob
 u-mv-extrema | 多元极值与拉格朗日乘数法 | u-mv-chain, u-ana-taylor | Hesse 矩阵判别、条件极值
 u-mv-double | 重积分 | u-ana-riemann, u-mv-rn | 二重三重积分、Fubini 定理、极坐标柱坐标球坐标换元
 u-mv-line | 曲线积分与格林公式 | u-mv-double, u-mv-chain | 两类曲线积分、路径无关与势函数
-u-mv-surface | 曲面积分、高斯公式与斯托克斯公式 | u-mv-line | 两类曲面积分、散度与旋度
+u-mv-surface | 曲面积分、高斯公式与斯托克斯公式 | u-mv-line, u-la-det | 两类曲面积分、散度与旋度
 u-mv-param | 含参变量积分 | u-mv-double, u-ana-uniform, u-ana-improper | 积分号下求导、Γ 函数与 B 函数
 
 @domain u-la | 线性代数 | alg | 向量空间与线性映射的理论及矩阵计算
