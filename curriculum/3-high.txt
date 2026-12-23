@@ -14,13 +14,13 @@ h-set-induction | 数学归纳法 | h-set-proofs | 两步骤、第二数学归�
 @domain h-fn | 函数与基本初等函数 | ana | 函数的一般概念、性质与指数对数幂函数
 h-fn-concept | 函数的概念与表示 | h-set-sets, m-fn-concept | 定义域、值域、对应关系、分段函数、映射
 h-fn-mono | 单调性与最值 | h-fn-concept | 定义法证明单调性、复合函数单调性
-h-fn-parity | 奇偶性、周期性与对称性 | h-fn-concept | 奇偶函数、周期、对称轴与对称中心
-h-fn-power | 幂函数 | h-fn-mono, m-num-radical | 五个典型幂函数的图象与性质
+h-fn-parity | 奇偶性、周期性与对称性 | h-fn-mono | 奇偶函数、周期、对称轴与对称中心
+h-fn-power | 幂函数 | h-fn-parity, m-num-radical | 五个典型幂函数的图象与性质
 h-fn-exp | 指数与指数函数 | h-fn-mono, m-num-power | 分数指数幂、指数函数图象与性质
 h-fn-log | 对数与对数函数 | h-fn-exp | 对数运算性质、换底公式、对数函数图象与性质
 h-fn-inversefn | 反函数与复合函数 | h-fn-log | 指数函数与对数函数互为反函数、复合函数
 h-fn-transform | 函数图象的变换 | h-fn-parity, m-fn-quadratic | 平移、伸缩、对称、翻折
-h-fn-zeros | 函数的零点与二分法 | h-fn-mono, m-fn-quadeq | 零点存在定理、二分法、数形结合求零点个数
+h-fn-zeros | 函数的零点与二分法 | h-fn-log, m-fn-quadeq | 零点存在定理、二分法、数形结合求零点个数
 h-fn-models | 函数模型及其应用 | h-fn-log, h-fn-power | 指数增长、对数增长、幂增长的比较，建模
 
 @domain h-trig | 三角函数与解三角形 | ana | 周期现象的数学模型

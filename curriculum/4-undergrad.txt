@@ -205,7 +205,7 @@ u-fa-distributions | 广义函数与 Fourier 变换 | u-fa-weak, u-ana-fourier, 
 @domain u-num | 数值分析 | app | 让计算机可靠地做数学
 u-num-error | 误差与浮点运算 | u-ana-taylor | 舍入与截断误差、条件数、数值稳定性
 u-num-roots | 非线性方程求根 | u-num-error, h-fn-zeros | 二分法、不动点迭代、Newton 法、收敛阶
-u-num-interp | 插值与逼近 | u-num-error | Lagrange 与 Newton 插值、Runge 现象、样条、最佳逼近
+u-num-interp | 插值与逼近 | u-num-error, u-la-inner | Lagrange 与 Newton 插值、Runge 现象、样条、最佳逼近
 u-num-quad | 数值积分 | u-num-interp, u-ana-riemann | Newton–Cotes、复合公式、Gauss 求积
 u-num-linsys | 线性方程组的直接解法 | u-la-inverse, u-num-error | LU 分解、主元选取、矩阵条件数
 u-num-iter | 迭代法与共轭梯度法 | u-num-linsys, u-la-quadform | Jacobi、Gauss–Seidel、收敛条件、CG

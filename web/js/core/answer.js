@@ -45,11 +45,21 @@ function matchOne(input, answer) {
   return false;
 }
 
-/** 判断用户输入是否命中任一标准答案。会容忍末尾多写的单位（如 “12厘米”）。 */
+/**
+ * 判断用户输入是否命中任一标准答案。
+ * 会容忍末尾多写的单位（“12厘米”）和开头多写的 “x=”（标准答案本身不含等号时）。
+ */
 export function checkFill(input, answers) {
   const list = Array.isArray(answers) ? answers : [answers];
-  if (list.some((ans) => matchOne(input, ans))) return true;
-  const stripped = String(input ?? '').replace(/[\u4e00-\u9fa5°㎡]+$/u, '');
-  if (stripped !== String(input ?? '') && stripped.trim()) return list.some((ans) => matchOne(stripped, ans));
-  return false;
+  const raw = String(input ?? '');
+  const tries = [raw];
+  const noUnit = raw.replace(/[\u4e00-\u9fa5°㎡]+$/u, '');
+  if (noUnit !== raw && noUnit.trim()) tries.push(noUnit);
+  if (!list.some((ans) => /[=＝]/.test(String(ans)))) {
+    for (const t of [...tries]) {
+      const m = t.match(/^\s*[a-zA-Z]\s*[=＝]\s*(.+)$/);
+      if (m) tries.push(m[1]);
+    }
+  }
+  return tries.some((t) => list.some((ans) => matchOne(t, ans)));
 }

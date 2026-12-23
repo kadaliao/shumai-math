@@ -27,7 +27,7 @@ m-eq-fractional | 分式方程 | m-num-fraction, m-eq-linear1 | 去分母、检�
 @domain m-fn | 函数 | ana | 用变化的眼光看世界：变量之间的对应
 m-fn-coord | 平面直角坐标系 | m-num-rational, p-geo-position | 象限、点的坐标、对称点、平移
 m-fn-concept | 变量与函数 | m-fn-coord, p-frac-proportion | 常量与变量、函数的三种表示、自变量取值范围、读图
-m-fn-linear | 一次函数与正比例函数 | m-fn-concept, m-eq-linear1 | 图象与性质、k 与 b 的意义、待定系数法
+m-fn-linear | 一次函数与正比例函数 | m-fn-concept, m-eq-system2 | 图象与性质、k 与 b 的意义、待定系数法
 m-fn-linearapp | 一次函数与方程、不等式 | m-fn-linear, m-eq-system2, m-eq-ineq | 交点与方程组、方案选择
 m-fn-inverse | 反比例函数 | m-fn-concept, m-num-fraction | 双曲线、k 的几何意义、与一次函数综合
 m-fn-quadratic | 二次函数的图象与性质 | m-fn-linear, m-eq-quad | 开口、对称轴、顶点、三种解析式、平移
