@@ -57,7 +57,7 @@ $$\log_ab\cdot\log_ba=1,\qquad\log_{a^m}b^n=\frac nm\log_ab.$$
 y = log2(x)
 y = lg(x)
 y = ln(x)/ln(0.5)
-x: 0.05, 8
+x: 0, 8
 y: -4, 4
 点: (1, 0) 
 ```

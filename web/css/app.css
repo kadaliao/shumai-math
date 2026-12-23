@@ -274,7 +274,7 @@ button { cursor: pointer; }
 .geo-fig .g-line { fill: none; stroke: #dfe3fa; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .geo-fig .g-dash { stroke-dasharray: 5 4; stroke: #aab0d4; }
 .geo-fig .g-thin { stroke-width: 1; }
-.geo-fig .g-fill { fill: var(--c); fill-opacity: 0.13; stroke: none; }
+.geo-fig .g-fill { fill: var(--c); fill-opacity: 0.28; stroke: none; }
 .geo-fig .g-dot { fill: #fff; }
 .geo-fig .g-arrowhead { fill: #dfe3fa; }
 .geo-fig .g-label { fill: #fff; font: italic 15px var(--num); }

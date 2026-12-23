@@ -80,6 +80,22 @@ function isBreak(fn, a, b) {
   return Math.abs(yb - ya) > gap * 0.4;
 }
 
+/**
+ * 曲线在 bad（无定义）与 good（有定义）之间断开时，找出定义域的边缘，
+ * 返回从边缘走向 good 的一串加密的点，让 log、sqrt 这类曲线画到头。
+ */
+function towardEdge(fn, bad, good) {
+  let edge = good;
+  for (let i = 0; i < 40; i++) {
+    const m = (bad + edge) / 2;
+    if (Number.isFinite(fn(m))) edge = m;
+    else bad = m;
+  }
+  const xs = [edge];
+  for (let k = 30; k >= 1; k--) xs.push(edge + (good - edge) * 2 ** -k);
+  return xs.filter((x) => Number.isFinite(fn(x)));
+}
+
 export function drawPlot(canvas, spec) {
   const W = 500;
   const H = 300;
@@ -167,39 +183,65 @@ export function drawPlot(canvas, spec) {
   samples.forEach((ys, k) => {
     ctx.strokeStyle = CURVE_COLORS[k % CURVE_COLORS.length];
     ctx.beginPath();
+    const fn = spec.curves[k].fn;
     let pen = false;
+    const go = (x, y) => {
+      const py = Y(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y)));
+      if (pen) ctx.lineTo(X(x), py);
+      else ctx.moveTo(X(x), py);
+      pen = true;
+    };
     for (let i = 0; i <= STEPS; i++) {
       const y = ys[i];
-      if (!Number.isFinite(y) || (pen && Math.abs(y - ys[i - 1]) > jump)) {
+      const defined = Number.isFinite(y);
+      const before = i > 0 && Number.isFinite(ys[i - 1]);
+      if (i > 0 && defined !== before) {
+        const xs = defined ? towardEdge(fn, xAt(i - 1), xAt(i)) : towardEdge(fn, xAt(i), xAt(i - 1)).reverse();
+        for (const x of xs) go(x, fn(x));
+      }
+      if (!defined || (before && Math.abs(y - ys[i - 1]) > jump)) {
         pen = false;
         continue;
       }
-      if (pen && Math.abs(y - ys[i - 1]) > (y1 - y0) * 0.02 && isBreak(spec.curves[k].fn, xAt(i - 1), xAt(i))) pen = false;
-      const px = X(xAt(i));
-      const py = Y(Math.max(y0 - (y1 - y0), Math.min(y1 + (y1 - y0), y)));
-      if (pen) ctx.lineTo(px, py);
-      else ctx.moveTo(px, py);
-      pen = true;
+      if (before && Math.abs(y - ys[i - 1]) > (y1 - y0) * 0.02 && isBreak(fn, xAt(i - 1), xAt(i))) pen = false;
+      go(xAt(i), y);
     }
     ctx.stroke();
   });
   ctx.restore();
 
-  ctx.font = '12px "PingFang SC", sans-serif';
+  const LEGEND_FONT = 'italic 12px KaTeX_Main, "Times New Roman", serif';
+  const LABEL_FONT = '12px "PingFang SC", sans-serif';
   ctx.textBaseline = 'middle';
+  // 已被占用的矩形 [左, 上, 右, 下]：图例、所有的点、已经放好的标签
+  ctx.font = LEGEND_FONT;
+  const taken = spec.curves.map((c, k) => [m.l + 6, m.t + 2 + k * 16, m.l + 36 + ctx.measureText('y = ' + c.expr).width, m.t + 18 + k * 16]);
+  for (const p of spec.points) taken.push([X(p.x) - 4, Y(p.y) - 4, X(p.x) + 4, Y(p.y) + 4]);
+  ctx.font = LABEL_FONT;
   for (const p of spec.points) {
+    const px = X(p.x);
+    const py = Y(p.y);
     ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.arc(X(p.x), Y(p.y), 3.5, 0, Math.PI * 2);
+    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
     ctx.fill();
-    if (p.label) {
-      const right = X(p.x) < W * 0.6;
-      ctx.textAlign = right ? 'left' : 'right';
-      ctx.fillText(p.label, X(p.x) + (right ? 8 : -8), Y(p.y) - 10);
-    }
+    if (!p.label) continue;
+    const w = ctx.measureText(p.label).width;
+    const sides = px < W * 0.6 ? [8, -8 - w] : [-8 - w, 8];
+    const spots = [-10, 12].flatMap((dy) => sides.map((dx) => [px + dx, py + dy]));
+    const box = ([x, y]) => [x - 1, y - 7, x + w + 1, y + 7];
+    const cost = (spot) => {
+      const [a, b, c, d] = box(spot);
+      const outside = Math.max(0, 2 - a) + Math.max(0, c - W + 2) + Math.max(0, 2 - b) + Math.max(0, d - H + m.b);
+      return outside * 20 + taken.reduce((sum, [l, t, r, u]) => sum + Math.max(0, Math.min(c, r) - Math.max(a, l)) * Math.max(0, Math.min(d, u) - Math.max(b, t)), 0);
+    };
+    const best = spots.reduce((x, y) => (cost(y) < cost(x) ? y : x));
+    taken.push(box(best));
+    ctx.textAlign = 'left';
+    ctx.fillText(p.label, best[0], best[1]);
   }
   // 图例
-  ctx.font = 'italic 12px KaTeX_Main, "Times New Roman", serif';
+  ctx.font = LEGEND_FONT;
   ctx.textAlign = 'left';
   spec.curves.forEach((c, k) => {
     const yy = m.t + 10 + k * 16;
