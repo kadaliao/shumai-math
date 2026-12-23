@@ -8,8 +8,8 @@ g-hom-abelian | 阿贝尔范畴与正合序列 | g-hom-limits, u-alg-module | �
 g-hom-complexes | 链复形与同调 | g-hom-abelian | 链同伦、蛇引理、长正合列
 g-hom-derived | 导出函子：Ext 与 Tor | g-hom-complexes | 投射与内射分解、Ext 与 Tor 的计算
 g-hom-dercat | 导出范畴与三角范畴 | g-hom-derived | 拟同构、局部化、三角结构、t-结构初步
-g-hom-sheaves | 层与层上同调 | g-hom-derived, u-top-spaces | 预层与层、茎、层化、Čech 上同调
-g-hom-groupcoh | 群的上同调 | g-hom-derived, u-alg-action | H^1 与 H^2 的意义、群扩张、Hilbert 定理 90
+g-hom-sheaves | 层与层上同调 | g-hom-derived, u-top-spaces, u-cx-holo | 预层与层、茎、层化、Čech 上同调
+g-hom-groupcoh | 群的上同调 | g-hom-derived, u-alg-action, u-alg-galois | H^1 与 H^2 的意义、群扩张、Hilbert 定理 90
 
 @domain g-at | 代数拓扑 | geo | 用代数不变量区分空间
 g-at-fundgroup | 基本群与 van Kampen 定理 | u-top-homotopy | 同伦等价、自由积、常见空间基本群的计算
