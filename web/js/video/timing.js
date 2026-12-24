@@ -65,9 +65,9 @@ function splitCaps(units) {
     cur = { units: [], len: 0 };
   };
   for (const u of units) {
-    // 收尾的引号、括号留在前一行
+    // 收尾的引号、括号，还有省略号的后一半，留在前一行
     const last = chunks[chunks.length - 1];
-    if (!cur.units.length && last && /^[”’」』）》]$/.test(u.show)) {
+    if (!cur.units.length && last && /^[”’」』）》…]$/.test(u.show)) {
       last.units.push(u);
       continue;
     }

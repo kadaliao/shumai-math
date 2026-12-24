@@ -130,7 +130,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 - 三维另有：`axes(r)` `surface((u,v)=>[x,y,z],[u起,u止],[v起,v止],{n:[36,24]})` `sphere(c,r)` `param` `solid(顶点,面)` `cuboid`
 - 整体部件：`s.table(rows,{at,cell,size,brackets,lines})`、`s.net({A:[x,y]},[['A','B']],{directed,r})`、`s.panel(x,y,w,h)`
 
-`surface` 和 `param` 的函数里也可以读会变的数（`n.v`），曲面就能随时间变形，比如把甜甜圈剪开摊平。见[基本群](videos/g-at/g-at-fundgroup.js)第 3 场。
+`surface` 和 `param` 的函数里也可以读会变的数（`n.v`），曲面就能随时间变形，比如把甜甜圈剪开摊平。画一张纸，用 `{ fill: 1, wire: 0 }`，表面就没有网格线。见[基本群](videos/g-at/g-at-fundgroup.js)第 3 场。
 
 常用选项：`c` 颜色，`w` 线宽，`fill` 填充浓淡，`dash` 虚线，`a` 不透明度，`glow` 光晕，`label` 附带文字，`dir` 文字方向（`up down left right ul ur dl dr`），`lab:{size}` 附带文字的字号，`bg:true` 文字加底板，`clip` 不画出坐标框。
 
@@ -172,6 +172,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 
 - `layout: (i, n) => [x, y]` 给出第 i 个的位置。现成的排法：`layout.grid({ cols, gap, at })`、`row({ gap, at })`、`ring({ r, at })`、`heap({ r, at })`、`scatter({ box:[左,上,宽,高], seed })`，`at` 是中心。
 - `pour(d)` 倒出来，`arrange(新排法, d, { gap, only })` 重新排队，`paintOnly(i => 条件, 颜色, d)` 给一部分上色，`fadeOnly(i => 条件, 不透明度, d)` 让一部分变淡。
+- 同一群东西的几个 `arrange`（或 `paintOnly`、`fadeOnly`）要按时间先后写。写在后面的会盖住前面的，哪怕它发生得更早。
 - 个数不能跟着滑块变（要变就用 `custom` 画，或用 `cells` 的 `n`），点的大小也不能单独改；要突出其中一些，就在同样的位置再放一个半径大的 `swarm`。
 
 镜头：`s.cam(x,y,z,d)`，以 (x,y) 为中心放大 z 倍。开场就要放大时写 `s.at(0).cam(x, y, z, 0.01)`。

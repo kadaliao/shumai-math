@@ -756,7 +756,8 @@ class Frame {
   }
   /** 纯公式，不用写 $ */
   tex(tex, p, o = {}) {
-    const f = typeof tex === 'function' ? () => `$${tex()}$` : `$${tex}$`;
+    const wrap = (t) => (t ? `$${t}$` : '');
+    const f = typeof tex === 'function' ? () => wrap(tex()) : wrap(tex);
     return new Label(this, f, p, { size: 44, ...o });
   }
   withLabel(obj, o, mid) {
@@ -881,9 +882,15 @@ const nice = (span, target) => {
 };
 
 /** 平面直角坐标系。axes:false 时就是一块用来画几何图形的平面 */
+/** 写错的参数要报出来，不悄悄忽略 */
+const only = (what, o, keys) => {
+  for (const k of Object.keys(o)) if (!keys.split(' ').includes(k)) throw new Error(`${what} 没有参数 ${k}，能用的有：${keys}`);
+};
+
 class Plane extends Frame {
   constructor(s, o = {}) {
     super(s);
+    only('plane', o, 'x y box equal axes c o xstep ystep ticks grid xl yl xfmt yfmt size origin');
     const [x0, x1] = (this.x = o.x || [-5, 5]);
     const [y0, y1] = (this.y = o.y || [-3, 3]);
     let [l, t, w, h] = o.box || [120, 60, 1040, 560];
@@ -1072,6 +1079,7 @@ class Axes extends Obj {
 class Numline extends Frame {
   constructor(s, o = {}) {
     super(s);
+    only('numline', o, 'x at step fmt size nums arrow c o');
     this.x = o.x || [-5, 5];
     this.at = o.at || [140, 360, 1000];
     this.u = this.at[2] / (this.x[1] - this.x[0]);
@@ -1122,6 +1130,7 @@ class Numline extends Frame {
 class Space extends Frame {
   constructor(s, o = {}) {
     super(s);
+    only('space', o, 'at scale yaw pitch dist');
     const [cx, cy] = o.at || [W / 2, 350];
     this.c = [cx, cy];
     this.k = o.scale ?? 90;
@@ -1208,8 +1217,11 @@ class Space extends Frame {
         ctx.closePath();
         ctx.fillStyle = rgba(c.map((v) => v * light), a * fill);
         ctx.fill();
-        ctx.strokeStyle = rgba(c, a * (o.wire ?? 0.28));
-        ctx.lineWidth = 1;
+        // 不画网格线时用填充色描边，免得小块之间露出细缝
+        if (o.wire !== 0) ctx.strokeStyle = rgba(c, a * (o.wire ?? 0.28));
+        else if (fill >= 1) ctx.strokeStyle = ctx.fillStyle;
+        else continue;
+        ctx.lineWidth = o.wire === 0 ? 2.5 : 1;
         ctx.stroke();
       }
     };
