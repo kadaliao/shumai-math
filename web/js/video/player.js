@@ -119,6 +119,7 @@ export async function createPlayer(root, opts) {
     }
     started = true;
     overlay.hidden = true;
+    makeRoom();
     poster.hidden = true;
     clearKnobs();
     playing = true;
@@ -150,6 +151,16 @@ export async function createPlayer(root, opts) {
     opts.onPlaying?.(playing, el.classList.contains('is-wide'));
   }
 
+  /* 提问时把画面缩小一点、往上让，卡片不盖住图 */
+  const roomy = new ResizeObserver(() => makeRoom());
+  function makeRoom() {
+    const card = overlay.hidden || !overlay.classList.contains('is-ask') || el.classList.contains('is-small') ? null : overlay.firstElementChild;
+    const H_ = frame.clientHeight;
+    const k = card ? Math.min(1, Math.max(0.45, (H_ - card.offsetHeight - 30) / (H_ * 0.89))) : 1; // 最下面一条是字幕的位置，可以被盖住
+    stageEl.style.transform = k < 1 ? `scale(${k})` : '';
+    stageEl.classList.toggle('is-back', k < 1);
+  }
+
   /* 提问：先猜，再往下看 */
   function ask(sc) {
     asked.add(sc.i);
@@ -179,6 +190,9 @@ export async function createPlayer(root, opts) {
     overlay.classList.remove('is-end');
     overlay.classList.add('is-ask');
     overlay.hidden = false;
+    roomy.disconnect();
+    roomy.observe(overlay.firstElementChild);
+    makeRoom();
   }
 
   function finish() {
@@ -187,6 +201,7 @@ export async function createPlayer(root, opts) {
       h('button', { type: 'button', class: a.primary ? 'btn' : 'btn-quiet', onclick: () => { setWide(false); a.run(); } }, a.label));
     overlay.classList.remove('is-ask');
     overlay.classList.add('is-end');
+    makeRoom();
     overlay.replaceChildren(h('div', { class: 'v-end' }, ...acts, h('button', { type: 'button', class: 'btn-quiet', onclick: play }, '重看一遍')));
     overlay.hidden = false;
   }
@@ -236,6 +251,7 @@ export async function createPlayer(root, opts) {
   function fit() {
     stage.resize();
     el.classList.toggle('is-small', stage.scale < 0.44);
+    makeRoom();
     under.innerHTML = stage.capText ? labelHTML(stage.capText) : '';
   }
   stage.onCaption = (text) => (under.innerHTML = text ? labelHTML(text) : '');
@@ -258,6 +274,7 @@ export async function createPlayer(root, opts) {
   seek.addEventListener('input', () => {
     poster.hidden = true;
     overlay.hidden = true;
+    makeRoom();
     started = true;
     clearKnobs();
     go((seek.value / 1000) * stage.total);
@@ -316,6 +333,7 @@ export async function createPlayer(root, opts) {
       pause();
       setWide(false);
       ro.disconnect();
+      roomy.disconnect();
       document.removeEventListener('keydown', onKey, true);
       document.removeEventListener('fullscreenchange', fit);
       document.removeEventListener('visibilitychange', hide);

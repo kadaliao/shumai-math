@@ -1,7 +1,7 @@
 /* 视频播放器 */
 .v-player { outline: none; }
 .v-frame { position: relative; border-radius: 10px; overflow: hidden; background: #05060f; box-shadow: 0 0 0 1px var(--line); }
-.v-stage { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.v-stage { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; transform-origin: 50% 0; cursor: pointer; user-select: none; -webkit-user-select: none; }
 .v-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .v-over { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; font-family: var(--sans); line-height: 1.35; }
 .v-scene { position: absolute; inset: 0; transform-origin: 0 0; }
@@ -24,8 +24,11 @@
 .v-poster:hover .v-play { transform: scale(1.08); }
 
 .v-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4, 5, 13, 0.62); padding: 12px; overflow: auto; }
+/* 提问时画面缩小，边缘淡出，看不出硬边 */
+.v-stage.is-back { -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
 /* 提问放在下方，图还看得见，方便边看边想 */
-.v-overlay.is-ask { place-items: end center; background: linear-gradient(rgba(4, 5, 13, 0.1) 30%, rgba(4, 5, 13, 0.8)); }
+.v-overlay.is-ask { place-items: end center; background: none; }
+@media (prefers-reduced-motion: no-preference) { .v-stage { transition: transform 0.35s ease; } }
 .v-ask { width: min(760px, 100%); background: rgba(13, 17, 38, 0.94); border: 1px solid var(--line-strong); border-radius: 12px; padding: 18px 20px; }
 .v-q { margin: 0 0 12px; font-size: 17px; line-height: 1.55; font-family: var(--serif); font-weight: 700; }
 .v-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }

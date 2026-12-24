@@ -132,7 +132,9 @@ export class Stage {
     it.el.style.opacity = vis;
     it.el.style.transform = `translate(${W / 2 - cx * z}px,${H / 2 - cy * z}px) scale(${z})`;
     const L = s.labels();
-    for (const l of L) l.paintDOM(this.scale * z);
+    // 提问时整个画面会缩小，量文字要按屏幕上的实际比例
+    const real = L.some((l) => !l.box) ? this.over.getBoundingClientRect().width / W || this.scale : this.scale;
+    for (const l of L) l.paintDOM(real * z);
     const cap = this.showCap ? it.caps.find((c) => lt >= c.t0 && lt < c.t1) : null;
     const text = cap ? cap.text : '';
     if (text !== this.capText) {
