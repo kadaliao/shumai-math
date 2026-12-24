@@ -1,9 +1,18 @@
 """用本地 Whisper 把录音听一遍：按拼音和原文比对，查漏读、读错、语速和长停顿；通过的顺便算出每个字的时刻。"""
 import difflib, os, re, subprocess, sys, wave
-import mlx_whisper
 from common import *
 
 HAN = re.compile('[\u4e00-\u9fff]')
+
+
+def hear(f):
+    """听写 → 一个个带时刻的词。显卡上录的已经在那边听写过，结果就在录音旁边"""
+    done = f.with_suffix('.json')
+    if done.exists():
+        return json.loads(done.read_text())['words']
+    import mlx_whisper
+    r = mlx_whisper.transcribe(str(f), path_or_hf_repo=os.environ['WHISPER_MODEL'], language='zh', initial_prompt='以下是普通话的数学讲解。', condition_on_previous_text=False, word_timestamps=True)
+    return [x for seg in r['segments'] for x in seg.get('words', [])]
 
 
 def pinyin(chars):
@@ -23,15 +32,13 @@ def units(text, at=None):
 def listen(f, p):
     w = wave.open(str(f))
     dur = w.getnframes() / w.getframerate()
-    r = mlx_whisper.transcribe(str(f), path_or_hf_repo=os.environ['WHISPER_MODEL'], language='zh', initial_prompt='以下是普通话的数学讲解。', condition_on_previous_text=False, word_timestamps=True)
     # 每个听到的字的开始时刻
     text, when = '', []
-    for seg in r['segments']:
-        for x in seg.get('words', []):
-            said, src = speak(x['word'])
-            n = max(1, len(said))
-            text += said
-            when += [x['start'] + (x['end'] - x['start']) * k / n for k in range(len(said))]
+    for x in hear(f):
+        said, src = speak(x['word'])
+        n = max(1, len(said))
+        text += said
+        when += [x['start'] + (x['end'] - x['start']) * k / n for k in range(len(said))]
     A, pos = units(p['say'], p['src'])
     B, sec = units(text, when)
     m = difflib.SequenceMatcher(None, A, B, autojunk=False)
