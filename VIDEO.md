@@ -227,12 +227,12 @@ tools/voice/run.sh <知识点或专题…>
 
 它录一批、用语音识别听一批，漏读、读错、语速不对的会重录；全部通过后拼成一支视频一个声音文件，并算出每个标记在录音里的真实时刻，画面会自动对准。脚本改了旁白或画面时长，要重新运行一次，只会重录改过的段落。没重录之前，网页会自动退回字幕版，不会声画错位。
 
-段落多的时候，可以把录音搬到有 NVIDIA 显卡的机器上，模型、声音和参数都不变。核对仍在本机做：
+段落多的时候，可以把录音搬到有 NVIDIA 显卡的机器上，模型、声音和参数都不变，一张 RTX 4090 大约是实时的 40 倍。核对仍在本机做：
 
 ```bash
 . media/voice.env; "$VOICE_PY" tools/voice/jobs.py jobs.json <知识点或专题…>   # 本机：列出还没录的段落
-bash setup.sh                                                              # 显卡机器：装环境、下模型
-env/bin/python record.py jobs.json ref.wav & env/bin/python hear.py jobs.json   # 显卡机器：录音，同时听写
+bash setup.sh; . ./env.sh                                                 # 显卡机器：装环境、下模型
+python record.py jobs.json ref.wav & python hear.py jobs.json             # 显卡机器：录音，同时听写
 ```
 
 把 `tools/voice/gpu/` 里的脚本、任务单和参考声音传过去；录完把 `out/math/` 里的 `.wav` 和 `.json` 放进 `media/takes/`，再在本机运行 `run.sh`：它会直接用现成的听写结果核对、打包，只重录没通过的。

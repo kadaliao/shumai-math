@@ -41,13 +41,25 @@ def save(j, x, sr):
         print(f'{done[0]}/{total}，声音 {done[1] / 60:.1f} 分钟，用时 {s / 60:.1f} 分钟，{done[1] / s:.0f} 倍速', flush=True)
 
 
+def ref_wav(sr=16000, block=2560):
+    """参考声音，末尾补静音凑满整块。引擎自己会补在开头，那样录出来比本机慢一成多"""
+    import io
+    import librosa
+    import soundfile
+    x, _ = librosa.load(a.ref, sr=sr)
+    x = np.concatenate([x, np.zeros(-len(x) % block, dtype=np.float32)])
+    f = io.BytesIO()
+    soundfile.write(f, x, sr, format='WAV', subtype='PCM_16')
+    return f.getvalue()
+
+
 async def nano():
     from nanovllm_voxcpm import VoxCPM
     pool = VoxCPM.from_pretrained(MODEL, inference_timesteps=STEPS, max_num_batched_tokens=8192, max_num_seqs=a.at, gpu_memory_utilization=a.mem, devices=[0])
     await pool.wait_for_ready()
     info = await pool.get_model_info()
     sr = int(info['sample_rate'] if isinstance(info, dict) else info.sample_rate)
-    ref = await pool.encode_latents(Path(a.ref).read_bytes(), 'wav')
+    ref = await pool.encode_latents(ref_wav(), 'wav')
     gate = asyncio.Semaphore(a.at)
 
     async def one(j):
