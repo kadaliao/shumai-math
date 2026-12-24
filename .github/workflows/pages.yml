@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: 校验全部内容
         run: npm run validate -- --quiet
+      - name: 检查视频脚本
+        run: npm run videos
       - name: 构建网站
         run: npm run build
       - uses: actions/upload-pages-artifact@v5

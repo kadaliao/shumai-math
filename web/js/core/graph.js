@@ -22,6 +22,7 @@ export function buildGraph(data) {
       summary: n.s,
       qCount: n.q,
       ready: !!n.ok,
+      video: n.v || 0, // 1 有视频，2 有视频也有配音
       pre: [],
       next: [],
       inEdges: [],

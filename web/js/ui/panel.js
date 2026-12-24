@@ -2,6 +2,7 @@
 import { h, rich } from './widgets.js';
 import { checkFill, fillHint } from '../core/answer.js';
 import { STATUS_TEXT } from '../core/theme.js';
+import { nodeVideoInfo } from '../video/info.js';
 
 /** 行内公式只能在关系符处换行；单独一段就比面板宽的，改成可以左右滑动。 */
 function fitMath(root) {
@@ -36,6 +37,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   let bodyEl = null;
   let loadToken = 0;
   let domain = null;
+  let film = null; // { box, player } 当前知识点的视频，切换标签时保留
 
   const chip = (n) =>
     h('button', { type: 'button', class: `chip is-${store.status(n.id)}`, style: `--c: var(--${n.branch})`, title: STATUS_TEXT[store.status(n.id)], onclick: () => actions.navigate(n) }, n.title);
@@ -105,6 +107,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
 
   function setTab(id) {
     tab = id;
+    if (id !== 'lesson') film?.player?.pause();
     renderTabs();
     renderBody();
     bodyEl.scrollTop = 0;
@@ -130,7 +133,46 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
     else renderQuiz(body);
   }
 
+  // ———— 视频 ————
+  function dropFilm() {
+    film?.player?.destroy();
+    film = null;
+  }
+
+  function filmBox() {
+    if (film) return film.box;
+    const n = node;
+    const box = h('div', { class: 'film' }, h('div', { class: 'film-wait' }));
+    const me = (film = { box, player: null });
+    const after = n.next.find((x) => x.video && !store.isMastered(x.id));
+    import('../video/player.js')
+      .then(({ createPlayer }) =>
+        createPlayer(box, {
+          id: n.id,
+          info: nodeVideoInfo(n),
+          voice: n.video === 2,
+          wideOnPlay: true,
+          actions: [
+            { label: '去做题，点亮它', primary: true, run: () => setTab('quiz') },
+            ...(after ? [{ label: `接着看「${after.title}」`, run: () => actions.navigate(after) }] : []),
+          ],
+          onPlaying: (on, wide) => actions.pace(wide || (on && innerWidth <= 900) ? 0 : on ? 3 : 1),
+        }),
+      )
+      .then((p) => {
+        box.firstChild?.classList.contains('film-wait') && box.firstChild.remove();
+        if (film === me) me.player = p;
+        else p.destroy(); // 加载完之前已经换了知识点
+      })
+      .catch((err) => {
+        console.error(err);
+        box.replaceChildren(h('p', { class: 'placeholder' }, '视频没有加载出来，先看下面的文字讲解。'));
+      });
+    return box;
+  }
+
   function renderLesson(body) {
+    if (node.video) body.append(filmBox());
     body.append(
       rich(content.intuition, { cls: 'intuition' }),
       h('div', { class: 'section-title' }, '讲解'),
@@ -396,6 +438,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   }
 
   async function open(n, { tab: wanted } = {}) {
+    dropFilm();
     domain = null;
     node = n;
     content = null;
@@ -478,6 +521,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   }
 
   function openDomain(d) {
+    dropFilm();
     node = null;
     content = null;
     quiz = null;
@@ -493,6 +537,7 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   }
 
   function close() {
+    dropFilm();
     node = null;
     domain = null;
     root.hidden = true;

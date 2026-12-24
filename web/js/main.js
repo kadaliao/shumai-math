@@ -35,7 +35,7 @@ async function start() {
     graph,
     store,
     loadContent: loadNodeContent,
-    actions: { navigate: (n) => select(n), close: () => deselect(), domain: (d) => openDomain(d) },
+    actions: { navigate: (n) => select(n), close: () => deselect(), domain: (d) => openDomain(d), pace: (n) => scene.setPace(n) },
   });
 
   const hud = createHud({
@@ -192,7 +192,7 @@ async function start() {
   // 静息态活动：已点亮的神经元偶尔自发放电，信号沿突触扩散
   if (!reducedMotion) {
     setInterval(() => {
-      if (document.hidden || scene.growth < 1) return;
+      if (document.hidden || scene.paused || scene.growth < 1) return;
       const lit = graph.nodes.filter((n) => store.isMastered(n.id) && n.outEdges.some((e) => store.edgeActive(e)));
       if (lit.length) scene.fire(lit[Math.floor(Math.random() * lit.length)], { power: 0.2 });
     }, 2600);

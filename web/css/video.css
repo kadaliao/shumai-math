@@ -1,0 +1,99 @@
+/* 视频播放器 */
+.v-player { outline: none; }
+.v-frame { position: relative; border-radius: 10px; overflow: hidden; background: #05060f; box-shadow: 0 0 0 1px var(--line); }
+.v-stage { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.v-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.v-over { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; font-family: var(--sans); line-height: 1.35; }
+.v-scene { position: absolute; inset: 0; transform-origin: 0 0; }
+.v-label { position: absolute; left: 0; top: 0; white-space: nowrap; text-align: center; font-weight: 500; will-change: transform; text-shadow: 0 0 10px #05060f, 0 0 3px #05060f; }
+.v-label.is-serif { font-family: var(--serif); }
+.v-label.is-kai { font-family: var(--kai); }
+.v-label.has-bg { background: rgba(16, 20, 44, 0.88); padding: 0.18em 0.6em; border-radius: 0.35em; }
+.v-label b { font-weight: 700; }
+.v-label .katex { font-size: 1.08em; line-height: 1.2; }
+.v-cap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 32px; line-height: 1.35; color: #fff; pointer-events: none; }
+.v-cap > span { display: inline-block; padding: 4px 18px; border-radius: 8px; background: rgba(4, 5, 13, 0.72); max-width: 1180px; }
+.v-cap .katex { font-size: 1.05em; }
+.is-small .v-cap { display: none; }
+.v-under { display: none; margin: 10px 0 0; min-height: 3em; text-align: center; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.is-small.is-started .v-under { display: block; }
+
+.v-poster { position: absolute; inset: 0; border: 0; background: linear-gradient(transparent 55%, rgba(4, 5, 13, 0.55)); display: grid; place-items: end start; padding: 5%; }
+.v-play { width: 60px; height: 60px; border-radius: 50%; background: #e8ebff; display: grid; place-items: center; transition: transform 0.15s; }
+.v-play::after { content: ""; border-left: 19px solid #0a0d1f; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+.v-poster:hover .v-play { transform: scale(1.08); }
+
+.v-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4, 5, 13, 0.62); padding: 12px; overflow: auto; }
+/* 提问放在下方，图还看得见，方便边看边想 */
+.v-overlay.is-ask { place-items: end center; background: linear-gradient(rgba(4, 5, 13, 0.1) 30%, rgba(4, 5, 13, 0.8)); }
+.v-ask { width: min(760px, 100%); background: rgba(13, 17, 38, 0.94); border: 1px solid var(--line-strong); border-radius: 12px; padding: 18px 20px; }
+.v-q { margin: 0 0 12px; font-size: 17px; line-height: 1.55; font-family: var(--serif); font-weight: 700; }
+.v-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.v-opt { text-align: left; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; font-size: 15px; line-height: 1.5; }
+.v-opt:not(:disabled):hover { border-color: var(--accent); }
+.v-opt:disabled { cursor: default; opacity: 0.6; }
+.v-opt.is-right { border-color: var(--ok); opacity: 1; background: rgba(75, 227, 162, 0.12); }
+.v-opt.is-wrong { border-color: var(--bad); opacity: 1; background: rgba(255, 111, 134, 0.1); }
+.v-why { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.v-why b { color: var(--ink); margin-right: 0.4em; }
+.v-ask-foot { margin-top: 12px; display: flex; justify-content: flex-end; }
+.v-overlay.is-end { place-items: end center; background: linear-gradient(transparent 60%, rgba(4, 5, 13, 0.7)); padding-bottom: 4%; }
+.v-end { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+.v-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.v-btn { background: none; border: 0; color: var(--ink-2); border-radius: 6px; min-height: 32px; padding: 4px 7px; flex: none; }
+.v-btn:hover { color: var(--ink); background: var(--raise); }
+.v-text { font-size: 13px; }
+.v-text[aria-pressed="false"] { color: var(--ink-3); text-decoration: line-through; }
+.v-toggle { width: 34px; display: grid; place-items: center; color: var(--ink); }
+.v-toggle::before { content: ""; border-left: 13px solid currentColor; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 2px; }
+.is-playing .v-toggle::before { border: 0; width: 12px; height: 15px; margin: 0; background: linear-gradient(90deg, currentColor 4px, transparent 4px 8px, currentColor 8px); }
+.v-time { font: 13px/1 var(--num); color: var(--ink-2); font-variant-numeric: tabular-nums; flex: none; }
+.v-track { position: relative; flex: 1; min-width: 60px; height: 24px; display: grid; align-items: center; }
+.v-seek { --p: 0%; -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
+.v-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), rgba(165, 178, 255, 0.22) var(--p)); }
+.v-seek::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), rgba(165, 178, 255, 0.22) var(--p)); }
+.v-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; margin-top: -5px; }
+.v-seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #fff; }
+.v-marks { position: absolute; inset: 0 7px; pointer-events: none; }
+.v-marks i { position: absolute; top: 9px; width: 2px; height: 6px; background: #04050d; }
+.v-marks i.is-ask { top: 7px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px #04050d; }
+
+.v-note { margin: 4px 0 0; font-size: 13px; color: var(--ink-3); }
+.v-knobs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--raise); font-size: 14px; }
+.v-knob-tip { color: var(--gold); }
+.v-knobs label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 210px; }
+.v-knobs input { flex: 1; accent-color: var(--gold); min-width: 90px; }
+.v-knobs output { font-family: var(--num); min-width: 3em; text-align: right; }
+.v-chapters { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.v-chapters button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 4px 11px; font-size: 13px; color: var(--ink-2); }
+.v-chapters button span { font-family: var(--num); color: var(--ink-3); margin-right: 6px; }
+.v-chapters button:hover { color: var(--ink); border-color: var(--line-strong); }
+.v-chapters button[aria-current="true"] { color: var(--ink); border-color: var(--accent); }
+
+.v-player.is-wide, .v-player:fullscreen { background: #04050d; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 14px 24px; overflow: auto; }
+.v-player.is-wide { position: fixed; inset: 0; z-index: 90; }
+:is(.v-player.is-wide, .v-player:fullscreen) > * { width: min(100%, calc((100vh - 130px) * 16 / 9)); }
+:is(.v-player.is-wide, .v-player:fullscreen) .v-chapters { justify-content: center; }
+.v-player:fullscreen > * { width: min(100%, calc((100vh - 70px) * 16 / 9)); }
+.v-player:fullscreen .v-chapters, .v-player:fullscreen .v-note { display: none; }
+@media (max-width: 480px) {
+  .v-bar { flex-wrap: wrap; gap: 2px 4px; }
+  .v-track { order: -1; flex: 0 0 100%; }
+  .v-time { flex: 1; }
+  .v-play { width: 50px; height: 50px; }
+  .v-ask { padding: 12px 14px; }
+  .v-q { font-size: 15px; margin-bottom: 8px; }
+  .v-opt { padding: 6px 10px; font-size: 14px; }
+}
+
+/* 知识点面板里的视频 */
+.film { margin: 0 0 22px; }
+.film-wait { aspect-ratio: 16 / 9; border-radius: 10px; background: #05060f; box-shadow: 0 0 0 1px var(--line); }
+.film .v-chapters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.film .v-chapters li { flex: none; }
+.has-wide-video { overflow: hidden; }
+
+/* 小画面：提问排在画面下方，不盖住图 */
+.is-small .v-overlay.is-ask { position: static; background: none; padding: 0; }
+.is-small .v-ask { border-width: 1px 0 0; border-radius: 0; }

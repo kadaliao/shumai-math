@@ -806,7 +806,7 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
   let slowSum = 0;
   let slowCount = 0;
   function adaptQuality(dt) {
-    if (document.hidden || dt >= 0.1 || pixelRatio <= 1) return;
+    if (document.hidden || pace > 1 || dt >= 0.1 || pixelRatio <= 1) return;
     slowSum += dt;
     if (++slowCount < 90) return;
     if (slowSum / slowCount > 0.024) {
@@ -821,10 +821,13 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
   }
 
   let running = true;
+  let pace = 1; // 每几次刷新画一帧；放视频时放慢，被视频完全盖住时停下
+  let skip = 0;
   let frame = 0;
   function tick() {
     if (!running) return;
     requestAnimationFrame(tick);
+    if (skip++ % pace) return;
     const dt = Math.min(clock.getDelta(), 0.1);
     adaptQuality(dt);
     uniforms.uTime.value += dt;
@@ -866,6 +869,18 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
   updatePositions();
   tick();
 
+  /** 0 停下，1 全速，n 每 n 次刷新画一帧 */
+  function setPace(n) {
+    const wake = !running && n > 0;
+    running = n > 0;
+    pace = n || 1;
+    slowSum = slowCount = 0;
+    if (wake) {
+      clock.getDelta();
+      tick();
+    }
+  }
+
   /** 调试用：同步渲染 n 帧，返回每帧平均毫秒数（含 GPU）。 */
   function benchmark(n = 20) {
     const gl = renderer.getContext();
@@ -881,6 +896,10 @@ export function createScene({ canvas, labelRoot, graph, store, onPick, onPickDom
 
   return {
     benchmark,
+    setPace,
+    get paused() {
+      return !running;
+    },
     refresh,
     fire,
     formSynapse,

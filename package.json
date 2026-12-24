@@ -5,6 +5,7 @@
   "scripts": {
     "validate": "node tools/validate.mjs",
     "build": "node tools/build.mjs",
+    "videos": "node tools/video.mjs --all --quick",
     "start": "node tools/build.mjs && node tools/serve.mjs"
   },
   "type": "module",
