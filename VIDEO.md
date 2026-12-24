@@ -107,7 +107,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 
 | | |
 | --- | --- |
-| `s.plane({ x:[-3,3], y:[-2,2], box:[左,上,宽,高], axes, equal, grid, ticks, xl, yl, xstep, ystep, xfmt })` | 直角坐标系；`axes:false` 是用来画几何图形的平面，横竖等比 |
+| `s.plane({ x:[-3,3], y:[-2,2], box:[左,上,宽,高], axes, equal, grid, ticks, xl, yl, xstep, ystep, xfmt, yfmt, size })` | 直角坐标系，`size` 是刻度字号；`axes:false` 是用来画几何图形的平面，横竖等比 |
 | `s.numline({ x:[0,3], at:[左,y,宽], step, size, fmt })` | 数轴 |
 | `s.space({ at:[x,y], scale, yaw, pitch })` | 三维。角度用弧度：`yaw` 绕竖轴转，`pitch` 是 0 时平视、`PI/2` 时从正上方往下看；`sp.yaw.to(…)`、`sp.pitch.to(…)` 转镜头 |
 
@@ -147,7 +147,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 | `s.cells([左,上], 列, 行, { u, gap, n, tint, fill })` | 小方格：面积、百格图、乘法阵列、十进制小方块（1×1、1×10、10×10）。`u` 是格子大小，可以写 `[宽,高]`；`n` 是点亮几格；`tint:(列,行)=>颜色`；`g.cell(i,j)` 是某格中心 |
 | `s.person(脚的位置, { h, c, walk, flip })` | 小人，`walk` 给走过的像素数，腿会迈 |
 | `s.protractor({ at:圆心, r })` | 量角器，用 `turn` 转 |
-| `s.icon('🐔', [x,y], { size, flip })` | 图标。emoji 里的车和人默认朝左，往右走要 `flip:true` |
+| `s.icon('🐔', [x,y], { size, flip })` | 图标。emoji 里的车和人默认朝左，往右走要 `flip:true`；🐌 默认朝右 |
 
 一堆实物放进天平盘里：`s.swarm(5, { shape:'text', r:22, text: () => '🍎', layout: (i) => b.right((i - 2) * 46, -24)() })`。
 
@@ -170,7 +170,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 
 - `layout: (i, n) => [x, y]` 给出第 i 个的位置。现成的排法：`layout.grid({ cols, gap, at })`、`row({ gap, at })`、`ring({ r, at })`、`heap({ r, at })`、`scatter({ box:[左,上,宽,高], seed })`，`at` 是中心。
 - `pour(d)` 倒出来，`arrange(新排法, d, { gap, only })` 重新排队，`paintOnly(i => 条件, 颜色, d)` 给一部分上色，`fadeOnly(i => 条件, 不透明度, d)` 让一部分变淡。
-- 点的大小不能单独改；要突出其中一些，就在同样的位置再放一个半径大的 `swarm`。
+- 个数不能跟着滑块变（要变就用 `custom` 画，或用 `cells` 的 `n`），点的大小也不能单独改；要突出其中一些，就在同样的位置再放一个半径大的 `swarm`。
 
 镜头：`s.cam(x,y,z,d)`，以 (x,y) 为中心放大 z 倍。开场就要放大时写 `s.at(0).cam(x, y, z, 0.01)`。
 

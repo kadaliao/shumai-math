@@ -234,7 +234,12 @@ export function knobStops(stage) {
     if (it.i == null) return [];
     const t = it.start + it.dur - 0.45;
     stage.render(t);
-    return it.scene.nums.flatMap((n, k) => (n.knob ? [n.knob.min, (n.knob.min + n.knob.max) / 2, n.knob.max].map((v) => ({ t, scene: it.i, k, v, label: n.knob.label || '' })) : []));
+    return it.scene.nums.flatMap((n, k) => {
+      if (!n.knob) return [];
+      const { min, max, step = (max - min) / 200, label = '' } = n.knob;
+      const mid = min + Math.round((max - min) / 2 / step) * step; // 只取观众真能拖到的值
+      return [min, mid, max].map((v) => ({ t, scene: it.i, k, v, label }));
+    });
   });
 }
 

@@ -53,7 +53,7 @@ export async function checkVideo(v) {
       }
     }
     const used = def.scenes[sc.i].draw.toString();
-    for (const m of Object.keys(sc.marks)) if (!['start', 'end'].includes(m) && !new RegExp(`['"\`]${m}['"\`]`).test(used)) warnings.push(`${at}：标记 [${m}] 没有用到`);
+    for (const m of Object.keys(sc.marks)) if (!['start', 'end'].includes(m) && !new RegExp(`['"\`]${m}['"\`]${used.includes('s.marks') ? `|\\b${m}\\b` : ''}`).test(used)) warnings.push(`${at}：标记 [${m}] 没有用到`);
     if (sc.ask) {
       const a = sc.ask;
       if (!a.q || !(a.options?.length >= 2)) errors.push(`${at}：提问要有 q 和至少两个 options`);

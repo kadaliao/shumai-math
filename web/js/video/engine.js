@@ -1048,7 +1048,7 @@ class Axes extends Obj {
     }
     if (o.ticks === false) return;
     ctx.fillStyle = rgba(c, a * p * 0.9);
-    ctx.font = '22px KaTeX_Main, serif';
+    ctx.font = `${o.size ?? 26}px KaTeX_Main, serif`;
     const name = (v, fmt) => (fmt ? fmt(v) : String(+v.toFixed(6)).replace('-', '−'));
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
