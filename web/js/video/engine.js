@@ -5,6 +5,8 @@
 // 几何图形画在 canvas 上，文字和公式是叠在上面的 DOM。画布的设计尺寸固定为 1280×720。
 import katex from 'katex';
 
+import { makeProps } from './props.js';
+
 export const W = 1280;
 export const H = 720;
 
@@ -1652,6 +1654,9 @@ for (const m of ['path', 'line', 'arrow', 'poly', 'rect', 'circle', 'arc', 'sect
   Scene.prototype[m] = function (...a) {
     return this.px[m](...a);
   };
+
+// 天平、钟面、骰子这些实物道具
+Object.assign(Scene.prototype, makeProps({ Obj, Track, val, pt, rgba, hex, COLORS, clamp, lerp }));
 
 /** 传给视频脚本的工具箱 */
 export const KIT = { W, H, PI: Math.PI, TAU: Math.PI * 2, clamp, lerp, range, rnd, C: COLORS, layout: LAYOUT };
