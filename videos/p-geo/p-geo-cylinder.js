@@ -166,9 +166,16 @@ export default ({ PI, range, lerp, clamp }) => {
           s.at('side', 0.1).group(k.tin).hide(0.5);
           const edge = sp.line(() => k.pos(k.L, 0), () => k.pos(k.L, 12), { c: 'blue', w: 11 });
           s.at('side', 0.9).group(edge).draw(0.7);
-          s.at('num').group(sp.label('底面周长 31.4', () => [0, k.pos(0, 0)[1], -6], { size: 50, c: 'green', dir: 'down', gap: 26 })).show();
-          s.at('num', 2.2).group(sp.label('高\n12', () => { const p = k.pos(k.L, 6); return [p[0], p[1], 0]; }, { size: 50, c: 'blue', dir: 'right', gap: 24 })).show();
-          s.at('area', 0.6).group(s.label('侧面积 = $\\green{31.4}$ × $\\blue{12}$ = 376.8', [640, 72], { size: 56 })).show();
+          const around = sp.label('底面周长 31.4', () => [0, k.pos(0, 0)[1], -6], { size: 50, c: 'green', dir: 'down', gap: 26 });
+          s.at('num').group(around).show();
+          const high = sp.label('高\n12', () => { const p = k.pos(k.L, 6); return [p[0], p[1], 0]; }, { size: 50, c: 'blue', dir: 'right', gap: 24 });
+          s.at('num', 2.2).group(high).show();
+          const area = s.label('侧面积 = $\\green{31.4}$ × $\\blue{12}$ = 376.8', [640, 72], { size: 56 });
+          s.at('area', 0.6).group(area).show();
+          // 念到“31.4 乘 12，等于”时依次强调
+          s.at('area', 2.8).group(around).pulse(0.8);
+          s.at('area', 4).group(high).pulse(0.8);
+          s.at('area', 5.4).group(area).pulse(0.9);
         },
       },
       {

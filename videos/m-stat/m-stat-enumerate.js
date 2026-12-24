@@ -225,6 +225,7 @@ export default ({ PI, range, lerp, clamp }) => {
           s.group(names).show(0.3);
           const box = range(8).map((j) => s.rect(X[3] + 34, leafY(j) - 30, 132, 60, { c: 'gold', w: 0, fill: () => (mode()?.(j) ? 0.22 : 0) }));
           s.group(box).show(0.3);
+          names.forEach((l, j) => s.at('least', 0.3 + j * 0.25).group(l).pulse(0.6, { by: 1.2 }));
           s.at('minus', 0.9);
           const a = s.tex('1-\\dfrac18=\\gold{\\dfrac78}', [1152, 130], { size: 40 });
           a.pop();

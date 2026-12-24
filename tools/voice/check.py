@@ -5,14 +5,26 @@ from common import *
 HAN = re.compile('[\u4e00-\u9fff]')
 
 
+def whole(words):
+    """听写常把一个数拆开：“39”“8”、“80”“%”。拼回去再换成汉字，不然会当成念错"""
+    out = []
+    for w in words:
+        a, b = out[-1]['word'].rstrip() if out else '', w['word']
+        if re.search(r'[\d./]$', a) and re.match(r'[\d./%]', b) and len(b.strip()) == len(b):
+            out[-1] = dict(word=a + b, start=out[-1]['start'], end=w['end'])
+        else:
+            out.append(dict(word=b, start=w['start'], end=w['end']))
+    return out
+
+
 def hear(f):
     """听写 → 一个个带时刻的词。显卡上录的已经在那边听写过，结果就在录音旁边"""
     done = f.with_suffix('.json')
     if done.exists():
-        return json.loads(done.read_text())['words']
+        return whole(json.loads(done.read_text())['words'])
     import mlx_whisper
     r = mlx_whisper.transcribe(str(f), path_or_hf_repo=os.environ['WHISPER_MODEL'], language='zh', initial_prompt='以下是普通话的数学讲解。', condition_on_previous_text=False, word_timestamps=True)
-    return [x for seg in r['segments'] for x in seg.get('words', [])]
+    return whole([x for seg in r['segments'] for x in seg.get('words', [])])
 
 
 def pinyin(chars):
