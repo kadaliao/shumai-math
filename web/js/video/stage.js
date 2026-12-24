@@ -199,6 +199,57 @@ function outroScene(info) {
   return s;
 }
 
+/** 这一刻的文字有没有出界、太小、压到字幕、互相重叠；发现一处就调用 hit(编号, 说明) */
+function checkLabels(stage, it, lt, hit) {
+  const name = (l) => (stage.root.contains(l.el) ? l.el.textContent : '').slice(0, 18) || String(typeof l.str === 'function' ? '' : l.str).slice(0, 18);
+  const s = it.scene;
+  const all = s.labels();
+  const [z, cx, cy] = ['z', 'x', 'y'].map((k) => s.cam_[k].at(lt));
+  const vis = all.filter((l) => l.g('o') > 0.4 && l.g('p') > 0.6 && !(l.morphOut && lt >= l.morphOut.t0) && !(l.morphIn && lt < l.morphIn.t0 + l.morphIn.d) && l.el.textContent.trim());
+  const B = vis.map((l) => {
+    const [x, y] = l.center();
+    const k = l.g('z') * z;
+    const X = (x - cx) * z + W / 2;
+    const Y = (y - cy) * z + H / 2;
+    // 公式的行高比字形高，按字形大致收一点
+    return [X - (l.box.w * k) / 2, Y - (l.box.h * k) / 2 + l.size * k * 0.16, X + (l.box.w * k) / 2, Y + (l.box.h * k) / 2 - l.size * k * 0.16];
+  });
+  B.forEach((b, i) => {
+    const n = all.indexOf(vis[i]);
+    if (b[0] < 12 || b[2] > W - 12 || b[1] < 8) hit(`o${n}`, `“${name(vis[i])}”超出画面`);
+    if (vis[i].size * vis[i].g('z') * z < 25) hit(`z${n}`, `“${name(vis[i])}”字太小，手机上看不清（至少 26）`);
+    if (b[3] > 646) hit(`c${n}`, `“${name(vis[i])}”压到字幕区（y > 640）`);
+    for (let j = 0; j < i; j++) {
+      const c = B[j];
+      const w = Math.min(b[2], c[2]) - Math.max(b[0], c[0]);
+      const h = Math.min(b[3], c[3]) - Math.max(b[1], c[1]);
+      if (w > 3 && h > 3 && w * h > 0.12 * Math.min((b[2] - b[0]) * (b[3] - b[1]), (c[2] - c[0]) * (c[3] - c[1]))) hit(`x${n}-${all.indexOf(vis[j])}`, `“${name(vis[i])}”和“${name(vis[j])}”重叠`);
+    }
+  });
+}
+
+/** 每场的滑块：在这一场快结束时停住，拖到两头和中间会是什么样 */
+export function knobStops(stage) {
+  return stage.list.flatMap((it) => {
+    if (it.i == null) return [];
+    const t = it.start + it.dur - 0.45;
+    stage.render(t);
+    return it.scene.nums.flatMap((n, k) => (n.knob ? [n.knob.min, (n.knob.min + n.knob.max) / 2, n.knob.max].map((v) => ({ t, scene: it.i, k, v, label: n.knob.label || '' })) : []));
+  });
+}
+
+/** 把滑块按到指定的值再画 */
+export function renderWithKnob(stage, { t, scene, k, v }) {
+  stage.render(t);
+  const it = stage.list.find((x) => x.i === scene);
+  it.scene.nums[k].over = v;
+  stage.render(t);
+  const out = [];
+  checkLabels(stage, it, t - it.start, (key, msg) => out.push(msg));
+  for (const l of it.scene.labels()) if (l.g('o') > 0.4 && /NaN|Infinity|undefined/.test(l.el.textContent)) out.push(`“${l.el.textContent.slice(0, 20)}”不是正常的数`);
+  return out;
+}
+
 /**
  * 自动检查整支视频：文字出界、压住字幕、互相重叠，以及画面长时间不动。
  * 返回 [{ scene, t, msg }]
@@ -211,37 +262,12 @@ export function inspect(stage) {
     h.n++;
     seen.set(key, h);
   };
-  const name = (l) => (stage.root.contains(l.el) ? l.el.textContent : '').slice(0, 18) || String(typeof l.str === 'function' ? '' : l.str).slice(0, 18);
   stage.list.forEach((it, si) => {
     if (it.i == null) return;
     const title = `第 ${it.i + 1} 场「${it.title || ''}」`;
     for (let lt = 0.5; lt < it.dur - 0.3; lt += 0.4) {
       stage.render(it.start + lt);
-      const s = it.scene;
-      const z = s.cam_.z.at(lt);
-      const cx = s.cam_.x.at(lt);
-      const cy = s.cam_.y.at(lt);
-      const vis = s.labels().filter((l) => l.g('o') > 0.4 && l.g('p') > 0.6 && !(l.morphOut && lt >= l.morphOut.t0) && !(l.morphIn && lt < l.morphIn.t0 + l.morphIn.d) && l.el.textContent.trim());
-      const B = vis.map((l) => {
-        const [x, y] = l.center();
-        const k = l.g('z') * z;
-        const X = (x - cx) * z + W / 2;
-        const Y = (y - cy) * z + H / 2;
-        // 公式的行高比字形高，按字形大致收一点
-        return [X - (l.box.w * k) / 2, Y - (l.box.h * k) / 2 + l.size * k * 0.16, X + (l.box.w * k) / 2, Y + (l.box.h * k) / 2 - l.size * k * 0.16];
-      });
-      B.forEach((b, i) => {
-        if (b[0] < 12 || b[2] > W - 12 || b[1] < 8) hit(`o${si}-${s.labels().indexOf(vis[i])}`, title, lt, `“${name(vis[i])}”超出画面`);
-        if (vis[i].size * vis[i].g('z') * z < 25) hit(`z${si}-${s.labels().indexOf(vis[i])}`, title, lt, `“${name(vis[i])}”字太小，手机上看不清（至少 26）`);
-        if (b[3] > 646) hit(`c${si}-${s.labels().indexOf(vis[i])}`, title, lt, `“${name(vis[i])}”压到字幕区（y > 640）`);
-        for (let j = 0; j < i; j++) {
-          const c = B[j];
-          const w = Math.min(b[2], c[2]) - Math.max(b[0], c[0]);
-          const h = Math.min(b[3], c[3]) - Math.max(b[1], c[1]);
-          if (w > 3 && h > 3 && w * h > 0.12 * Math.min((b[2] - b[0]) * (b[3] - b[1]), (c[2] - c[0]) * (c[3] - c[1])))
-            hit(`x${si}-${s.labels().indexOf(vis[i])}-${s.labels().indexOf(vis[j])}`, title, lt, `“${name(vis[i])}”和“${name(vis[j])}”重叠`);
-        }
-      });
+      checkLabels(stage, it, lt, (key, msg) => hit(`${si}-${key}`, title, lt, msg));
     }
     // 静止时间
     const spans = it.scene.spans.filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);

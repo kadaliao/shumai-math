@@ -202,6 +202,7 @@ th.to(150, 2);
 node tools/video.mjs <知识点> --quick        # 几秒钟：语法、公式、标记、字数
 node tools/video.mjs <知识点>                # 完整检查，并生成总览图 media/sheets/<知识点>.jpg
 node tools/video.mjs <知识点> --scene 3 --per 6   # 只看第 3 场的 6 个时刻，图存成 <知识点>-3.jpg
+node tools/video.mjs <知识点> --knobs        # 把每个滑块拖到两头和中间，图存成 <知识点>-knobs.jpg
 ```
 
 完整检查报的每一条都要处理。**必须打开总览图逐格看**：工具只能查出字压字、出框、字小、空白和静止，查不出画错的图，也查不出文字压在线条上。逐格对照：

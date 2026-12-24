@@ -3,6 +3,7 @@
 //   node tools/video.mjs <知识点>...            检查，并把总览图写到 media/sheets/<知识点>.jpg
 //   node tools/video.mjs <知识点> --scene 3 --per 6   只看第 3 场，取 6 个时刻
 //   node tools/video.mjs <知识点> --at 12.5,14   只看整支视频的这几个时刻
+//   node tools/video.mjs <知识点> --knobs      把每个滑块拖到两头和中间，看画面会不会坏
 //   node tools/video.mjs --all --no-sheet       检查全部，不出图
 //   node tools/video.mjs --all --quick          只做不需要浏览器的检查，几秒钟就完
 import fs from 'node:fs';
@@ -89,6 +90,7 @@ const params = {
   cols, w,
   per: +opt('--per', 3),
   only: args.includes('--scene') ? +opt('--scene') - 1 : null,
+  knobs: args.includes('--knobs'),
   times: args.includes('--at') ? opt('--at').split(',').map(Number) : null,
 };
 const release = await takeSlot();
@@ -104,7 +106,7 @@ try {
       if (args.includes('--marks')) for (const s of r.scenes) console.log(`    ${s.title} ${s.start.toFixed(1)}s +${s.dur.toFixed(1)}s`, JSON.stringify(s.marks, (k, x) => (typeof x === 'number' ? +x.toFixed(2) : x)));
       if (r.issues.length) bad++;
       if (!args.includes('--no-sheet')) {
-        const f = path.join(sheets, `${v.id}${params.only != null ? `-${params.only + 1}` : ''}.jpg`);
+        const f = path.join(sheets, `${v.id}${params.knobs ? '-knobs' : params.only != null ? `-${params.only + 1}` : ''}.jpg`);
         await chrome.shot(f, { width: r.size[0], height: r.size[1], quality: 86 });
         console.log(`    总览图 ${path.relative(process.cwd(), f)}`);
       }
