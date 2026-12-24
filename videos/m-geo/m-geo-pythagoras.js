@@ -170,7 +170,12 @@ export default ({ PI, range, lerp, layout }) => ({
         th.to(50, 2.2);
         s.at('back');
         th.to(90, 1.4);
-        const sq = g.right(B, O, A, { r: 34, w: 5 });
+        // 90 度时是直角标记，拖开以后变成普通的角
+        const sq = g.path(() => {
+          const t = (th.v * PI) / 180;
+          if (Math.round(th.v) === 90) return [[0.42, 0], [0.42, 0.42], [0, 0.42]];
+          return range(17).map((i) => [0.5 * Math.cos((t * i) / 16), 0.5 * Math.sin((t * i) / 16)]);
+        }, { w: 5, c: 'gold' });
         s.wait(1.3);
         sq.draw(0.4);
         ang.hide(0.3);
@@ -180,12 +185,15 @@ export default ({ PI, range, lerp, layout }) => ({
         s.group(bars).pulse(0.8, { by: 1.8 });
         sq.pulse(0.9, { by: 1.8, delay: 0.4 });
         s.at('rope');
-        const knots = [...range(4).map((k) => [0, k]), ...range(1, 5).map((k) => [k, 0]), ...range(1, 5).map((k) => [4 - 0.8 * k, 0.6 * k])];
+        const on = (p, q, t) => () => [p()[0] + (q()[0] - p()[0]) * t, p()[1] + (q()[1] - p()[1]) * t];
+        const [Oo, Bb] = [() => O, () => B];
+        const knots = [...range(4).map((k) => on(Oo, A, k / 3)), ...range(1, 5).map((k) => on(Oo, Bb, k / 4)), ...range(1, 5).map((k) => on(Bb, A, k / 5))];
         s.group(knots.map((p) => g.dot(p, { c: 'ink', r: 8 }))).pop(0.3, { gap: 0.07 });
+        // 演完以后可以拖动夹角：结跟着边走，斜边和等号也跟着变
         la.label.set('3', 0.3);
         lb.label.set('4', 0.3);
-        lc.label.set('5', 0.3);
-        sign.set('$\\green{3^2}+\\blue{4^2}=\\pink{5^2}$', 0.4, { size: 58 });
+        lc.label.set(() => `${+Math.sqrt(c2()).toFixed(1)}`, 0.3);
+        sign.set(() => `$\\green{3^2}+\\blue{4^2}${['>', '=', '<'][Math.sign(Math.round(th.v) - 90) + 1]}\\pink{${+Math.sqrt(c2()).toFixed(1)}^2}$`, 0.4, { size: 58 });
       },
     },
     {
