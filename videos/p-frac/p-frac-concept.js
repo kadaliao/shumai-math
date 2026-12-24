@@ -192,7 +192,7 @@ export default ({ PI, range, lerp }) => {
       },
       {
         title: '三块饼，四个人',
-        say: '最后一个难题：3 块饼，平均分给 4 个人，每人多少？[cut]把每块饼都切成四份，[give]每人从每块饼里拿一份。[get]拿到手的，是三个{$\\frac14$|四分之一}，合起来就是{$\\frac34$|四分之三}块。[eq]所以，3 除以 4，等于{$\\frac34$|四分之三}。[end]整数除不尽的地方，分数都能说清楚。',
+        say: '最后一个难题：3 块饼，平均分给 4 个人，每人多少？[cut]把每块饼都切成四份，[give]每人从每块饼里拿一份。[get]拿到手的，是三个{$\\frac14$|四分之一}，合起来就是{$\\frac34$|四分之三}块。[eq]所以，3 除以 4，等于{$\\frac34$|四分之三}。[fin]整数除不尽的地方，分数都能说清楚。',
         draw(s) {
           const cs = ['gold', 'pink', 'blue', 'green'];
           const from = (j) => [370 + j * 270, 165];
@@ -217,7 +217,7 @@ export default ({ PI, range, lerp }) => {
           s.at('eq');
           const f = s.tex('3\\div4=\\frac34', [640, 170], { size: 84 });
           f.write(1);
-          s.at('end');
+          s.at('fin');
           f.pulse(0.9, { by: 1.12 });
         },
       },

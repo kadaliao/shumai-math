@@ -141,6 +141,7 @@ export function buildTimeline(video, voice, minDur) {
       const at = v ? interpolateTimes(p.read, v.a || [], v.d) : estimateTimes(p.read);
       const dur = at[at.length - 1];
       for (const m of p.marks) {
+        if (m.name === 'end') throw new Error('标记不能叫 [end]，这个名字自动指旁白结束的时刻，换一个');
         if (m.name in marks) throw new Error(`时间标记重复：[${m.name}]`);
         marks[m.name] = lt + at[m.pos];
       }
