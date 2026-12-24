@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // 把核对过的录音按时间轴拼成一支视频一个 m4a，并写好 videos/<专题>/<知识点>.voice.json。
-//   node tools/voice/pack.mjs [知识点或专题…] [--best]    --best：没通过核对的也用最好的一遍
+//   node tools/voice/pack.mjs [知识点或专题…] [--best]
+// --best：没通过核对的也用最好的一遍
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
-import { listVideos } from '../lib/videos.mjs';
+import { listVideos, audioFile } from '../lib/videos.mjs';
 import { KIT } from '../../web/js/video/engine.js';
 import { planVideo } from '../../web/js/video/plan.js';
 import { paragraphs } from './script.mjs';
@@ -49,7 +50,8 @@ for (const v of listVideos(ROOT)) {
   const starts = tl.paras.map((p) => +p.start.toFixed(3));
   const key = createHash('sha1').update(JSON.stringify([paras, starts, rec.map((r) => r.wav)])).digest('hex').slice(0, 8);
   const old = fs.existsSync(v.voiceFile) ? JSON.parse(fs.readFileSync(v.voiceFile, 'utf8')) : null;
-  if (old?.v === key && fs.existsSync(v.audioFile)) {
+  const audio = audioFile(ROOT, v.id, key);
+  if (old?.v === key && fs.existsSync(audio)) {
     skip++;
     continue;
   }
@@ -62,9 +64,9 @@ for (const v of listVideos(ROOT)) {
     const fade = Math.round(rate * 0.008);
     for (let k = 0; k < w.pcm.length && at + k < buf.length; k++) buf[at + k] = w.pcm[k] * Math.min(1, k / fade, (w.pcm.length - 1 - k) / fade);
   });
-  fs.mkdirSync(path.dirname(v.audioFile), { recursive: true });
-  const raw = `${v.audioFile}.pcm`;
-  const part = `${v.audioFile}.part.m4a`;
+  fs.mkdirSync(path.dirname(audio), { recursive: true });
+  const raw = `${audio}.pcm`;
+  const part = `${audio}.part.m4a`;
   fs.writeFileSync(raw, Buffer.from(buf.buffer));
   const input = ['-hide_banner', '-f', 's16le', '-ar', String(rate), '-ac', '1', '-i', raw];
   // 响度统一到 -18 LUFS：先量一遍，再线性调整
@@ -72,10 +74,11 @@ for (const v of listVideos(ROOT)) {
   const q = JSON.parse(m.slice(m.lastIndexOf('{'), m.lastIndexOf('}') + 1));
   const af = `loudnorm=I=-18:TP=-2:linear=true:measured_I=${q.input_i}:measured_TP=${q.input_tp}:measured_LRA=${q.input_lra}:measured_thresh=${q.input_thresh}`;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...input.slice(1), '-af', af, '-ar', '32000', '-ac', '1', '-c:a', 'aac_at', '-b:a', '40k', '-map_metadata', '-1', '-movflags', '+faststart', part]);
-  fs.renameSync(part, v.audioFile);
+  fs.renameSync(part, audio);
+  if (old && old.v !== key) fs.rmSync(audioFile(ROOT, v.id, old.v), { force: true });
   fs.rmSync(raw);
   fs.writeFileSync(v.voiceFile, JSON.stringify({ v: key, starts, paras }) + '\n');
   done++;
-  console.log(`${v.id}  ${tl.total.toFixed(0)} 秒  ${(fs.statSync(v.audioFile).size / 1024).toFixed(0)} KB`);
+  console.log(`${v.id}  ${tl.total.toFixed(0)} 秒  ${(fs.statSync(audio).size / 1024).toFixed(0)} KB`);
 }
 console.log(`打包 ${done} 支，已是最新 ${skip} 支，还缺录音 ${missing} 支`);

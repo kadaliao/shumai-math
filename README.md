@@ -53,7 +53,7 @@
 - [ ] **英文版**：界面、讲解和题库都有英文
 - [ ] **更有趣、能动手的讲解**：可以拖的图形、可以调的参数、一步步展开的证明
 - [ ] **学习环境**：打草稿、画图、计算都在同一页完成，不用离开知识点
-- [ ] **视频讲解**：先从最难用文字讲清楚的知识点开始
+- [ ] **视频讲解**：每个知识点一支两分钟的动画，先猜再看，暂停后可以自己拖参数。已有五支样片：[分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept)、[勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras)、[任意角的三角函数](https://kadaliao.github.io/shumai-math/#/h-trig-def)、[特征值与特征向量](https://kadaliao.github.io/shumai-math/#/u-la-eigen)、[黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh)
 
 想先看到哪一个，或者有别的点子，欢迎[开个 issue](https://github.com/kadaliao/shumai-math/issues)。
 
@@ -80,11 +80,12 @@ npm start
 ```
 curriculum/     课程骨架：学段、专题、知识点和依赖关系
 content/        讲解与题库，一个知识点一个文件
+videos/         动画视频，一个知识点一个脚本
 tools/          校验、构建、本地服务
 web/            静态前端，three.js + KaTeX，没有框架
 ```
 
-写法见 [AUTHORING.md](AUTHORING.md)。改完运行校验：
+写法见 [AUTHORING.md](AUTHORING.md)，视频见 [VIDEO.md](VIDEO.md)。改完运行校验：
 
 ```bash
 node tools/validate.mjs h-trig   # 一个专题
@@ -96,4 +97,4 @@ npm run validate                 # 全部
 ## 许可证
 
 - **代码**（`tools/`、`web/`）：[MIT](LICENSE)。保留版权声明就可以自由使用，包括商用。
-- **内容**（`content/`、`curriculum/`、`docs/` 和说明文档）：[CC BY-NC 4.0](content/LICENSE)。可以转载、改编、拿去上课，请署名“数脉”并附上本仓库链接，注明是否做过改动；不能用于商业用途。
+- **内容**（`content/`、`videos/`、`curriculum/`、`docs/` 和说明文档）：[CC BY-NC 4.0](content/LICENSE)。可以转载、改编、拿去上课，请署名“数脉”并附上本仓库链接，注明是否做过改动；不能用于商业用途。

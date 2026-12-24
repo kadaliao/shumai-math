@@ -28,6 +28,15 @@ jobs:
         run: npm run validate -- --quiet
       - name: 检查视频脚本
         run: npm run videos
+      - name: 取回视频配音
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p media/voice
+          if gh release view voice >/dev/null 2>&1; then
+            gh release download voice --pattern '*.tar' --dir media
+            for f in media/*.tar; do tar -xf "$f" -C media/voice; done
+          fi
       - name: 构建网站
         run: npm run build
       - uses: actions/upload-pages-artifact@v5
