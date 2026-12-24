@@ -53,7 +53,7 @@
 - [ ] **英文版**：界面、讲解和题库都有英文
 - [ ] **更有趣、能动手的讲解**：可以拖的图形、可以调的参数、一步步展开的证明
 - [ ] **学习环境**：打草稿、画图、计算都在同一页完成，不用离开知识点
-- [ ] **视频讲解**：每个知识点一支两分钟的动画，先猜再看，暂停后可以自己拖参数。已有五支样片：[分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept)、[勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras)、[任意角的三角函数](https://kadaliao.github.io/shumai-math/#/h-trig-def)、[特征值与特征向量](https://kadaliao.github.io/shumai-math/#/u-la-eigen)、[黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh)
+- [ ] **视频讲解**：每个知识点一支两分钟的动画，先猜再看，暂停后可以自己拖参数。已有七支样片：[分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept)、[勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras)、[任意角的三角函数](https://kadaliao.github.io/shumai-math/#/h-trig-def)、[条件概率](https://kadaliao.github.io/shumai-math/#/h-prob-conditional)、[特征值与特征向量](https://kadaliao.github.io/shumai-math/#/u-la-eigen)、[基本群](https://kadaliao.github.io/shumai-math/#/g-at-fundgroup)、[黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh)
 
 想先看到哪一个，或者有别的点子，欢迎[开个 issue](https://github.com/kadaliao/shumai-math/issues)。
 

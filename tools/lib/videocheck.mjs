@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { KIT, buildScene, labelHTML } from '../../web/js/video/engine.js';
 import { planVideo, voiceFits } from '../../web/js/video/plan.js';
 
-const CHARS = [320, 1100]; // 旁白字数的合理范围
+const CHARS = [380, 720]; // 旁白字数的合理范围，720 字约 2 分 45 秒
 
 /** 返回 { errors, warnings, def, tl, chars } */
 export async function checkVideo(v) {

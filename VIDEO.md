@@ -35,7 +35,7 @@
 
 ## 旁白
 
-- 总共 500 到 700 字，分 5 到 7 场，每场 60 到 130 字。一段超过 190 字就拆成两段（`say` 写成数组）。
+- 总共 480 到 650 字（650 字大约 2 分半），分 5 到 7 场，每场 60 到 130 字。一段超过 190 字就拆成两段（`say` 写成数组）。
 - 写给耳朵听：短句，口语，一句一个意思。少用“其”“该”“即”，不用“首先、其次、综上所述”。
 - 不念画面上已经写着的长公式，说它的意思。
 - 句子要能带着画面走：“看左边”“把它转过来”“停在这里”。
@@ -56,7 +56,7 @@
 
 ```js
 // 勾股定理
-export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
+export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
   scenes: [
     {
       title: '一根绳子',               // 章节名，2 到 8 个字
@@ -83,7 +83,7 @@ export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
 
 | | |
 | --- | --- |
-| `s.at('cut')`、`s.at('cut', -0.3)`、`s.at(1.5)` | 光标移到标记处，可提前或推后；也可以给场内秒数。`start`、`end`（旁白结束）两个标记自带 |
+| `s.at('cut')`、`s.at('cut', -0.3)`、`s.at(1.5)` | 光标移到标记处，可提前或推后；也可以给场内秒数。`start`、`end`（旁白结束）两个标记自带，自己的标记不能再叫这两个名字 |
 | `s.wait(d)` | 光标后移 d 秒 |
 | `s.span('a', 'b')` | 两个标记相隔几秒，用来定动画快慢 |
 | `s.stagger(list, gap, (x, i) => …)` | 依次执行，隔 gap 秒 |
@@ -94,6 +94,10 @@ export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
 
 画布 1280×720，左上角是原点。**y 大于 640 的地方留给字幕**，别放东西。
 
+**先创建的在下面，后创建的盖在上面**，和 `show` 的先后无关。要压在图上的东西后创建。
+
+公式宽度参考：44 号字的 `P(AB)=P(A)P(B\mid A)` 约 500 宽。左图右式时，先留够右边再定图的大小。
+
 颜色：`ink`（白）`dim`（灰）`faint`（暗灰）`violet green blue gold pink orange lime red`，`main` 是这个知识点所属分支的颜色。一支视频里，一种颜色只代表一个东西。
 
 ### 坐标系
@@ -102,7 +106,7 @@ export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
 | --- | --- |
 | `s.plane({ x:[-3,3], y:[-2,2], box:[左,上,宽,高], axes, equal, grid, ticks, xl, yl, xstep, ystep, xfmt })` | 直角坐标系；`axes:false` 是用来画几何图形的平面，横竖等比 |
 | `s.numline({ x:[0,3], at:[左,y,宽], step, size, fmt })` | 数轴 |
-| `s.space({ at:[x,y], scale, yaw, pitch })` | 三维；`sp.yaw.to(…)` 可以转镜头 |
+| `s.space({ at:[x,y], scale, yaw, pitch })` | 三维。角度用弧度：`yaw` 绕竖轴转，`pitch` 是 0 时平视、`PI/2` 时从正上方往下看；`sp.yaw.to(…)`、`sp.pitch.to(…)` 转镜头 |
 
 坐标系自己也要 `show()` 或 `draw()` 才出现。在坐标系上画图用它的单位：`g.line([0,0],[3,4])`。
 
@@ -110,12 +114,18 @@ export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
 
 `line(a,b)` `arrow(a,b)` `path(点列)` `poly(点列)` `rect(x,y,w,h)` `circle(c,r)` `arc(c,r,a0,a1)` `sector(c,r,a0,a1)` `dot(p,{r,label,dir})` `label(文字,p)` `tex(公式,p)` `angle(A,O,B,{r,label})` `right(A,O,B)` `brace(a,b,{side,label})` `link(a,b,{bend,label})` `swarm(n,{r,layout})` `custom(fn)`
 
+- `brace` 的 `side: 1` 在从 a 走到 b 的左手边，`-1` 在右手边。标签长时容易压到图，改用 `label` 单独摆。
+- 带洞的区域：把外圈的点和**反向**的内圈点连成一个 `poly([...外圈, ...内圈反向], { w: 0, fill: 0.3 })`，边线另画。
+- `custom((ctx, { t, a, p, P, c }) => …)` 直接在 canvas 上画：`t` 场内秒数，`a` 不透明度，`p` 是 `draw()` 的进度，`P([x,y])` 换算成像素，`c('gold', 0.5)` 给出颜色。线条上百时用它更省事。
+
 画布上的角度以屏幕为准：`s.sector` 从 `-PI/2` 起是正上方，顺时针为正；平面 `g` 里逆时针为正。
 
 - 平面另有：`curve(fn,[a,b],{label,at})` `param(t=>[x,y],[a,b])` `area(fn,[a,b])` `riemann(fn,[a,b],n)` `field((x,y)=>[u,v])` `bar(x,h)`
 - 数轴另有：`jump(a,b)` `interval(a,b,{open:'l'|'r'|'lr'})`
-- 三维另有：`axes(r)` `surface((u,v)=>[x,y,z],U,V)` `sphere(c,r)` `param` `solid(顶点,面)` `cuboid`
+- 三维另有：`axes(r)` `surface((u,v)=>[x,y,z],[u起,u止],[v起,v止],{n:[36,24]})` `sphere(c,r)` `param` `solid(顶点,面)` `cuboid`
 - 整体部件：`s.table(rows,{at,cell,size,brackets,lines})`、`s.net({A:[x,y]},[['A','B']],{directed,r})`、`s.panel(x,y,w,h)`
+
+`surface` 和 `param` 的函数里也可以读会变的数（`n.v`），曲面就能随时间变形，比如把甜甜圈剪开摊平。见[基本群](videos/g-at/g-at-fundgroup.js)第 3 场。
 
 常用选项：`c` 颜色，`w` 线宽，`fill` 填充浓淡，`dash` 虚线，`a` 不透明度，`glow` 光晕，`label` 附带文字，`dir` 文字方向（`up down left right ul ur dl dr`），`lab:{size}` 附带文字的字号，`bg:true` 文字加底板，`clip` 不画出坐标框。
 
@@ -134,9 +144,13 @@ export default ({ PI, range, lerp, clamp, rnd, layout, C }) => ({
 
 文字：`write(d)` 从左写出，`set(新文字)` 换字（返回新对象），`a.become(b)` 公式变形，`part('n')` 取公式里用 `\\p{n}{…}` 标出的部分，可以单独 `color/pulse/hidden/show`。公式里可以用 `\\gold{…}` 这样的颜色命令。
 
-一群点 `swarm`：`pour(d)` 倒出来，`arrange(i=>[x,y],d,{gap})` 重新排队，`paintOnly(i=>条件,颜色)`、`fadeOnly(i=>条件,不透明度)`。排法可以用 `layout.grid/row/ring/heap/scatter`。
+一群东西 `s.swarm(n, { r, c, shape, text, layout })`：`shape` 是 `'square'` 或 `'text'`（配 `text: i => '字'`），不写就是圆点。
 
-镜头：`s.cam(x,y,z,d)`，以 (x,y) 为中心放大 z 倍。
+- `layout: (i, n) => [x, y]` 给出第 i 个的位置。现成的排法：`layout.grid({ cols, gap, at })`、`row({ gap, at })`、`ring({ r, at })`、`heap({ r, at })`、`scatter({ box:[左,上,宽,高], seed })`，`at` 是中心。
+- `pour(d)` 倒出来，`arrange(新排法, d, { gap, only })` 重新排队，`paintOnly(i => 条件, 颜色, d)` 给一部分上色，`fadeOnly(i => 条件, 不透明度, d)` 让一部分变淡。
+- 点的大小不能单独改；要突出其中一些，就在同样的位置再放一个半径大的 `swarm`。
+
+镜头：`s.cam(x,y,z,d)`，以 (x,y) 为中心放大 z 倍。开场就要放大时写 `s.at(0).cam(x, y, z, 0.01)`。
 
 ### 会变的数
 
@@ -147,6 +161,9 @@ th.to(150, 2);
 ```
 
 第二个参数让它在暂停时变成滑块，观众可以自己拖。**每支视频至少有一个**，除非实在没有可拖的量。
+
+- 一场只放一个滑块。滑块在整场里都会出现，所以它控制的图要一直留到这一场结束。
+- 和它有关的数字、公式、结论都写成函数（`s.tex(() => …)`），否则观众一拖，字和图就对不上。
 
 ## 画面规矩
 
@@ -162,17 +179,17 @@ th.to(150, 2);
 ```bash
 node tools/video.mjs <知识点> --quick        # 几秒钟：语法、公式、标记、字数
 node tools/video.mjs <知识点>                # 完整检查，并生成总览图 media/sheets/<知识点>.jpg
-node tools/video.mjs <知识点> --scene 3 --per 6   # 只看第 3 场的 6 个时刻
+node tools/video.mjs <知识点> --scene 3 --per 6   # 只看第 3 场的 6 个时刻，图存成 <知识点>-3.jpg
 ```
 
-先运行一次 `npm run build`。完整检查报的每一条都要处理。**必须打开总览图逐格看**，工具只能查出重叠、出框、字小、空白和静止，查不出画错的图。逐格对照：
+完整检查报的每一条都要处理。**必须打开总览图逐格看**：工具只能查出字压字、出框、字小、空白和静止，查不出画错的图，也查不出文字压在线条上。逐格对照：
 
 1. 图和这一刻的字幕说的是同一件事吗？
 2. 数和图对得上吗？标着 3 和 4 的两条边，看起来就该是 3 比 4。
 3. 遮住字幕，还能看懂在讲什么吗？
 4. 有没有一格是空的，或者挤成一团？
 
-在浏览器里看：`npm start` 后打开 `http://localhost:8765/video.html#<知识点>`。
+在浏览器里看：新加的脚本要先 `npm run build`，然后 `npm start`，打开 `http://localhost:8765/video.html#<知识点>`。
 
 ## 录旁白
 

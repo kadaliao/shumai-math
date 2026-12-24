@@ -25,7 +25,7 @@
 
 .v-overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4, 5, 13, 0.62); padding: 12px; overflow: auto; }
 /* 提问时画面缩小，边缘淡出，看不出硬边 */
-.v-stage.is-back { -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.v-stage.is-back { -webkit-mask: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent); mask: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent); }
 /* 提问放在下方，图还看得见，方便边看边想 */
 .v-overlay.is-ask { place-items: end center; background: none; }
 @media (prefers-reduced-motion: no-preference) { .v-stage { transition: transform 0.35s ease; } }
