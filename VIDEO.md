@@ -121,6 +121,8 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 - 带洞的区域：把外圈的点和**反向**的内圈点连成一个 `poly([...外圈, ...内圈反向], { w: 0, fill: 0.3 })`，边线另画。
 - `custom((ctx, { t, a, p, P, c }) => …)` 直接在 canvas 上画：`t` 场内秒数，`a` 不透明度，`p` 是 `draw()` 的进度，`P([x,y])` 换算成像素，`c('gold', 0.5)` 给出颜色。线条上百时用它更省事。
 
+`link` 的 `bend` 是弯出去的像素数，比如 40。单独放大的问号用半角 `?`，全角的看着偏左。
+
 画布上的角度以屏幕为准：`s.sector` 从 `-PI/2` 起是正上方，顺时针为正；平面 `g` 里逆时针为正。
 
 - 平面另有：`curve(fn,[a,b],{label,at})` `param(t=>[x,y],[a,b])` `area(fn,[a,b])` `riemann(fn,[a,b],n)` `field((x,y)=>[u,v])` `bar(x,h)`
@@ -143,7 +145,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 | `s.beaker({ at:杯底中心, w, h, level, marks, c, strength })` | 量杯，`level` 从 0 到 1，`strength` 是颜色浓淡；`q.top(dx,dy)` 是液面 |
 | `s.die([x,y], 点数, { size })` | 骰子，`roll(5, 1.2)` 滚一下停在 5 |
 | `s.coin([x,y], '正', { r })` | 硬币，`flip('反', 1.2)` 抛一次落成反面 |
-| `s.card([x,y], '7', { w, h, up })` | 卡片，`up:false` 先扣着，`flip()` 翻过来 |
+| `s.card([x,y], '7', { w, h, size, up })` | 卡片，`size` 是字号，`up:false` 先扣着，`flip()` 翻过来 |
 | `s.cells([左,上], 列, 行, { u, gap, n, tint, fill })` | 小方格：面积、百格图、乘法阵列、十进制小方块（1×1、1×10、10×10）。`u` 是格子大小，可以写 `[宽,高]`；`n` 是点亮几格；`tint:(列,行)=>颜色`；`g.cell(i,j)` 是某格中心 |
 | `s.person(脚的位置, { h, c, walk, flip })` | 小人，`walk` 给走过的像素数，腿会迈 |
 | `s.protractor({ at:圆心, r })` | 量角器，用 `turn` 转 |

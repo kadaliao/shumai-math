@@ -379,7 +379,11 @@ class Path extends Obj {
     const p = this.g('p');
     const w = (o.w ?? 4) * this.g('k');
     const pts = this.pixels();
-    if (o.closed && pts.length > 2) pts.push(pts[0]);
+    if (o.closed && pts.length > 2) {
+      // 宽或高拖到 0 的长方形不画，免得剩一条线
+      if (o.box && [0, 1].some((k) => Math.max(...pts.map((q) => q[k])) - Math.min(...pts.map((q) => q[k])) < 0.6)) return;
+      pts.push(pts[0]);
+    }
     ctx.save();
     if (o.clip && this.f.box) {
       const b = this.f.box;
@@ -508,6 +512,7 @@ class Label extends Obj {
     this.parts = new Map();
     this.dir = DIR[o.dir || 'c'];
     this.size = o.size ?? 34;
+    if (typeof this.size !== 'number') throw new Error('文字的 size 要是固定的数，想变大变小用 scale');
     this.el = null;
   }
   /** 公式里用 \p{名字}{…} 标出的一部分 */
@@ -728,7 +733,7 @@ class Frame {
     return this.poly(() => {
       const [X, Y, A, B] = [x, y, w, h].map(val);
       return [[X, Y], [X + A, Y], [X + A, Y + B], [X, Y + B]];
-    }, o);
+    }, { box: true, ...o });
   }
   circle(c, r, o = {}) {
     return new Path(this, circlePts(c, r), { pivot: c, ...o });

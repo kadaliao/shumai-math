@@ -358,11 +358,11 @@ export function makeProps({ Obj, Track, val, pt, rgba, hex, COLORS, clamp, lerp 
     top(dy = -26) {
       return () => {
         const [x, y] = this.pos();
-        return [x, y - (this.opt.h ?? 130) + dy];
+        return [x, y - (val(this.opt.h) ?? 130) + dy];
       };
     }
     body(ctx, a, c) {
-      const h = this.opt.h ?? 130;
+      const h = val(this.opt.h) ?? 130;
       const w = h * 0.055;
       const go = this.opt.walk == null ? null : val(this.opt.walk);
       const q = go == null ? 0 : Math.sin((go / h) * 5.5);
