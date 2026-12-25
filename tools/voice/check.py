@@ -59,7 +59,7 @@ def listen(f, p):
     lost = max([o[2] - o[1] for o in ops if o[0] == 'delete'] + [0])
     rate = len(A) / dur
     sil = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(f), '-af', 'silencedetect=n=-45dB:d=1.6', '-f', 'null', '-'], capture_output=True, text=True).stderr.count('silence_start')
-    low = 2.4 if len(A) < 40 else 3.3
+    low = 2.2 if len(A) < 40 else 2.8
     bad = int(err > 0.08) + int(not low <= rate <= 6) + int(sil > 0) + int(lost >= 4)
     # 对齐点：连续对上两个字以上的地方，大约每 4 个字留一个，时刻只能往后走
     pts, last_k, last_s = [], -9, 0.0

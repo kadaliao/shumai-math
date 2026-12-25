@@ -1,4 +1,5 @@
-"""用本地的 VoxCPM2 录旁白。随时可以中断，再跑就从断点接着录。
+"""用本地模型录旁白。随时可以中断，再跑就从断点接着录。
+设了 VOICE_SPEAKER 就用 Qwen3-TTS 自带的说话人（VOICE_STYLE 写语气），否则用 VoxCPM2 照着 VOICE_REF 的声音念。
 退出码：0 录了一批，7 让路，8 被 STOP 文件叫停，9 全部录完。"""
 import os, sys, time, wave
 import numpy as np
@@ -10,7 +11,7 @@ if not batch:
     sys.exit(9)
 if STOP.exists():
     sys.exit(8)
-why = busy(6.5, 40)
+why = busy(6.5, 28)
 if why:
     print(time.strftime('%m-%d %H:%M'), '等待：' + why, flush=True)
     sys.exit(7)
@@ -20,6 +21,7 @@ from mlx_audio.tts.utils import load
 
 mx.set_cache_limit(256 << 20)
 model = load(os.environ['VOICE_MODEL'])
+speaker = os.environ.get('VOICE_SPEAKER')
 
 
 def low_memory(m, chunk=40, ctx=40):
@@ -42,7 +44,16 @@ def low_memory(m, chunk=40, ctx=40):
     vae.decode = decode
 
 
-low_memory(model)
+if not speaker:
+    low_memory(model)
+
+
+def say(text):
+    if speaker:
+        return model.generate_custom_voice(text=text, speaker=speaker, language='Chinese', instruct=os.environ.get('VOICE_STYLE'))
+    return model.generate(text=text, ref_audio=os.environ['VOICE_REF'], inference_timesteps=20, max_tokens=1400)
+
+
 st = state()
 for p in batch:
     if STOP.exists():
@@ -58,7 +69,7 @@ for p in batch:
     f = TAKES / f"{p['uid']}.s{seed}.wav"
     mx.random.seed(seed)
     t = time.time()
-    rs = list(model.generate(text=p['say'], ref_audio=os.environ['VOICE_REF'], inference_timesteps=20, max_tokens=1400))
+    rs = list(say(p['say']))
     sr = rs[0].sample_rate
     a = np.concatenate([np.array(r.audio, dtype=np.float32).reshape(-1) for r in rs])
     TAKES.mkdir(parents=True, exist_ok=True)

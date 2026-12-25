@@ -1,9 +1,12 @@
 #!/bin/bash
 # 批量录旁白：录一批、听一批、不过关的重录，直到全部录完。随时可以停，再跑就接着录。
 #   tools/voice/run.sh [知识点或专题…]
-# 暂停：touch media/takes/STOP　　继续：删掉它再运行
+# 暂停：在录音文件夹里放一个名叫 STOP 的空文件　　继续：删掉它再运行
 # 本机的模型和环境写在 media/voice.env（不进 git）：
-#   VOICE_PY  VOICE_MODEL  VOICE_REF        录音用的 Python、模型目录、参考声音
+#   VOICE_PY  VOICE_MODEL                   录音用的 Python、模型目录
+#   VOICE_SPEAKER  VOICE_STYLE              Qwen3-TTS：说话人和语气
+#   VOICE_REF                               VoxCPM2：参考声音（没设 VOICE_SPEAKER 时用）
+#   VOICE_TAKES                             可选：录音放哪里，默认 media/takes；换音色时换一个
 #   WHISPER_PY  WHISPER_MODEL  VOICE_PINYIN 核对用的 Python、模型目录、拼音小工具
 #   VOICE_YIELD_TO                          可选：这个名字的进程在跑时先让路
 set -a; cd "$(dirname "$0")/../.."; . media/voice.env; set +a

@@ -219,7 +219,9 @@ node tools/video.mjs <知识点> --knobs        # 把每个滑块拖到两头和
 
 ## 录旁白
 
-用本地模型，不调用付费接口。本机的路径写在 `media/voice.env`，格式见 [tools/voice/run.sh](tools/voice/run.sh) 开头的说明。
+用本地的开源模型，不调用付费接口。现在的声音是 Qwen3-TTS（1.7B CustomVoice）自带的说话人 serena，语气写的是“像一位很会讲课的老师，亲切自然，有起伏，讲到关键处稍微加重”。本机的路径和这些设置写在 `media/voice.env`，格式见 [tools/voice/run.sh](tools/voice/run.sh) 开头的说明。换声音时换一个 `VOICE_TAKES` 文件夹，旧录音不会丢。
+
+容易念错的多音字在 [tools/voice/say.py](tools/voice/say.py) 里换成同音字，只影响录音，不影响字幕。
 
 ```bash
 tools/voice/run.sh <知识点或专题…>

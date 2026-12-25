@@ -73,7 +73,7 @@ for (const v of listVideos(ROOT)) {
   const m = spawnSync('ffmpeg', [...input, '-af', 'loudnorm=I=-18:TP=-2:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const q = JSON.parse(m.slice(m.lastIndexOf('{'), m.lastIndexOf('}') + 1));
   const af = `loudnorm=I=-18:TP=-2:linear=true:measured_I=${q.input_i}:measured_TP=${q.input_tp}:measured_LRA=${q.input_lra}:measured_thresh=${q.input_thresh}`;
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...input.slice(1), '-af', af, '-ar', '32000', '-ac', '1', '-c:a', 'aac_at', '-b:a', '40k', '-map_metadata', '-1', '-movflags', '+faststart', part]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...input.slice(1), '-af', af, '-ar', String(Math.min(rate, 32000)), '-ac', '1', '-c:a', 'aac_at', '-b:a', '56k', '-map_metadata', '-1', '-movflags', '+faststart', part]);
   fs.renameSync(part, audio);
   if (old && old.v !== key) fs.rmSync(audioFile(ROOT, v.id, old.v), { force: true });
   fs.rmSync(raw);

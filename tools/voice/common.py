@@ -4,7 +4,7 @@ from pathlib import Path
 from say import speak
 
 ROOT = Path(__file__).resolve().parents[2]
-TAKES = ROOT / 'media' / 'takes'
+TAKES = Path(os.environ.get('VOICE_TAKES') or ROOT / 'media' / 'takes')  # 换音色时换一个文件夹，旧录音还在
 STATE = TAKES / 'state.json'
 STOP = TAKES / 'STOP'
 MAX = 4  # 一段最多录几遍
