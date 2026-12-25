@@ -53,7 +53,7 @@
 - [ ] **英文版**：界面、讲解和题库都有英文
 - [ ] **更有趣、能动手的讲解**：可以拖的图形、可以调的参数、一步步展开的证明
 - [ ] **学习环境**：打草稿、画图、计算都在同一页完成，不用离开知识点
-- [ ] **视频讲解**：每个知识点一支两分多钟的动画，先猜再看，暂停后可以自己拖参数。小学 51 支、初中 53 支已经做完，例如[分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept)、[勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras)、[圆的基本性质](https://kadaliao.github.io/shumai-math/#/m-geo-circle)、[投影与三视图](https://kadaliao.github.io/shumai-math/#/m-geo-views)。往上先有五支样片：[任意角的三角函数](https://kadaliao.github.io/shumai-math/#/h-trig-def)、[条件概率](https://kadaliao.github.io/shumai-math/#/h-prob-conditional)、[特征值与特征向量](https://kadaliao.github.io/shumai-math/#/u-la-eigen)、[基本群](https://kadaliao.github.io/shumai-math/#/g-at-fundgroup)、[黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh)。109 支都有配音
+- [ ] **视频讲解**：每个知识点一支两分多钟的动画，都有配音，先猜再看，暂停后可以自己拖参数。小学 51 支、初中 53 支、高中 75 支已经做完，例如[分数的意义](https://kadaliao.github.io/shumai-math/#/p-frac-concept)、[勾股定理](https://kadaliao.github.io/shumai-math/#/m-geo-pythagoras)、[椭圆](https://kadaliao.github.io/shumai-math/#/h-ana-ellipse)、[导数的概念](https://kadaliao.github.io/shumai-math/#/h-calc-concept)、[正态分布](https://kadaliao.github.io/shumai-math/#/h-prob-normal)。往上先有三支样片：[特征值与特征向量](https://kadaliao.github.io/shumai-math/#/u-la-eigen)、[基本群](https://kadaliao.github.io/shumai-math/#/g-at-fundgroup)、[黎曼猜想](https://kadaliao.github.io/shumai-math/#/f-nt-rh)
 
 想先看到哪一个，或者有别的点子，欢迎[开个 issue](https://github.com/kadaliao/shumai-math/issues)。
 

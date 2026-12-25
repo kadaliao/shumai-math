@@ -5,6 +5,26 @@ from common import *
 HAN = re.compile('[\u4e00-\u9fff]')
 
 
+GREEK = {'omega': 'ω', 'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'delta': 'δ', 'theta': 'θ', 'lambda': 'λ', 'sigma': 'σ', 'phi': 'φ', 'fay': 'φ'}
+
+
+def greek(words):
+    """听写有时把“欧米伽”写成 Omega，还拆成几块。拼回去换成符号再比对"""
+    out, i = [], 0
+    while i < len(words):
+        for n in range(4, 0, -1):
+            g = words[i:i + n]
+            name = re.sub(r'\W', '', ''.join(w['word'] for w in g)).lower()
+            if len(g) == n and name in GREEK:
+                out.append(dict(word=GREEK[name], start=g[0]['start'], end=g[-1]['end']))
+                i += n
+                break
+        else:
+            out.append(words[i])
+            i += 1
+    return out
+
+
 def whole(words):
     """听写常把一个数拆开：“39”“8”、“80”“%”。拼回去再换成汉字，不然会当成念错"""
     out = []
@@ -21,10 +41,10 @@ def hear(f):
     """听写 → 一个个带时刻的词。显卡上录的已经在那边听写过，结果就在录音旁边"""
     done = f.with_suffix('.json')
     if done.exists():
-        return whole(json.loads(done.read_text())['words'])
+        return whole(greek(json.loads(done.read_text())['words']))
     import mlx_whisper
     r = mlx_whisper.transcribe(str(f), path_or_hf_repo=os.environ['WHISPER_MODEL'], language='zh', initial_prompt='以下是普通话的数学讲解。', condition_on_previous_text=False, word_timestamps=True)
-    return whole([x for seg in r['segments'] for x in seg.get('words', [])])
+    return whole(greek([x for seg in r['segments'] for x in seg.get('words', [])]))
 
 
 def pinyin(chars):

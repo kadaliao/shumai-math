@@ -525,7 +525,16 @@ export default ({ PI, TAU, range, lerp, clamp }) => {
           s.at(0.4);
           k.to(1, 3);
           s.at('d', 0.4);
-          s.tex('\\overrightarrow{OP}\\cdot\\overrightarrow{OP}=\\pink{9}+\\green{16}+\\blue{144}=169', [915, 200], { size: 46 }).write(1.6);
+          const sq = s.tex('\\overrightarrow{OP}\\cdot\\overrightarrow{OP}=\\p{a}{\\pink{9}}\\p{b}{{}+\\green{16}}\\p{c}{{}+\\blue{144}}\\p{e}{{}=169}', [915, 200], { size: 46 });
+          ['a', 'b', 'c', 'e'].forEach((p) => sq.part(p).hidden());
+          sq.show(0.4);
+          // 念到哪个数，就出哪个数，对应的那条边跟着亮
+          const D = s.span('d', 'r');
+          [['a', 0.27], ['b', 0.36], ['c', 0.48]].forEach(([p, at], i) => {
+            sq.part(p).show(0.4, { delay: D * at - 0.4 });
+            legs[i].pulse(0.8, { by: 1.8, delay: D * at - 0.4 });
+          });
+          sq.part('e').show(0.4, { delay: D * 0.74 - 0.4 });
           s.at('r', 0.1);
           s.tex('|OP|=\\sqrt{169}=13', [915, 320], { size: 62, c: 'gold' }).show();
           op.pulse(0.9, { by: 1.6, delay: 0.5 });

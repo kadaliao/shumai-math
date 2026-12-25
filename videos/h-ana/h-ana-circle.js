@@ -48,6 +48,8 @@ export default ({ PI, TAU, range, rnd }) => {
           s.at('f');
           const e = s.tex('\\p{a}{x^2+y^2}\\p{b}{-8x}\\p{c}{+6y}', [1020, 120], { size: 54 });
           e.write(1.6);
+          const D = s.span('f', 'p1');
+          [['a', 0.42], ['b', 0.62], ['c', 0.75]].forEach(([p, at]) => e.part(p).pulse(0.8, { by: 1.25, delay: D * at }));
           const X = 1020;
           const test = (name, p, txt, val, col) => {
             s.at(name);
@@ -56,13 +58,13 @@ export default ({ PI, TAU, range, rnd }) => {
             const t = s.tex(txt, [X, 250], { size: 44 });
             t.show(0.4);
             const r = s.tex(`=${val}`, [X, 335], { size: 64, c: col });
-            r.pop(0.5, { delay: 0.9 });
+            r.pop(0.35, { delay: 0.5 });
             return [m, t, r];
           };
           const a = test('p1', [2, -1], '4+1-16-6', '-17', 'blue');
           s.at('p2', -0.35).group(a).hide(0.3);
           const b = test('p2', [6, 2], '36+4-48+12', '4', 'blue');
-          s.at('p3', -0.35).group(b).hide(0.3);
+          s.at('p3', -0.25).group(b).hide(0.2);
           const c = test('p3', [0, 0], '0+0-0+0', '0', 'gold');
           s.at('lamp', 0.3);
           on.to(1, 0.5);
@@ -257,10 +259,19 @@ export default ({ PI, TAU, range, rnd }) => {
           const d = () => Math.hypot(...M());
           s.at(0.1);
           g.draw(0.7);
-          g.circle(Q, 2, { c: 'gold', w: 6 }).draw(0.9, { delay: 0.4 });
+          const ring = g.circle(Q, 2, { c: 'gold', w: 6 });
+          ring.draw(0.9, { delay: 0.4 });
           s.at('o');
           g.dot(Q, { c: 'green', r: 11, label: '$(3,4)$', dir: 'right', lab: { size: 38 } }).pop();
-          g.dot(O, { c: 'ink', r: 12 }).pop(0.4, { delay: 1.6 });
+          const eye = g.dot(O, { c: 'ink', r: 12 });
+          eye.pop(0.4, { delay: 1.6 });
+          const wait = s.span('o', 'run');
+          eye.pulse(0.8, { by: 1.8, delay: wait * 0.52 });
+          ring.pulse(0.9, { by: 1.8, delay: wait * 0.6 });
+          const near = s.label('最近？', [1010, 340], { size: 50, c: 'green' });
+          const far = s.label('最远？', [1010, 450], { size: 50, c: 'green' });
+          near.pop(0.4, { delay: wait * 0.7 });
+          far.pop(0.4, { delay: wait * 0.85 });
           s.at('run', -0.4);
           const band = g.line(O, M, { c: 'orange', w: 5 });
           band.draw(0.5);
@@ -273,9 +284,11 @@ export default ({ PI, TAU, range, rnd }) => {
           s.at('line');
           g.line(O, [4.95, 6.6], { c: 'ink', w: 3, dash: true }).draw(0.9);
           s.at('near', -0.3);
+          near.hide(0.3, { delay: 1.1 });
           th.to(t0 + PI, 1.6);
           s.tex('\\green{5}-2=3', [X, 340], { size: 64 }).show(0.5, { delay: 1.6 });
           s.at('far', -0.1);
+          far.hide(0.3, { delay: 0.3 });
           th.to(t0, 1.5);
           s.tex('\\green{5}+2=7', [X, 450], { size: 64 }).show(0.5, { delay: 0.8 });
           s.at('fin');
