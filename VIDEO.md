@@ -101,7 +101,9 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 
 公式宽度参考：44 号字的 `P(AB)=P(A)P(B\mid A)` 约 500 宽。左图右式时，先留够右边再定图的大小。
 
-颜色：`ink`（白）`dim`（灰）`faint`（暗灰）`violet green blue gold pink orange lime red`，`main` 是这个知识点所属分支的颜色。一支视频里，一种颜色只代表一个东西。
+主角公式里的分数用 `\\dfrac`，`\\frac` 太小。公式里的中文会变成宋体，中文放到 `label` 里写。
+
+颜色：`ink`（白）`dim`（灰）`faint`（暗灰）`violet green blue gold pink orange lime red`，`main` 是这个知识点所属分支的颜色。一支视频里，一种颜色只代表一个东西。`red` 和 `pink` 很接近，别用来区分两样东西。
 
 ### 坐标系
 
@@ -111,7 +113,9 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 | `s.numline({ x:[0,3], at:[左,y,宽], step, size, fmt })` | 数轴 |
 | `s.space({ at:[x,y], scale, yaw, pitch })` | 三维。角度用弧度：`yaw` 绕竖轴转，`pitch` 是 0 时平视、`PI/2` 时从正上方往下看；`sp.yaw.to(…)`、`sp.pitch.to(…)` 转镜头 |
 
-坐标系自己也要 `show()` 或 `draw()` 才出现。在坐标系上画图用它的单位：`g.line([0,0],[3,4])`。
+坐标系自己也要 `show()` 或 `draw()` 才出现。在坐标系上画图用它的单位：`g.line([0,0],[3,4])`。刻度只标在 `step` 的整数倍上；轴的名字 `xl`、`yl` 不认 `$…$`，直接写 `'t'`。
+
+三维图没有遮挡关系，挡住的棱要自己画成虚线。`h-solid` 各篇开头有一段小工具，按镜头方向自动决定哪些线该变虚线，可以照抄。
 
 ### 图形（`s`、平面、数轴、三维上都能用）
 
@@ -140,7 +144,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 
 | | |
 | --- | --- |
-| `s.balance({ at:底座中心, w, h, pan, tilt })` | 天平。`tilt` 从 -1（左边沉到底）到 1（右边沉到底），0 平衡。`b.left(dx,dy)`、`b.right(dx,dy)` 是盘面上的点，会跟着倾斜 |
+| `s.balance({ at:底座中心, w, h, pan, tilt })` | 天平，两臂一样长。`tilt` 从 -1（左边沉到底）到 1（右边沉到底），0 平衡。`b.left(dx,dy)`、`b.right(dx,dy)` 是盘面上的点，会跟着倾斜 |
 | `s.clock({ at, r, time })` | 钟面，`time` 是从 0 点算起的分钟数；`k.tick(20, 1.15)` 是某个分钟刻度的位置 |
 | `s.beaker({ at:杯底中心, w, h, level, marks, c, strength })` | 量杯，`level` 从 0 到 1，`strength` 是颜色浓淡；`q.top(dx,dy)` 是液面 |
 | `s.die([x,y], 点数, { size })` | 骰子，`roll(5, 1.2)` 滚一下停在 5 |
@@ -166,7 +170,7 @@ export default ({ PI, TAU, W, H, range, lerp, clamp, rnd, layout, C }) => ({
 | `become(新点列或新函数,d)` | 变形；点数要相同 |
 | `s.group(…).show(d,{gap})` | 一组依次做同一个动作 |
 
-文字：`write(d)` 从左写出，`set(新文字)` 换字（返回新对象），`a.become(b)` 公式变形，`part('n')` 取公式里用 `\\p{n}{…}` 标出的部分，可以单独 `color/pulse/hidden/show`。公式里可以用 `\\gold{…}` 这样的颜色命令。
+文字：`write(d)` 从左写出，`set(新文字)` 换字（返回新对象），`a.become(b)` 公式变形，`part('n')` 取公式里用 `\\p{n}{…}` 标出的部分，可以单独 `color/pulse/hidden/show`。公式里可以用 `\\gold{…}` 这样的颜色命令，花括号不能省；`tex` 的 `set()` 要自己带上 `$`。
 
 一群东西 `s.swarm(n, { r, c, shape, text, layout })`：`shape` 是 `'square'` 或 `'text'`（配 `text: i => '字'`），不写就是圆点。
 
@@ -202,7 +206,7 @@ th.to(150, 2);
 ## 检查
 
 ```bash
-node tools/video.mjs <知识点> --quick        # 几秒钟：语法、公式、标记、字数
+node tools/video.mjs <知识点> --quick        # 几秒钟：语法、公式、标记、字数（不执行 `custom` 里的画图代码，那里的错要完整检查才看得到）
 node tools/video.mjs <知识点>                # 完整检查，并生成总览图 media/sheets/<知识点>.jpg
 node tools/video.mjs <知识点> --scene 3 --per 6   # 只看第 3 场的 6 个时刻，图存成 <知识点>-3.jpg
 node tools/video.mjs <知识点> --knobs        # 把每个滑块拖到两头和中间，图存成 <知识点>-knobs.jpg
@@ -229,12 +233,16 @@ tools/voice/run.sh <知识点或专题…>
 
 它录一批、用语音识别听一批，漏读、读错、语速不对的会重录；全部通过后拼成一支视频一个声音文件，并算出每个标记在录音里的真实时刻，画面会自动对准。脚本改了旁白或画面时长，要重新运行一次，只会重录改过的段落。没重录之前，网页会自动退回字幕版，不会声画错位。
 
-段落多的时候，可以把录音搬到有 NVIDIA 显卡的机器上，模型、声音和参数都不变，一张 RTX 4090 大约是实时的 40 倍。核对仍在本机做：
+段落多的时候，把录音搬到有 NVIDIA 显卡的机器上，模型、声音和语气都不变。一张 RTX 4090 录一小时的旁白只要一两分钟。每段先录一遍，挑出音高跑偏、拖慢或念错的，再各录三遍，从里面挑最好的：
 
 ```bash
-. media/voice.env; "$VOICE_PY" tools/voice/jobs.py jobs.json <知识点或专题…>   # 本机：列出还没录的段落
-bash setup.sh; . ./env.sh                                                 # 显卡机器：装环境、下模型
-python record.py jobs.json ref.wav & python hear.py jobs.json             # 显卡机器：录音，同时听写
+set -a; . media/voice.env; set +a
+"$VOICE_PY" tools/voice/jobs.py jobs.json <知识点或专题…>     # 本机：列出还没录的段落
+bash setup.sh; . ./env.sh                                     # 显卡机器：装环境、下模型
+python record.py jobs.json; python hear.py jobs.json          # 显卡机器：录音，再听写
+"$VOICE_PY" tools/voice/pick.py <知识点或专题…>               # 本机：每段挑最好的一遍，列出要补录的
+"$VOICE_PY" tools/voice/jobs.py redo.json --redo              # 本机：给要补录的段落写任务单
+node tools/voice/pack.mjs <知识点或专题…>                     # 本机：全部通过以后打包
 ```
 
-把 `tools/voice/gpu/` 里的脚本、任务单和参考声音传过去；录完把 `out/math/` 里的 `.wav` 和 `.json` 放进 `media/takes/`，再在本机运行 `run.sh`：它会直接用现成的听写结果核对、打包，只重录没通过的。
+把 `tools/voice/gpu/` 里的脚本和任务单传到同一个文件夹；录完把 `out/math/` 里的 `.wav` 和 `.json` 放进 `VOICE_TAKES` 文件夹。补录的做法一样，录完再运行一次 `pick.py`。

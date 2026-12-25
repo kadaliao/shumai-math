@@ -75,13 +75,14 @@ def listen(f, p):
     return bad, err, dict(ok=bad == 0, wav=f.name, d=round(dur, 3), a=pts, rate=round(rate, 2), err=round(err, 3), sil=sil, diff=diff[:12])
 
 
-st = state()
-for p in paragraphs(sys.argv[1:]):
-    files = takes(p['uid'])
-    old = st.get(p['uid'], {})
-    if old.get('ok') or len(files) <= old.get('takes', 0):
-        continue
-    best = min((listen(f, p) for f in files), key=lambda r: (r[0], r[1] + abs(r[2]['rate'] - 4.5) * 0.02))[2]
-    st[p['uid']] = dict(best, takes=len(files))
-    save(st)
-    print('通过' if best['ok'] else '重录', best['wav'], f"{best['rate']} 字/秒，差异 {best['err'] * 100:.0f}%", ' '.join(best['diff']), flush=True)
+if __name__ == '__main__':
+    st = state()
+    for p in paragraphs(sys.argv[1:]):
+        files = takes(p['uid'])
+        old = st.get(p['uid'], {})
+        if old.get('ok') or len(files) <= old.get('takes', 0):
+            continue
+        best = min((listen(f, p) for f in files), key=lambda r: (r[0], r[1] + abs(r[2]['rate'] - 4.5) * 0.02))[2]
+        st[p['uid']] = dict(best, takes=len(files))
+        save(st)
+        print('通过' if best['ok'] else '重录', best['wav'], f"{best['rate']} 字/秒，差异 {best['err'] * 100:.0f}%", ' '.join(best['diff']), flush=True)

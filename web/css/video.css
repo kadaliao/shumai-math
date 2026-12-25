@@ -14,6 +14,8 @@
 .v-cap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 32px; line-height: 1.35; color: #fff; pointer-events: none; }
 .v-cap > span { display: inline-block; padding: 4px 18px; border-radius: 8px; background: rgba(4, 5, 13, 0.72); max-width: 1180px; }
 .v-cap .katex { font-size: 1.05em; }
+/* 画面会缩小显示，分数线太细就看不见 */
+.v-over .katex .frac-line { border-bottom-width: 0.065em !important; }
 .is-small .v-cap { display: none; }
 .v-under { display: none; margin: 10px 0 0; min-height: 3em; text-align: center; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .is-small.is-started .v-under { display: block; }
