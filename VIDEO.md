@@ -6,7 +6,7 @@
 - 旁白录音：`media/voice/<知识点>.m4a`（不进 git），时间信息在脚本旁边的 `<知识点>.voice.json`
 - 没有录音时按字数估算时间，播放字幕版
 
-动手前先看两支样片的脚本和总览图：[勾股定理](videos/m-geo/m-geo-pythagoras.js)、[分数的意义](videos/p-frac/p-frac-concept.js)。高年级再看[特征值](videos/u-la/u-la-eigen.js)和[黎曼猜想](videos/f-nt/f-nt-rh.js)。
+动手前先看两支样片的脚本和总览图：[勾股定理](videos/m-geo/m-geo-pythagoras.js)、[分数的意义](videos/p-frac/p-frac-concept.js)。高年级再看[特征值](videos/u-la/u-la-eigen.js)、[层与层上同调](videos/g-hom/g-hom-sheaves.js)和[朗兰兹纲领](videos/f-nt/f-nt-langlands.js)：越抽象的题目，越要先找到一个能动的替身，比如走不完的楼梯。
 
 ## 什么是好视频
 
