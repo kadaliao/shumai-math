@@ -142,32 +142,43 @@ export function createPanel({ root, graph, store, loadContent, actions }) {
   function filmBox() {
     if (film) return film.box;
     const n = node;
-    const box = h('div', { class: 'film' }, h('div', { class: 'film-wait' }));
+    const box = h('div', { class: 'film' });
     const me = (film = { box, player: null });
     const after = n.next.find((x) => x.video && !store.isMastered(x.id));
-    import('../video/player.js')
-      .then(({ createPlayer }) =>
-        createPlayer(box, {
-          id: n.id,
-          info: nodeVideoInfo(n),
-          voice: n.video === 2,
-          wideOnPlay: true,
-          actions: [
-            { label: '去做题，点亮它', primary: true, run: () => setTab('quiz') },
-            ...(after ? [{ label: `接着看「${after.title}」`, run: () => actions.navigate(after) }] : []),
-          ],
-          onPlaying: (on, wide) => actions.pace(wide || (on && innerWidth <= 900) ? 0 : on ? 3 : 1),
-        }),
-      )
-      .then((p) => {
+    const load = async () => {
+      const { createPlayer } = await import('../video/player.js');
+      return createPlayer(box, {
+        id: n.id,
+        info: nodeVideoInfo(n),
+        voice: n.video === 2,
+        wideOnPlay: true,
+        actions: [
+          { label: '去做题，点亮它', primary: true, run: () => setTab('quiz') },
+          ...(after ? [{ label: `接着看「${after.title}」`, run: () => actions.navigate(after) }] : []),
+        ],
+        onPlaying: (on, wide) => actions.pace(wide || (on && innerWidth <= 900) ? 0 : on ? 3 : 1),
+      });
+    };
+    // 网络偶尔会丢一个文件：先自己再试两次，还不行才告诉用户
+    const start = async (waits = [800, 2500]) => {
+      box.replaceChildren(h('div', { class: 'film-wait' }));
+      try {
+        const p = await load();
         box.firstChild?.classList.contains('film-wait') && box.firstChild.remove();
         if (film === me) me.player = p;
         else p.destroy(); // 加载完之前已经换了知识点
-      })
-      .catch((err) => {
+      } catch (err) {
+        if (film !== me) return;
         console.error(err);
-        box.replaceChildren(h('p', { class: 'placeholder' }, '视频没有加载出来，先看下面的文字讲解。'));
-      });
+        if (waits.length) {
+          await new Promise((r) => setTimeout(r, waits[0]));
+          if (film === me) await start(waits.slice(1));
+        } else {
+          box.replaceChildren(h('p', { class: 'placeholder' }, '视频没有加载出来，可能是网络不稳。可以先看下面的文字讲解。 ', h('button', { type: 'button', class: 'btn-quiet', onclick: () => start() }, '再试一次')));
+        }
+      }
+    };
+    start();
     return box;
   }
 

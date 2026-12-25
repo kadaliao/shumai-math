@@ -6,12 +6,22 @@ import { planVideo, voiceFits } from './plan.js';
 const FONTS = ['KaTeX_Main', 'KaTeX_Math', 'KaTeX_AMS', 'KaTeX_Size1', 'KaTeX_Size2', 'KaTeX_Size3', 'KaTeX_Size4', 'KaTeX_Caligraphic', 'KaTeX_Fraktur'];
 export const fontsReady = () => Promise.all([...FONTS.map((f) => `24px ${f}`), 'italic 24px KaTeX_Math', 'bold 24px KaTeX_Main'].map((f) => document.fonts.load(f).catch(() => {})));
 
+/** 录音信息。404 是真没有；其他失败多半是网络抖动，再试两次 */
+async function getVoice(url) {
+  for (const wait of [600, 2000, 0]) {
+    const r = await fetch(url).catch(() => null);
+    if (r?.ok) return r.json();
+    if (r?.status === 404 || !wait) return null;
+    await new Promise((f) => setTimeout(f, wait));
+  }
+}
+
 /** 载入一支视频的脚本（和录音信息） */
 export async function loadVideo(id, { voice = true, base = 'data/' } = {}) {
   const root = new URL(base, document.baseURI).href;
   const [mod, v] = await Promise.all([
     import(`${root}videos/${id}.js`),
-    voice ? fetch(`${root}voice/${id}.json`).then((r) => (r.ok ? r.json() : null), () => null) : null,
+    voice ? getVoice(`${root}voice/${id}.json`) : null,
   ]);
   const def = mod.default(KIT);
   let ok = false;
