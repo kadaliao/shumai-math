@@ -277,6 +277,10 @@ export default ({ range, lerp }) => {
           a.to(-2, 1.2);
           s.at('m3', -0.2);
           a.to(-3, 0.7);
+          // 念到哪个整数，就圈一下哪盏灯
+          const rings = range(-3, 2).map((k) => s.circle([T.X(k), 380], 32, { c: 'gold', w: 5 }));
+          rings.forEach((g, i) => s.at('m3', 2.6 + i * 0.85).group(g).pop(0.3));
+          s.at('left', -0.6).group(rings).hide(0.4);
           s.at('left');
           a.to(-3.7, 1.8);
           s.at('m4', 0.1);

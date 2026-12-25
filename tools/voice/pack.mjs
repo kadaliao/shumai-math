@@ -13,7 +13,9 @@ import { planVideo } from '../../web/js/video/plan.js';
 import { paragraphs } from './script.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const TAKES = process.env.VOICE_TAKES || path.join(ROOT, 'media', 'takes');
+// 单独运行时也按 media/voice.env 找录音，不然会拿到上一个音色的
+const env = path.join(ROOT, 'media', 'voice.env');
+const TAKES = process.env.VOICE_TAKES || (fs.existsSync(env) && fs.readFileSync(env, 'utf8').match(/^VOICE_TAKES=(.+)$/m)?.[1]) || path.join(ROOT, 'media', 'takes');
 const args = process.argv.slice(2);
 const best = args.includes('--best');
 const want = args.filter((a) => !a.startsWith('--'));

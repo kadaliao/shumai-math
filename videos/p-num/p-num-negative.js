@@ -200,8 +200,14 @@ export default ({ range, clamp, lerp, PI }) => {
           s.arrow([70, Y], [1196, Y], { c: 'dim', w: 5 }).draw(0.6);
           s.group(range(-4, 5).map((k) => [s.line([X(k * 10), Y - 10], [X(k * 10), Y + 10], { c: k ? 'dim' : 'gold', w: 4 }), s.label(sgn(k * 10), [X(k * 10), Y + 44], { size: 40, font: 'serif', c: k < 0 ? 'blue' : k ? 'red' : 'gold' })])).show(0.4, { gap: 0.03 });
           s.line([X(0), 190], [X(0), Y - 14], { c: 'faint', w: 3, dash: true }).show(0.4);
-          s.icon('🏠', [X(0), 140], { size: 90 }).show(0.4);
-          s.group(s.label('西', [40, Y], { size: 48, c: 'blue' }), s.label('东', [1226, Y], { size: 48, c: 'red' })).show(0.4);
+          const home = s.icon('🏠', [X(0), 140], { size: 90 }).show(0.4);
+          const [west, east] = [s.label('西', [40, Y], { size: 48, c: 'blue' }), s.label('东', [1226, Y], { size: 48, c: 'red' })];
+          s.group(west, east).show(0.4);
+          // 念到“家”“东”“西”时依次强调
+          s.at('e', -5.2).group(home).pulse(0.8);
+          s.at('e', -3.6).group(east).pulse(0.8, { by: 1.4 });
+          s.at('e', -1.8).group(west).pulse(0.8, { by: 1.4 });
+          s.at(0);
           s.person(() => [X(pos()), Y - 14], { h: 140, c: 'violet' }).show(0.4);
           // 走过的路：东去的一条、西去的一条
           s.custom((ctx, { c }) => {

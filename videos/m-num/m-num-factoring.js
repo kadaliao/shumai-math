@@ -38,7 +38,7 @@ export default ({ PI, range, lerp }) => {
           const T = range(6).map((i) => brick(s, 'o', X, u, [[960 + (i % 3) * 66, 235 + Math.floor(i / 3) * 66, 0], [O[0] + (i + 0.5) * u, O[1] + X + u / 2, 0]]));
           const lab = [s.tex('x^2', [230, 260], { size: 68 }), s.tex('5x', [640, 480], { size: 64, c: 'blue' }), s.tex('6', [1026, 480], { size: 64, c: 'gold' })];
           const size = [s.tex('x', [230, 390], { size: 44, c: 'dim' }), s.tex('x', [102, 260], { size: 44, c: 'dim' }), s.tex('1', [510, 170], { size: 40, c: 'dim' }), s.tex('x', [640, 125], { size: 40, c: 'dim' })];
-          s.at('b', -0.6);
+          s.at(0.8);
           B.obj.pop();
           s.group(size.slice(0, 2), lab[0]).show(0.4, { delay: 0.5 });
           s.at('s');
